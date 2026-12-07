@@ -58,17 +58,13 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
   <!-- 登录：token 门禁 -->
   <div id="gate" class="card gate">
     <h1>p1xeL 后台</h1>
-    <p class="sub">文章 · 友链 · 直接发布到 GitHub Pages。Token 只保存在你这台浏览器的 localStorage 里，不会上传到任何服务器。</p>
-    <label>Fine-grained Personal Access Token</label>
-    <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off">
+    <p class="sub">文章 · 友链 · 直接发布到 GitHub Pages。密码哈希存于仓库 data/config.json,发布令牌只保存在本机浏览器。</p>
+    <label>后台密码</label>
+    <input id="passInput" type="password" placeholder="后台密码" autocomplete="off">
     <div style="display:flex;gap:10px;margin-top:16px">
       <button class="primary" id="loginBtn">进入后台</button>
-      <button id="helpBtn">Token 怎么建？</button>
     </div>
     <div id="gateMsg" class="msg"></div>
-    <details style="margin-top:16px"><summary class="hint" style="cursor:pointer">直接粘贴上次的 token（已保存在本机）</summary>
-      <div class="row" style="margin-top:8px"><input id="tokenPaste" type="password" placeholder="可选：手动粘贴"></div>
-    </details>
   </div>
 
   <!-- 后台主体 -->
@@ -76,6 +72,14 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
     <div class="row" style="align-items:center">
       <div><h1>p1xeL 后台</h1><div class="sub" id="who"></div></div>
       <div style="flex:0 0 auto"><button id="logoutBtn">退出</button></div>
+    </div>
+    <div class="card">
+      <div class="row" style="align-items:center">
+        <div style="flex:1"><label>GitHub 发布令牌（Contents API 用，只存本机浏览器）</label>
+        <input id="ghTokenInput" type="password" placeholder="github_pat_…" autocomplete="off"></div>
+        <div style="flex:0 0 auto;align-self:flex-end"><button id="saveTokenBtn">保存令牌</button></div>
+      </div>
+      <div id="tokenMsg" class="msg"></div>
     </div>
 
     <div class="tabs">
@@ -149,6 +153,14 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
         </p>
       </div>
       <div class="card">
+        <h2>修改后台密码</h2>
+        <label>新密码</label>
+        <input id="newPassInput" type="password" placeholder="输入新密码" autocomplete="off">
+        <div style="margin-top:12px"><button id="changePassBtn">修改密码</button></div>
+        <div id="passMsg" class="msg"></div>
+        <p class="hint" style="margin-top:10px">密码以 SHA-256 哈希形式存于仓库 data/config.json。当前默认密码是你最初设置的那个。</p>
+      </div>
+      <div class="card">
         <h2>Token 怎么建</h2>
         <p class="hint">
           1. 打开 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub Token 设置页</a>，点 <b>Fine-grained tokens → New token</b><br>
@@ -167,11 +179,12 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
 const API='https://api.github.com/repos/Jak1r0/Jak1r0.github.io';
 const POSTS_PATH='data/posts.json';
 const LINKS_PATH='data/links.json';
-const TOKEN_KEY='p1xel-admin-token';
+const CONFIG_PATH='data/config.json';
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 
-let token='';
+let ghToken=localStorage.getItem('p1xel-gh-token')||'';
+let configHash='';
 let posts=[];
 let links=[];
 let editingPost=null;   // null=新建, object=编辑
@@ -181,14 +194,18 @@ function msg(el,text,ok){el.textContent=text;el.className='msg show '+(ok?'ok':'
 function clearMsg(el){el.className='msg';el.textContent='';}
 
 /* ---------- GitHub API ---------- */
+function authHeaders(){
+  if(!ghToken)throw new Error('尚未设置 GitHub 发布令牌——请在顶部填入并保存。');
+  return {Authorization:'Bearer '+ghToken,Accept:'application/vnd.github+json'};
+}
 async function apiGet(path){
-  const r=await fetch(API+path,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+  const r=await fetch(API+path,{headers:authHeaders()});
   if(!r.ok)throw new Error('GET '+path+' → HTTP '+r.status);
   return r.json();
 }
 async function apiPut(path,payload){
   const r=await fetch(API+path,{method:'PUT',
-    headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json', 'Content-Type':'application/json'},
+    headers:{...authHeaders(),'Content-Type':'application/json'},
     body:JSON.stringify(payload)});
   if(!r.ok){
     let detail='';
@@ -197,34 +214,47 @@ async function apiPut(path,payload){
   }
   return r.json();
 }
+async function sha256(text){
+  const buf=new TextEncoder().encode(text);
+  const digest=await crypto.subtle.digest('SHA-256',buf);
+  return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
 
-/* ---------- 登录 ---------- */
+/* ---------- 登录（密码门禁） ---------- */
 $('#loginBtn').addEventListener('click',async()=>{
-  const t=($('#tokenInput').value||$('#tokenPaste').value||'').trim();
-  if(!t){msg($('#gateMsg'),'请先填入 Token。',false);return;}
+  const pwd=$('#passInput').value;
+  if(!pwd){msg($('#gateMsg'),'请先输入后台密码。',false);return;}
   try{
-    const u=await apiGet('/contents/.nojekyll');   // 轻量验证
-    token=t;localStorage.setItem(TOKEN_KEY,t);
-    enterApp(u);   // any 200 proves token works
-  }catch(e){msg($('#gateMsg'),'Token 验证失败：'+e.message,false);}
-});
-$('#helpBtn').addEventListener('click',()=>{
-  alert('1) GitHub → Settings → Developer settings → Fine-grained tokens → New token\n2) Repository access 只勾 Jak1r0/Jak1r0.github.io\n3) Permissions 里 Contents 设为 Read and write\n4) 复制 github_pat_… 粘到上面的输入框');
+    /* 配置文件是公开的，登录校验走无鉴权读取，不依赖发布令牌 */
+    const r=await fetch(API+'/contents/'+CONFIG_PATH,{headers:{Accept:'application/vnd.github+json'}});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const cfg=await r.json();
+    const c=JSON.parse(base64ToUtf8(cfg.content||'{}'));
+    configHash=c.adminPasswordHash||'';
+    if(!configHash){msg($('#gateMsg'),'后台尚未初始化。',false);return;}
+    if(await sha256(pwd)===configHash)enterApp();
+    else msg($('#gateMsg'),'密码不对，再试一次。',false);
+  }catch(e){msg($('#gateMsg'),'无法连接 GitHub 检查配置：'+e.message,false);}
 });
 
 function enterApp(){
   $('#gate').classList.add('hidden');
   $('#app').classList.remove('hidden');
-  $('#who').textContent='已连接 Jak1r0/Jak1r0.github.io · Token 存于本机浏览器';
+  $('#ghTokenInput').value=ghToken;
+  $('#who').textContent='已验证密码 · 发布令牌'+(ghToken?'已就绪':'未设置——请在下方填入 GitHub Token 后再保存');
   loadAll();
 }
-$('#logoutBtn').addEventListener('click',()=>{
-  localStorage.removeItem(TOKEN_KEY);
-  location.reload();
+$('#saveTokenBtn').addEventListener('click',()=>{
+  const t=$('#ghTokenInput').value.trim();
+  if(!t){msg($('#tokenMsg'),'令牌不能为空。',false);return;}
+  ghToken=t;localStorage.setItem('p1xel-gh-token',t);
+  msg($('#tokenMsg'),'令牌已保存到本机浏览器。',true);
 });
+$('#logoutBtn').addEventListener('click',()=>location.reload());
 
 /* ---------- 数据加载 ---------- */
 async function loadAll(){
+  if(!ghToken){msg($('#globalMsg'),'请先在顶部填入并保存 GitHub 发布令牌，再管理内容。',false);return;}
   try{
     const [p,l]=await Promise.all([apiGet('/contents/'+POSTS_PATH),apiGet('/contents/'+LINKS_PATH)]);
     const pData=JSON.parse(base64ToUtf8(p.content||'{}'));
@@ -433,6 +463,24 @@ async function saveLinks(){
   await apiPut(LINKS_PATH,{message:'admin: 更新友链列表',content:b64,sha});
 }
 
+/* ---------- 修改密码 ---------- */
+$('#changePassBtn').addEventListener('click',async()=>{
+  const pwd=$('#newPassInput').value;
+  if(!pwd){msg($('#passMsg'),'新密码不能为空。',false);return;}
+  if(pwd.length<6){msg($('#passMsg'),'密码至少 6 位。',false);return;}
+  try{
+    const cur=JSON.parse(base64ToUtf8((await apiGet('/contents/'+CONFIG_PATH)).content||'{}'));
+    cur.adminPasswordHash=await sha256(pwd);
+    const b64=btoa(unescape(encodeURIComponent(JSON.stringify(cur,null,2))));
+    let sha=null;
+    try{sha=(await apiGet('/contents/'+CONFIG_PATH)).sha}catch(e){}
+    await apiPut(CONFIG_PATH,{message:'admin: 修改后台密码',content:b64,sha});
+    configHash=cur.adminPasswordHash;
+    msg($('#passMsg'),'密码已修改，立即生效。',true);
+    $('#newPassInput').value='';
+  }catch(e){msg($('#passMsg'),'修改失败：'+e.message,false);}
+});
+
 /* ---------- Tabs ---------- */
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   $$('.tabs button').forEach(x=>x.classList.remove('active'));
@@ -449,16 +497,10 @@ function uuid(){
   });
 }
 
-/* 自动登录 */
+/* 恢复本机保存的发布令牌（密码每次手动输入，不落盘） */
 (function(){
-  const saved=localStorage.getItem(TOKEN_KEY);
-  if(saved){
-    token=saved;
-    $('#tokenInput').value=saved;
-    fetch(API+'/contents/.nojekyll',{headers:{Authorization:'Bearer '+saved,Accept:'application/vnd.github+json'}})
-      .then(r=>{if(r.ok)enterApp();else localStorage.removeItem(TOKEN_KEY);})
-      .catch(()=>{});
-  }
+  const saved=localStorage.getItem('p1xel-gh-token');
+  if(saved)ghToken=saved;
 })();
 </script>
 </body>
