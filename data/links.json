@@ -1,19 +1,29 @@
 {
   "links": [
     {
-      "name": "FocusNotes",
-      "url": "https://github.com/Jak1r0/FocusNotes",
-      "description": "待办 · 习惯 · 番茄钟：Windows 与 Android 的轻量专注工具。"
+      "name": "CS2干货分享",
+      "url": "https://www.wolai.com/2Jizm7B6Cc6oh3qNpUA4P3",
+      "description": "CS2 干货分享的 wolai 页面。"
     },
     {
-      "name": "Picture-Bed",
-      "url": "https://github.com/Jak1r0/Picture-Bed",
-      "description": "博客与生活照片的图床仓库。"
+      "name": "TechWorm",
+      "url": "https://www.techworm.net/2021/08/rarbg-proxy-list-mirror.html",
+      "description": "RARBG 镜像与可用代理列表。"
     },
     {
-      "name": "GitHub",
-      "url": "https://github.com/Jak1r0",
-      "description": "代码都放这里。"
+      "name": "Z-Library 导航",
+      "url": "https://z.wwwnav.com/rkfby.html",
+      "description": "Z-Library 官网入口与最新发布页。"
+    },
+    {
+      "name": "ModelGo 控制台",
+      "url": "https://console.modelgo.ai/dashboard",
+      "description": "ModelGo 控制台。"
+    },
+    {
+      "name": "世纪云",
+      "url": "https://portal.ctymc.cn/",
+      "description": "Proxmox 云服务器管理面板。"
     }
   ]
 }
