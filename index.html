@@ -1194,6 +1194,17 @@ if(matchMedia('(pointer:fine)').matches&&!reduce.matches){
 /* 文章：公开列表与 Markdown 阅读 */
 const POSTS_DATA='data/posts.json';
 const LINKS_DATA='data/links.json';
+const CONFIG_DATA='data/config.json';
+let presetTags=[];
+async function loadConfig(){
+  try{
+    const response=await fetch(CONFIG_DATA,{headers:{accept:'application/json'},signal:AbortSignal.timeout(6000)});
+    if(response.ok){
+      const data=await response.json();
+      if(Array.isArray(data.presetTags))presetTags=data.presetTags;
+    }
+  }catch(error){/* 配置读取失败时仅用文章推导的标签 */}
+}
 const FALLBACK_LINKS=[
   {name:'FocusNotes',url:'https://github.com/Jak1r0/FocusNotes',description:'待办 · 习惯 · 番茄钟：Windows 与 Android 的轻量专注工具。'},
   {name:'Picture-Bed',url:'https://github.com/Jak1r0/Picture-Bed',description:'博客与生活照片的图床仓库。'},
@@ -1282,6 +1293,7 @@ function renderTagFilter(){
   if(!box)return;
   const counts=new Map();
   allPosts.forEach(p=>(p.tags||[]).forEach(t=>counts.set(t,(counts.get(t)||0)+1)));
+  presetTags.forEach(t=>{if(!counts.has(t))counts.set(t,0);});
   const tags=[...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh'));
   box.replaceChildren();
   const mk=(label,value)=>{
@@ -1290,7 +1302,7 @@ function renderTagFilter(){
     b.className='tag-chip'+(activeTag===value?' active':'');
     b.dataset.tag=value;
     b.textContent=label;
-    if(value!=='all'){const c=document.createElement('span');c.className='cnt';c.textContent=counts.get(value);b.append(c);}
+    if(value!=='all'){const c=counts.get(value)||0;if(c>0){const cn=document.createElement('span');cn.className='cnt';cn.textContent=c;b.append(cn);}}
     b.addEventListener('click',()=>{activeTag=value;syncTagHash();renderTagFilter();renderPostCards();});
     return b;
   };
@@ -1360,6 +1372,7 @@ async function loadPosts(){
     const data=await response.json();
     allPosts=Array.isArray(data.posts)?data.posts.slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))):[];
     postsCache=allPosts;
+    await loadConfig();
     activeTag=readTagHash();
     renderTagFilter();
     renderPostCards();
