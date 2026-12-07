@@ -49,6 +49,13 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
 .hint code{background:var(--surface2);padding:1px 6px;border-radius:6px;font-size:12px}
 .gate{max-width:520px;margin:12vh auto 0;text-align:left}
 .hidden{display:none!important}
+.note-item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.note-item:last-child{border-bottom:0}
+.note-item input[type=checkbox]{width:auto;flex:0 0 auto;margin-top:5px}
+.note-item .ni-main{flex:1;min-width:0}
+.note-item .ni-main b{display:block;font-size:14px;word-break:break-all}
+.note-item .ni-main .ni-meta{color:var(--muted);font-size:12px}
+.note-item .ni-tags{width:100%;margin-top:6px;font-size:12px;padding:5px 9px}
 @media (max-width:640px){.row>*{min-width:100%}}
 </style>
 </head>
@@ -85,6 +92,7 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
     <div class="tabs">
       <button data-tab="posts" class="active">文章</button>
       <button data-tab="links">友链</button>
+      <button data-tab="import">导入笔记</button>
       <button data-tab="about">说明</button>
     </div>
 
@@ -143,6 +151,34 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
       </div>
     </div>
 
+    <!-- 导入思源笔记 -->
+    <div id="tab-import" class="hidden">
+      <div class="card">
+        <h2>导入思源笔记 ZIP</h2>
+        <p class="hint">
+          支持思源「导出数据」生成的 ZIP（<code>.sy</code> JSON 笔记）和「导出 Markdown」生成的 ZIP（<code>.md</code> 文件，含 <code>assets/</code> 图片）。<br>
+          流程：导入 → 笔记库（可勾选、改标签）→ 生成文章 → 发布到 GitHub。
+        </p>
+        <input id="zipFile" type="file" accept=".zip,application/zip" style="margin-top:10px">
+        <div class="row" style="margin-top:12px;align-items:center">
+          <button class="primary" id="importZipBtn">导入 ZIP 到笔记库</button>
+          <button id="clearNotesBtn" class="danger">清空笔记库</button>
+          <span class="hint" id="importHint"></span>
+        </div>
+        <div id="importMsg" class="msg"></div>
+      </div>
+      <div class="card">
+        <div class="row" style="align-items:center">
+          <h2 style="margin:0;flex:1">笔记库（<span id="noteCount">0</span> 篇）</h2>
+          <button id="selectAllNotesBtn">全选</button>
+          <button id="deselectAllNotesBtn">全不选</button>
+          <button class="primary" id="genPostsBtn">生成文章并发布</button>
+        </div>
+        <div id="noteList"></div>
+        <div id="genMsg" class="msg"></div>
+      </div>
+    </div>
+
     <!-- 说明 -->
     <div id="tab-about" class="hidden">
       <div class="card">
@@ -175,6 +211,7 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script>
 const API='https://api.github.com/repos/Jak1r0/Jak1r0.github.io';
 const POSTS_PATH='data/posts.json';
@@ -198,13 +235,19 @@ function authHeaders(){
   if(!ghToken)throw new Error('尚未设置 GitHub 发布令牌——请在顶部填入并保存。');
   return {Authorization:'Bearer '+ghToken,Accept:'application/vnd.github+json'};
 }
+function contentUrl(path){
+  // 统一成 Contents API 路径：接受 'data/x.json'、'/contents/data/x.json'、'/data/x.json'
+  if(path.startsWith('/contents/'))return API+path;
+  if(path.startsWith('/'))return API+'/contents'+path;
+  return API+'/contents/'+path;
+}
 async function apiGet(path){
-  const r=await fetch(API+path,{headers:authHeaders()});
+  const r=await fetch(contentUrl(path),{headers:authHeaders()});
   if(!r.ok)throw new Error('GET '+path+' → HTTP '+r.status);
   return r.json();
 }
 async function apiPut(path,payload){
-  const r=await fetch(API+path,{method:'PUT',
+  const r=await fetch(contentUrl(path),{method:'PUT',
     headers:{...authHeaders(),'Content-Type':'application/json'},
     body:JSON.stringify(payload)});
   if(!r.ok){
@@ -481,12 +524,344 @@ $('#changePassBtn').addEventListener('click',async()=>{
   }catch(e){msg($('#passMsg'),'修改失败：'+e.message,false);}
 });
 
+/* ---------- 思源笔记 ZIP 导入 ---------- */
+const NOTES_KEY='p1xel-note-library';
+let noteLibrary=[];   // {id,title,content,createdAt,folder,tags,selected,images:[{path,data}]}
+
+function loadNoteLibrary(){
+  try{
+    const raw=localStorage.getItem(NOTES_KEY);
+    noteLibrary=raw?JSON.parse(raw):[];
+  }catch(e){noteLibrary=[];}
+}
+function saveNoteLibrary(){
+  try{localStorage.setItem(NOTES_KEY,JSON.stringify(noteLibrary));}
+  catch(e){console.warn('笔记库过大，本地存储失败：'+e.message);}
+}
+
+/* 递归读取 zip 里的文件条目 */
+function zipEntries(zip){
+  const out=[];
+  zip.forEach((rel,entry)=>{if(!entry.dir)out.push({name:rel,entry});});
+  return out;
+}
+function folderTag(name){
+  const parts=name.split('/');
+  if(parts.length>1){
+    const f=parts[0];
+    // 思源导出根目录形如 data-20261208000139，不是有意义的标签
+    if(f&&f!=='assets'&&f!=='data'&&!/^data-\d+$/.test(f))return f;
+  }
+  return '';
+}
+function tsToDate(v){
+  if(!v)return '';
+  const s=String(v);
+  // 思源 Spec 2 用 14 位紧凑时间 YYYYMMDDhhmmss
+  if(/^\d{14}$/.test(s))return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8);
+  const n=Number(v);
+  if(!Number.isFinite(n))return '';
+  // 毫秒(13位)或秒(10位)
+  const ms=n>1e12?n:(n>1e9?n*1000:0);
+  if(!ms)return '';
+  return new Date(ms).toISOString().slice(0,10);
+}
+
+/* ===== 思源 Spec 2 AST → Markdown ===== */
+function syB64(s){try{return decodeURIComponent(escape(atob(String(s||''))))}catch(e){return String(s||'')}}
+function syInline(nodes){
+  let out='';
+  for(const n of nodes||[]){
+    const t=n.Type||'';
+    if(t==='NodeText'||t==='NodeLinkDest'||t==='NodeCodeBlockCode'||t==='NodeMathBlockContent'||t==='NodeHTMLBlock'){out+=n.Data||'';continue;}
+    if(t==='NodeTextMark'){
+      const txt=n.TextMarkTextContent||syInline(n.Children);
+      const parts=(n.TextMarkType||'').toLowerCase().split(/\s+/).filter(Boolean);
+      const strong=parts.includes('strong'),em=parts.includes('em')||parts.includes('emphasis');
+      if(parts.includes('inline-math')){out+=(strong?'**':'')+'$'+txt+'$'+(strong?'**':'');continue;}
+      if(parts.includes('code')||parts.includes('text')){
+        let s='`'+txt+'`';if(strong)s='**'+s+'**';if(em)s='*'+s+'*';
+        out+=s;continue;
+      }
+      if(strong)out+='**'+txt+'**';
+      else if(em)out+='*'+txt+'*';
+      else if(parts.includes('mark')||parts.includes('highlight'))out+='=='+txt+'==';
+      else out+=txt;
+      continue;
+    }
+    if(t==='NodeImage'){
+      const kids=n.Children||[];
+      const alt=kids.filter(c=>c.Type==='NodeLinkText').map(c=>syInline(c.Children)).join('')||n.Alt||'';
+      const dest=kids.filter(c=>c.Type==='NodeLinkDest').map(c=>c.Data||'').join('')||
+        (typeof n.Data==='string'&&/^(assets\/|https?:|\/)/.test(n.Data)?n.Data:'');
+      out+='!['+alt+']('+dest+')';continue;
+    }
+    if(t==='NodeBackslash'){out+='\\'+(n.Data||syInline(n.Children));continue;}
+    if(/^(NodeBang|NodeOpenBracket|NodeCloseBracket|NodeOpenParen|NodeCloseParen|NodeKramdownSpanIAL|NodeHeadingC8hMarker)$/.test(t))continue;
+    if(n.Children)out+=syInline(n.Children);
+  }
+  return out;
+}
+function syBlock(n,indent){
+  const t=n.Type||'',ch=n.Children||[];
+  if(t==='NodeDocument')return ch.map(c=>syBlock(c,'')).join('\n\n');
+  if(t==='NodeParagraph')return indent+syInline(ch);
+  if(t==='NodeHeading')return '#'.repeat(Math.min(6,n.HeadingLevel||1))+' '+syInline(ch);
+  if(t==='NodeText')return syInline([n]);
+  if(t==='NodeList'){
+    const out=[];
+    for(const li of ch){
+      if(li.Type!=='NodeListItem'){out.push(syBlock(li,indent));continue;}
+      const ld=li.ListData||{},marker=ld.Marker?syB64(ld.Marker):'-',clean=marker.replace(/[.)]$/,'');
+      const ordered=ld.Typ===1||/^\d+[.)]?$/.test(clean);
+      const task=li.Children&&li.Children.some(c=>c.Type==='NodeTaskListItemMarker');
+      const done=li.Children&&li.Children.some(c=>c.Type==='NodeTaskListItemMarker'&&c.TaskListItemChecked);
+      const bullet=task?'- ['+(done?'x':' ')+'] ':ordered?((clean||ld.Num||'1')+'. '):'- ';
+      const parts=li.Children.filter(c=>c.Type!=='NodeTaskListItemMarker').map((c,i)=>
+        i===0?syInline(c.Type==='NodeParagraph'?c.Children:[c]):syBlock(c,indent+'  '));
+      out.push(indent+bullet+parts.join('\n'+indent+'  '));
+    }
+    return out.join('\n');
+  }
+  if(t==='NodeBlockquote')return '> '+ch.map(c=>syBlock(c,'').replace(/\n/g,'\n> ')).join('\n> ');
+  if(t==='NodeCallout'){
+    const kind=(n.CalloutType||'NOTE').toUpperCase();
+    return '> [!'+kind+'] '+(n.CalloutIcon||'')+'\n'+ch.map(c=>'> '+syBlock(c,'')).join('\n');
+  }
+  if(t==='NodeThematicBreak')return '---';
+  if(t==='NodeCodeBlock'){
+    const info=ch.find(c=>c.Type==='NodeCodeBlockFenceInfoMarker');
+    const lang=info?syB64(info.CodeBlockInfo||''):'';
+    const code=ch.filter(c=>c.Type==='NodeCodeBlockCode').map(c=>c.Data||'').join('').replace(/\n$/,'');
+    return '```'+lang+'\n'+code+'\n```';
+  }
+  if(t==='NodeMathBlock')return '$$\n'+ch.filter(c=>c.Type==='NodeMathBlockContent').map(c=>c.Data||'').join('')+'\n$$';
+  if(t==='NodeTable'){
+    const rows=[];
+    for(const sec of ch)for(const r of sec.Children||[]){
+      if(r.Type!=='NodeTableRow')continue;
+      const cells=(r.Children||[]).map(c=>syInline(c.Children).replace(/\|/g,'\\|'));
+      rows.push('| '+cells.join(' | ')+' |');
+      if(sec.Type==='NodeTableHead')rows.push('| '+cells.map(()=>'---').join(' | ')+' |');
+    }
+    return rows.join('\n');
+  }
+  if(t==='NodeHTMLBlock')return n.Data||'';
+  if(/^(NodeBlockquoteMarker|NodeTaskListItemMarker|NodeCodeBlockFenceOpenMarker|NodeCodeBlockFenceCloseMarker|NodeMathBlockOpenMarker|NodeMathBlockCloseMarker)$/.test(t))return '';
+  if(ch.length)return ch.map(c=>syBlock(c,indent)).join('\n');
+  return syInline([n]);
+}
+
+/* 解析 .sy JSON → 笔记对象（兼容 Spec 2 AST 与旧版 Markdown 字段） */
+function parseSy(json,name){
+  const root=json&&json.root?json.root:json;
+  if(!root||typeof root!=='object')return null;
+  const props=root.Properties||{};
+  const attrs=root.Attributes||{};
+  let title=props.title||props.name||'';
+  let content='';
+  if(typeof root.Markdown==='string')content=root.Markdown;
+  else if(typeof props.markdown==='string')content=props.markdown;
+  else if(Array.isArray(root.Children)&&root.Children.length){
+    // Spec 2：Children 是 AST 节点，转成 Markdown
+    content=syBlock(root,'').trim();
+  }
+  if(!title){
+    const hm=content.match(/^#\s+(.+)$/m);
+    if(hm)title=hm[1].trim();
+  }
+  if(!title)title=name.replace(/\.sy$/i,'').split('/').pop();
+  let tags=[];
+  const tagVal=attrs.tags||props.tags;
+  if(Array.isArray(tagVal))tags=tagVal.map(String);
+  else if(typeof tagVal==='string')tags=tagVal.split(/[,，\s]+/).filter(Boolean);
+  Object.keys(attrs).forEach(k=>{
+    if(k!=='tags'&&/tag/i.test(k)){
+      const v=attrs[k];
+      if(Array.isArray(v))v.forEach(x=>tags.push(String(x)));
+      else if(typeof v==='string'&&v)tags.push(v);
+    }
+  });
+  const ft=folderTag(name);
+  if(ft&&!tags.includes(ft))tags.push(ft);
+  const createdAt=tsToDate(props.updated||props.created)||new Date().toISOString().slice(0,10);
+  return {title,content:content||'',createdAt,tags:[...new Set(tags)],folder:ft};
+}
+
+/* 解析 .md 文件（含 frontmatter）→ 笔记对象 */
+function parseMdNote(text,name){
+  const p=parseMd(text);
+  const ft=folderTag(name);
+  const tags=(p.tags||[]).slice();
+  if(ft&&!tags.includes(ft))tags.push(ft);
+  return {
+    title:p.title||name.replace(/\.md$/i,'').split('/').pop(),
+    content:p.content||'',
+    createdAt:p.date||new Date().toISOString().slice(0,10),
+    tags:[...new Set(tags)],
+    folder:ft
+  };
+}
+
+/* 主导入函数 */
+async function importZip(){
+  if(typeof JSZip==='undefined'){msg($('#importMsg'),'ZIP 解析库未加载（网络问题），请刷新后重试。',false);return;}
+  const file=$('#zipFile').files[0];
+  if(!file){msg($('#importMsg'),'请先选择一个 ZIP 文件。',false);return;}
+  msg($('#importMsg'),'正在解压 '+file.name+' …',true);
+  try{
+    const zip=await JSZip.loadAsync(await file.arrayBuffer());
+    const entries=zipEntries(zip);
+    const syFiles=entries.filter(e=>/\.sy$/i.test(e.name));
+    const mdFiles=entries.filter(e=>/\.md$/i.test(e.name)&&!/\/assets\//i.test(e.name));
+    const assetFiles=entries.filter(e=>/\/assets\//i.test(e.name));
+    const notes=[];
+    if(syFiles.length){
+      for(const e of syFiles){
+        const text=await e.entry.async('string');
+        let json;
+        try{json=JSON.parse(text);}catch(err){continue;}
+        const note=parseSy(json,e.name);
+        if(note&&note.content.trim())notes.push(note);
+      }
+      msg($('#importMsg'),'识别为思源数据 ZIP：'+syFiles.length+' 个 .sy 文件。',true);
+    }else if(mdFiles.length){
+      for(const e of mdFiles){
+        const text=await e.entry.async('string');
+        const note=parseMdNote(text,e.name);
+        if(note.content.trim())notes.push(note);
+      }
+      msg($('#importMsg'),'识别为 Markdown ZIP：'+mdFiles.length+' 个 .md 文件。',true);
+    }else{
+      msg($('#importMsg'),'ZIP 里没找到 .sy 或 .md 笔记文件。',false);return;
+    }
+    if(!notes.length){msg($('#importMsg'),'笔记文件都为空或无法解析。',false);return;}
+
+    // 图片：从 zip 的 assets/ 里读取，存为 base64 待上传
+    const imgMap=new Map();
+    for(const e of assetFiles){
+      if(!/\.(png|jpe?g|gif|webp|svg)$/i.test(e.name))continue;
+      const data=await e.entry.async('base64');
+      imgMap.set(e.name.split('/').pop(),data);
+      imgMap.set(e.name,data);
+    }
+    // 替换笔记正文里的图片路径
+    notes.forEach(n=>{
+      n.images=[];
+      n.content=n.content.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(full,alt,src)=>{
+        const key=src.split('/').pop().split('?')[0];
+        if(imgMap.has(key)){
+          const imgName='imports/'+decodeURIComponent(key).replace(/[^\w\u4e00-\u9fa5.\-]/g,'_');
+          if(!n.images.some(i=>i.path===imgName))n.images.push({path:imgName,data:imgMap.get(key)});
+          return '!['+alt+'](/assets/'+imgName+')';
+        }
+        return full;
+      });
+    });
+
+    noteLibrary=notes.map(n=>({...n,id:uuid(),selected:true}));
+    saveNoteLibrary();
+    renderNoteLibrary();
+    msg($('#importMsg'),'已导入 '+notes.length+' 篇笔记到笔记库（含 '+[...new Set(notes.flatMap(n=>n.images.map(i=>i.path)))].length+' 张图片）。',true);
+  }catch(e){
+    msg($('#importMsg'),'导入失败：'+e.message,false);
+  }
+}
+
+function renderNoteLibrary(){
+  $('#noteCount').textContent=noteLibrary.length;
+  const box=$('#noteList');
+  box.innerHTML='';
+  if(!noteLibrary.length){box.innerHTML='<p class="hint">笔记库是空的。选择一个思源 ZIP 导入。</p>';return;}
+  noteLibrary.forEach((n,i)=>{
+    const div=document.createElement('div');
+    div.className='note-item';
+    const cb=document.createElement('input');
+    cb.type='checkbox';cb.checked=!!n.selected;
+    cb.addEventListener('change',()=>{n.selected=cb.checked;saveNoteLibrary();});
+    const main=document.createElement('div');main.className='ni-main';
+    const b=document.createElement('b');b.textContent=n.title||'(无标题)';
+    const meta=document.createElement('div');meta.className='ni-meta';
+    meta.textContent=(n.createdAt||'')+(n.folder?(' · 文件夹：'+n.folder):'')+(n.images&&n.images.length?(' · '+n.images.length+' 张图'):'');
+    const tags=document.createElement('input');tags.className='ni-tags';
+    tags.value=(n.tags||[]).join(', ');tags.placeholder='标签（逗号分隔）';
+    tags.addEventListener('change',()=>{n.tags=tags.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);saveNoteLibrary();});
+    main.append(b,meta,tags);
+    const del=document.createElement('button');del.className='small danger';del.textContent='移除';
+    del.addEventListener('click',()=>{noteLibrary.splice(i,1);saveNoteLibrary();renderNoteLibrary();});
+    div.append(cb,main,del);
+    box.append(div);
+  });
+}
+
+/* 上传图片到仓库 assets/imports/ */
+async function uploadImages(notes,onProgress){
+  const all=new Map();
+  notes.forEach(n=>(n.images||[]).forEach(img=>{if(!all.has(img.path))all.set(img.path,img.data);}));
+  let done=0;
+  for(const [path,data] of all){
+    try{
+      let sha=null;
+      try{sha=(await apiGet('/contents/assets/'+path)).sha;}catch(e){}
+      await apiPut('assets/'+path,{message:'import: 上传图片 '+path,content:data,sha,encoding:'base64'});
+    }catch(e){console.warn('图片上传失败：'+path+' · '+e.message);}
+    done++;
+    if(onProgress)onProgress(done,all.size);
+  }
+}
+
+/* 生成文章并发布 */
+async function generatePosts(){
+  const chosen=noteLibrary.filter(n=>n.selected);
+  if(!chosen.length){msg($('#genMsg'),'请至少勾选一篇笔记。',false);return;}
+  if(!confirm('将 '+chosen.length+' 篇笔记生成文章并发布到线上？'))return;
+  msg($('#genMsg'),'正在上传图片（0/…）…',true);
+  try{
+    await uploadImages(chosen,(done,total)=>{
+      msg($('#genMsg'),'正在上传图片（'+done+'/'+total+'）…',true);
+    });
+    let added=0;
+    chosen.forEach(n=>{
+      const summary=(n.content||'').replace(/[#*\[\]>`]/g,'').replace(/\s+/g,' ').trim().slice(0,80);
+      const post={
+        id:uuid(),
+        title:n.title||'(无标题)',
+        summary:summary||n.title,
+        content:n.content||'',
+        createdAt:(n.createdAt||new Date().toISOString().slice(0,10))+'T12:00:00.000Z',
+        tags:[...new Set(n.tags||[])]
+      };
+      posts.push(post);
+      added++;
+    });
+    await savePosts();
+    // 从笔记库移除已生成的
+    noteLibrary=noteLibrary.filter(n=>!n.selected);
+    saveNoteLibrary();renderNoteLibrary();renderPosts();
+    msg($('#genMsg'),'已生成并发布 '+added+' 篇文章。',true);
+  }catch(e){
+    msg($('#genMsg'),'发布失败：'+e.message,false);
+  }
+}
+
+/* 事件绑定 */
+$('#importZipBtn').addEventListener('click',importZip);
+$('#clearNotesBtn').addEventListener('click',()=>{
+  if(!confirm('清空整个笔记库？此操作只影响本机，不影响已发布文章。'))return;
+  noteLibrary=[];saveNoteLibrary();renderNoteLibrary();
+});
+$('#selectAllNotesBtn').addEventListener('click',()=>{noteLibrary.forEach(n=>n.selected=true);saveNoteLibrary();renderNoteLibrary();});
+$('#deselectAllNotesBtn').addEventListener('click',()=>{noteLibrary.forEach(n=>n.selected=false);saveNoteLibrary();renderNoteLibrary();});
+$('#genPostsBtn').addEventListener('click',generatePosts);
+loadNoteLibrary();
+
 /* ---------- Tabs ---------- */
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   $$('.tabs button').forEach(x=>x.classList.remove('active'));
   b.classList.add('active');
   $('#tab-posts').classList.toggle('hidden',b.dataset.tab!=='posts');
   $('#tab-links').classList.toggle('hidden',b.dataset.tab!=='links');
+  $('#tab-import').classList.toggle('hidden',b.dataset.tab!=='import');
   $('#tab-about').classList.toggle('hidden',b.dataset.tab!=='about');
 }));
 
