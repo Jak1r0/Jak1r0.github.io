@@ -520,6 +520,27 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .info-grid{grid-template-columns:1fr}
   .c-row .v{font-size:15px}
 }
+/* ============ 标签筛选 ============ */
+.tag-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tag-chip{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.tag-chip:hover{color:var(--fg);border-color:color-mix(in srgb,var(--fg) 30%,var(--line))}
+.tag-chip.active{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tag-chip .cnt{opacity:.55;margin-left:6px;font-size:10px}
+.post-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.post-tags span{font-size:11px;letter-spacing:.05em;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);padding:3px 10px;border-radius:999px}
+/* ============ 友链 ============ */
+.links-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.link-card{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border:1px solid var(--line);border-radius:calc(var(--site-radius) * .82);background:var(--surface);transition:border-color var(--dur-mid),transform var(--dur-mid) cubic-bezier(.2,.8,.2,1),box-shadow var(--dur-mid)}
+.link-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-3px);box-shadow:0 18px 34px -26px color-mix(in srgb,var(--accent) 70%,transparent)}
+.link-card .lk-name{font-family:var(--f-display);font-weight:900;font-size:17px;line-height:1.4}
+.link-card .lk-url{color:var(--accent);text-decoration:none;font-size:13px;word-break:break-all}
+.link-card .lk-url:hover{text-decoration:underline}
+.link-card .lk-desc{color:var(--muted);font-size:12.5px;line-height:1.7}
+/* 阅读器标签 */
+.reader-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.reader-tags span{font-size:11.5px;letter-spacing:.05em;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);padding:4px 12px;border-radius:999px}
+@media (max-width:980px){.links-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.links-grid{grid-template-columns:1fr}}
 /* ============ 减弱动效 ============ */
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -555,6 +576,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
     <div class="nav-links">
       <a href="#posts">文章</a>
       <a href="#about">关于</a>
+      <a href="#links">友链</a>
       <a href="#contact">联系</a>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深浅色主题">
@@ -587,6 +609,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
         <h2 id="postsTitle">文章<em>ARTICLES</em></h2>
         <span class="sec-line"></span>
       </div>
+      <div class="tag-filter rv" id="tagFilter" role="group" aria-label="按标签筛选文章"></div>
       <div class="post-list" id="postList" aria-live="polite">
         <div class="post-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
@@ -734,6 +757,15 @@ html.lb-open,html.lb-open body{overflow:hidden}
       </div>
       <p class="c-note" id="contactNote">电话、邮件都行，看到就回。</p>
     </div>
+  </section>
+
+  <section id="links" aria-labelledby="linksTitle">
+    <div class="sec-head rv">
+      <span class="sec-num">05</span>
+      <h2 id="linksTitle">友链<em>LINKS</em></h2>
+      <span class="sec-line"></span>
+    </div>
+    <div class="links-grid" id="linksGrid"></div>
   </section>
 
   <footer class="foot">
@@ -904,7 +936,7 @@ observeReveals();
 /* 阅读进度 + 导航高亮 */
 const progressBar=$('#progressBar');
 const navLinks=$$('.nav-links a');
-const sections=['posts','about','work','contact'].map(id=>document.getElementById(id));
+const sections=['posts','about','work','links','contact'].map(id=>document.getElementById(id));
 let scrollTick=false;
 function onScroll(){
   if(scrollTick)return;
@@ -1160,12 +1192,21 @@ if(matchMedia('(pointer:fine)').matches&&!reduce.matches){
 }
 
 /* 文章：公开列表与 Markdown 阅读 */
-const POSTS_API='/functions/v1/app/api/posts';
+const POSTS_DATA='data/posts.json';
+const LINKS_DATA='data/links.json';
+const FALLBACK_LINKS=[
+  {name:'FocusNotes',url:'https://github.com/Jak1r0/FocusNotes',description:'待办 · 习惯 · 番茄钟：Windows 与 Android 的轻量专注工具。'},
+  {name:'Picture-Bed',url:'https://github.com/Jak1r0/Picture-Bed',description:'博客与生活照片的图床仓库。'},
+  {name:'GitHub',url:'https://github.com/Jak1r0',description:'代码都放这里。'}
+];
 const metaDescription=document.querySelector('meta[name="description"]');
 let siteTitle=document.title;
 let siteDescription=metaDescription?metaDescription.getAttribute('content')||'':'';
 let activePostId=null;
 let readerRequest=0;
+let allPosts=[];
+let activeTag='all';
+let postsCache=null;
 const readerDateFmt=new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'long',day:'numeric'});
 
 function formatReaderDate(value){
@@ -1225,12 +1266,49 @@ function postState(title,text){
   box.append(strong,span);
   return box;
 }
-function renderPostCards(posts){
+function visiblePosts(){
+  return activeTag==='all'?allPosts:allPosts.filter(p=>(p.tags||[]).includes(activeTag));
+}
+function readTagHash(){
+  const m=location.hash.match(/^#tag=(.+)$/);
+  return m?decodeURIComponent(m[1]):'all';
+}
+function syncTagHash(){
+  const want=activeTag==='all'?'#posts':'#tag='+encodeURIComponent(activeTag);
+  if(location.hash!==want)location.hash=want;
+}
+function renderTagFilter(){
+  const box=document.getElementById('tagFilter');
+  if(!box)return;
+  const counts=new Map();
+  allPosts.forEach(p=>(p.tags||[]).forEach(t=>counts.set(t,(counts.get(t)||0)+1)));
+  const tags=[...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh'));
+  box.replaceChildren();
+  const mk=(label,value)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='tag-chip'+(activeTag===value?' active':'');
+    b.dataset.tag=value;
+    b.textContent=label;
+    if(value!=='all'){const c=document.createElement('span');c.className='cnt';c.textContent=counts.get(value);b.append(c);}
+    b.addEventListener('click',()=>{activeTag=value;syncTagHash();renderTagFilter();renderPostCards();});
+    return b;
+  };
+  box.append(mk('全部','all'));
+  tags.forEach(([t])=>box.append(mk(t,t)));
+  box.hidden=!tags.length;
+}
+function renderPostCards(){
   const list=document.getElementById('postList');
   if(!list)return;
+  const posts=visiblePosts();
   list.replaceChildren();
-  if(!posts.length){
+  if(!allPosts.length){
     list.append(postState('还没有文章','新的文章会陆续放上来，先往下看看关于我。'));
+    return;
+  }
+  if(!posts.length){
+    list.append(postState('这个标签下还没有文章','换个标签看看，或者写一篇新的。'));
     return;
   }
   const fragment=document.createDocumentFragment();
@@ -1255,6 +1333,10 @@ function renderPostCards(posts){
     const summary=document.createElement('p');
     summary.textContent=post.summary||'';
 
+    const tags=document.createElement('div');
+    tags.className='post-tags';
+    (post.tags||[]).forEach(t=>{const s=document.createElement('span');s.textContent=t;tags.append(s);});
+
     const foot=document.createElement('div');
     foot.className='post-foot';
     const label=document.createElement('span');
@@ -1265,7 +1347,7 @@ function renderPostCards(posts){
     arrow.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
     foot.append(label,arrow);
 
-    card.append(top,title,summary,foot);
+    card.append(top,title,summary,tags,foot);
     fragment.append(card);
   });
   list.append(fragment);
@@ -1273,16 +1355,19 @@ function renderPostCards(posts){
 }
 async function loadPosts(){
   try{
-    const response=await fetch(POSTS_API,{cache:'no-store',headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)});
+    const response=await fetch(POSTS_DATA,{headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)});
     if(!response.ok)throw new Error('posts_http_'+response.status);
     const data=await response.json();
-    renderPostCards(Array.isArray(data.posts)?data.posts:[]);
+    allPosts=Array.isArray(data.posts)?data.posts.slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))):[];
+    postsCache=allPosts;
+    activeTag=readTagHash();
+    renderTagFilter();
+    renderPostCards();
   }catch(error){
-    // GitHub Pages 等纯静态托管没有 /functions 后端：文章列表按「还没有文章」优雅降级。
     const list=document.getElementById('postList');
     if(!list)return;
     list.replaceChildren();
-    list.append(postState('还没有文章','写点什么，让这里热闹起来。'));
+    list.append(postState('文章数据暂时没有加载出来','刷新页面再试一次。'));
   }
 }
 function readerBackLink(){
@@ -1352,6 +1437,12 @@ async function showReaderArticle(post){
   summary.className='reader-summary';
   summary.textContent=post.summary||'';
   head.append(kicker,title,summary);
+  if(post.tags&&post.tags.length){
+    const tags=document.createElement('div');
+    tags.className='reader-tags';
+    post.tags.forEach(t=>{const s=document.createElement('span');s.textContent=t;tags.append(s);});
+    head.append(tags);
+  }
 
   const body=document.createElement('div');
   body.className='md-body';
@@ -1387,20 +1478,22 @@ async function openReader(id){
   document.title='正在打开文章 · '+siteTitle;
   document.getElementById('posts')?.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});
   try{
-    const response=await fetch(POSTS_API+'/'+encodeURIComponent(id),{
-      cache:'no-store',headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)
-    });
+    let post=null;
+    if(postsCache)post=postsCache.find(p=>p.id===id);
+    if(!post){
+      const response=await fetch(POSTS_DATA,{headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)});
+      if(!response.ok)throw new Error('post_http_'+response.status);
+      const data=await response.json();
+      postsCache=Array.isArray(data.posts)?data.posts:[];
+      post=postsCache.find(p=>p.id===id);
+    }
     if(request!==readerRequest)return;
-    if(response.status===404){
+    if(!post){
       document.title='没有找到这篇文章 · '+siteTitle;
       if(metaDescription)metaDescription.setAttribute('content',siteDescription);
       reader.replaceChildren(readerError('这篇文章可能已经被删除。'));
       return;
     }
-    if(!response.ok)throw new Error('post_http_'+response.status);
-    const data=await response.json();
-    const post=data&&data.post;
-    if(!post||typeof post.content!=='string')throw new Error('post_invalid');
     await showReaderArticle(post);
   }catch(error){
     if(request!==readerRequest)return;
@@ -1426,7 +1519,43 @@ function routePosts(){
 }
 addEventListener('hashchange',routePosts);
 void loadPosts();
+void loadLinks();
 routePosts();
+
+async function loadLinks(){
+  const grid=document.getElementById('linksGrid');
+  if(!grid)return;
+  let links=FALLBACK_LINKS;
+  try{
+    const response=await fetch(LINKS_DATA,{headers:{accept:'application/json'},signal:AbortSignal.timeout(6000)});
+    if(response.ok){
+      const data=await response.json();
+      if(Array.isArray(data.links)&&data.links.length)links=data.links;
+    }
+  }catch(error){/* 读取失败时静默回退到内置友链 */}
+  grid.replaceChildren();
+  const fragment=document.createDocumentFragment();
+  links.forEach((lk,i)=>{
+    const card=document.createElement('a');
+    card.className='link-card rv';
+    card.href=lk.url||'#';
+    if(/^https?:/i.test(lk.url||'')){card.target='_blank';card.rel='noopener noreferrer';}
+    card.style.setProperty('--d',(Math.min(i,5)*.055)+'s');
+    const name=document.createElement('span');
+    name.className='lk-name';
+    name.textContent=lk.name||'未命名';
+    const url=document.createElement('span');
+    url.className='lk-url';
+    url.textContent=String(lk.url||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
+    const desc=document.createElement('span');
+    desc.className='lk-desc';
+    desc.textContent=lk.description||'';
+    card.append(name,url,desc);
+    fragment.append(card);
+  });
+  grid.append(fragment);
+  observeReveals(grid);
+}
 
 /* 同源内容接口：失败时保留页面里的静态版本 */
 const CONTENT_API='/functions/v1/app/api/content';
