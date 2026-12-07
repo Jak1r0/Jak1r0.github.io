@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>p1xeL 后台 · 文章与友链管理</title>
+<style>
+:root{
+  --bg:#0b1020; --surface:#121a30; --surface2:#0e1526; --line:#25305a;
+  --fg:#e8ecfa; --muted:#8b96b8; --accent:#5b7bff; --danger:#ff6b6b; --ok:#3fbf7f;
+  --radius:14px; --dur:220ms;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;font-size:14px;line-height:1.7}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:.02em}
+h2{font-size:16px;margin:0 0 14px}
+.sub{color:var(--muted);font-size:12.5px;margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:180px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+input,textarea,select{width:100%;background:var(--surface2);border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:9px 12px;font:inherit;outline:none;transition:border-color var(--dur)}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:260px;font-family:"JetBrains Mono",Consolas,monospace;font-size:13px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--surface2);color:var(--fg);border-radius:10px;padding:9px 16px;font:inherit;transition:background var(--dur),border-color var(--dur),color var(--dur)}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#0b1020;font-weight:700}
+button.primary:hover{filter:brightness(1.1)}
+button.danger{color:var(--danger);border-color:#5a2a33}
+button.danger:hover{background:#2a1418;border-color:var(--danger)}
+button.small{padding:5px 10px;font-size:12px;border-radius:8px}
+.tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:0}
+.tabs button{border:0;background:none;border-radius:10px 10px 0 0;padding:9px 16px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.active{color:var(--fg);border-bottom-color:var(--accent)}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .t span{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chip{font-size:11.5px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:#b9c8ff}
+.msg{padding:11px 14px;border-radius:10px;font-size:13px;margin:10px 0;display:none}
+.msg.show{display:block}
+.msg.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:#8fe0b5;border:1px solid #245c44}
+.msg.err{background:color-mix(in srgb,var(--danger) 12%,transparent);color:#ffb3b3;border:1px solid #5a2a33}
+.hint{font-size:12px;color:var(--muted);line-height:1.8}
+.hint code{background:var(--surface2);padding:1px 6px;border-radius:6px;font-size:12px}
+.gate{max-width:520px;margin:12vh auto 0;text-align:left}
+.hidden{display:none!important}
+@media (max-width:640px){.row>*{min-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 登录：token 门禁 -->
+  <div id="gate" class="card gate">
+    <h1>p1xeL 后台</h1>
+    <p class="sub">文章 · 友链 · 直接发布到 GitHub Pages。Token 只保存在你这台浏览器的 localStorage 里，不会上传到任何服务器。</p>
+    <label>Fine-grained Personal Access Token</label>
+    <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off">
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="primary" id="loginBtn">进入后台</button>
+      <button id="helpBtn">Token 怎么建？</button>
+    </div>
+    <div id="gateMsg" class="msg"></div>
+    <details style="margin-top:16px"><summary class="hint" style="cursor:pointer">直接粘贴上次的 token（已保存在本机）</summary>
+      <div class="row" style="margin-top:8px"><input id="tokenPaste" type="password" placeholder="可选：手动粘贴"></div>
+    </details>
+  </div>
+
+  <!-- 后台主体 -->
+  <div id="app" class="hidden">
+    <div class="row" style="align-items:center">
+      <div><h1>p1xeL 后台</h1><div class="sub" id="who"></div></div>
+      <div style="flex:0 0 auto"><button id="logoutBtn">退出</button></div>
+    </div>
+
+    <div class="tabs">
+      <button data-tab="posts" class="active">文章</button>
+      <button data-tab="links">友链</button>
+      <button data-tab="about">说明</button>
+    </div>
+
+    <!-- 文章 -->
+    <div id="tab-posts">
+      <div class="card">
+        <div class="row" style="align-items:center">
+          <h2 style="margin:0;flex:1">文章列表（<span id="postCount">0</span>）</h2>
+          <button id="newPostBtn">新建文章</button>
+          <button id="importMdBtn">导入 MD 文件</button>
+          <input id="mdFile" type="file" accept=".md,.markdown,text/markdown" class="hidden">
+        </div>
+        <div id="postList"></div>
+      </div>
+
+      <div id="postEditor" class="card hidden">
+        <h2 id="editorTitle">新建文章</h2>
+        <div class="row">
+          <div style="flex:2"><label>标题</label><input id="fTitle" placeholder="文章标题"></div>
+          <div style="flex:1"><label>发布日期</label><input id="fDate" type="date"></div>
+        </div>
+        <label>摘要（列表卡片上显示的一句话）</label>
+        <input id="fSummary" placeholder="一句话摘要">
+        <label>标签（逗号分隔，可自定义，如：徒步小记, CS笔记, 灵光一闪, 日常感悟）</label>
+        <input id="fTags" placeholder="徒步小记, 日常感悟">
+        <label>正文（Markdown）</label>
+        <textarea id="fContent" placeholder="粘贴 Markdown 正文……"></textarea>
+        <div class="row" style="margin-top:16px;align-items:center">
+          <button class="primary" id="savePostBtn">保存并发布</button>
+          <button id="cancelEditBtn">取消</button>
+          <span class="hint" id="editorNote"></span>
+        </div>
+        <div id="editorMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <!-- 友链 -->
+    <div id="tab-links" class="hidden">
+      <div class="card">
+        <div class="row" style="align-items:center">
+          <h2 style="margin:0;flex:1">友链列表（<span id="linkCount">0</span>）</h2>
+          <button id="newLinkBtn">添加友链</button>
+        </div>
+        <div id="linkList"></div>
+      </div>
+      <div id="linkEditor" class="card hidden">
+        <h2 id="linkEditorTitle">添加友链</h2>
+        <label>名称</label><input id="lName" placeholder="站点名">
+        <label>地址</label><input id="lUrl" placeholder="https://…">
+        <label>简介</label><input id="lDesc" placeholder="一句话介绍">
+        <div class="row" style="margin-top:16px">
+          <button class="primary" id="saveLinkBtn">保存并发布</button>
+          <button id="cancelLinkBtn">取消</button>
+        </div>
+        <div id="linkEditorMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <!-- 说明 -->
+    <div id="tab-about" class="hidden">
+      <div class="card">
+        <h2>工作原理</h2>
+        <p class="hint">
+          后台是纯静态页面，保存时直接用你的 Token 调用 GitHub Contents API，把 <code>data/posts.json</code> / <code>data/links.json</code> 提交到 <code>Jak1r0/Jak1r0.github.io</code> 仓库，前台几分钟内自动生效。<br><br>
+          Token 存于本机浏览器 localStorage（键 <code>p1xel-admin-token</code>），不经过任何第三方。为安全起见，建议给后台单独建一个只授权这一个仓库的 Token。
+        </p>
+      </div>
+      <div class="card">
+        <h2>Token 怎么建</h2>
+        <p class="hint">
+          1. 打开 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub Token 设置页</a>，点 <b>Fine-grained tokens → New token</b><br>
+          2. <b>Repository access</b> 选 <b>Only select repositories</b>，勾选 <code>Jak1r0/Jak1r0.github.io</code><br>
+          3. <b>Repository permissions</b> 里给 <b>Contents: Read and write</b><br>
+          4. 生成后复制 <code>github_pat_…</code> 粘到登录框
+        </p>
+      </div>
+    </div>
+
+    <div id="globalMsg" class="msg"></div>
+  </div>
+</div>
+
+<script>
+const API='https://api.github.com/repos/Jak1r0/Jak1r0.github.io';
+const POSTS_PATH='data/posts.json';
+const LINKS_PATH='data/links.json';
+const TOKEN_KEY='p1xel-admin-token';
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+
+let token='';
+let posts=[];
+let links=[];
+let editingPost=null;   // null=新建, object=编辑
+let editingLink=null;
+
+function msg(el,text,ok){el.textContent=text;el.className='msg show '+(ok?'ok':'err');}
+function clearMsg(el){el.className='msg';el.textContent='';}
+
+/* ---------- GitHub API ---------- */
+async function apiGet(path){
+  const r=await fetch(API+path,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+  if(!r.ok)throw new Error('GET '+path+' → HTTP '+r.status);
+  return r.json();
+}
+async function apiPut(path,payload){
+  const r=await fetch(API+path,{method:'PUT',
+    headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json', 'Content-Type':'application/json'},
+    body:JSON.stringify(payload)});
+  if(!r.ok){
+    let detail='';
+    try{detail=(await r.json()).message||''}catch(e){}
+    throw new Error('PUT '+path+' → HTTP '+r.status+(detail?' · '+detail:''));
+  }
+  return r.json();
+}
+
+/* ---------- 登录 ---------- */
+$('#loginBtn').addEventListener('click',async()=>{
+  const t=($('#tokenInput').value||$('#tokenPaste').value||'').trim();
+  if(!t){msg($('#gateMsg'),'请先填入 Token。',false);return;}
+  try{
+    const u=await apiGet('/contents/.nojekyll');   // 轻量验证
+    token=t;localStorage.setItem(TOKEN_KEY,t);
+    enterApp(u);   // any 200 proves token works
+  }catch(e){msg($('#gateMsg'),'Token 验证失败：'+e.message,false);}
+});
+$('#helpBtn').addEventListener('click',()=>{
+  alert('1) GitHub → Settings → Developer settings → Fine-grained tokens → New token\n2) Repository access 只勾 Jak1r0/Jak1r0.github.io\n3) Permissions 里 Contents 设为 Read and write\n4) 复制 github_pat_… 粘到上面的输入框');
+});
+
+function enterApp(){
+  $('#gate').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  $('#who').textContent='已连接 Jak1r0/Jak1r0.github.io · Token 存于本机浏览器';
+  loadAll();
+}
+$('#logoutBtn').addEventListener('click',()=>{
+  localStorage.removeItem(TOKEN_KEY);
+  location.reload();
+});
+
+/* ---------- 数据加载 ---------- */
+async function loadAll(){
+  try{
+    const [p,l]=await Promise.all([apiGet('/contents/'+POSTS_PATH),apiGet('/contents/'+LINKS_PATH)]);
+    const pData=JSON.parse(base64ToUtf8(p.content||'{}'));
+    const lData=JSON.parse(base64ToUtf8(l.content||'{}'));
+    posts=Array.isArray(pData.posts)?pData.posts:[];
+    links=Array.isArray(lData.links)?lData.links:[];
+    renderPosts();renderLinks();
+  }catch(e){
+    msg($('#globalMsg'),'加载数据失败：'+e.message+'（仓库里可能还没有 data/ 文件，先新建一篇即可）',false);
+  }
+}
+function base64ToUtf8(b64){
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+/* ---------- 文章 ---------- */
+function renderPosts(){
+  $('#postCount').textContent=posts.length;
+  const box=$('#postList');
+  box.innerHTML='';
+  posts.slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))).forEach(p=>{
+    const div=document.createElement('div');
+    div.className='item';
+    const t=document.createElement('div');t.className='t';
+    const b=document.createElement('b');b.textContent=p.title||'(无标题)';
+    const s=document.createElement('span');s.textContent=(p.createdAt||'').slice(0,10)+(p.summary?(' · '+p.summary):'');
+    t.append(b,s);
+    const chips=document.createElement('div');chips.className='chips';
+    (p.tags||[]).forEach(tg=>{const c=document.createElement('span');c.className='chip';c.textContent=tg;chips.append(c);});
+    t.append(chips);
+    const edit=document.createElement('button');edit.className='small';edit.textContent='编辑';
+    edit.addEventListener('click',()=>openPostEditor(p));
+    const del=document.createElement('button');del.className='small danger';del.textContent='删除';
+    del.addEventListener('click',async()=>{
+      if(!confirm('删除《'+(p.title||'无标题')+'》并发布？'))return;
+      posts=posts.filter(x=>x.id!==p.id);
+      try{await savePosts();renderPosts();msg($('#globalMsg'),'已删除并发布。',true);}
+      catch(e){renderPosts();msg($('#globalMsg'),'删除失败：'+e.message,false);}
+    });
+    div.append(t,edit,del);
+    box.append(div);
+  });
+  if(!posts.length)box.innerHTML='<p class="hint">还没有文章。点「新建文章」或「导入 MD 文件」写第一篇。</p>';
+}
+
+$('#newPostBtn').addEventListener('click',()=>openPostEditor(null));
+function openPostEditor(post){
+  editingPost=post;
+  $('#editorTitle').textContent=post?'编辑文章':'新建文章';
+  $('#fTitle').value=post?(post.title||''):'';
+  $('#fSummary').value=post?(post.summary||''):'';
+  $('#fContent').value=post?(post.content||''):'';
+  $('#fDate').value=post?(post.createdAt||'').slice(0,10):new Date().toISOString().slice(0,10);
+  $('#fTags').value=post?((post.tags||[]).join(', ')):'';
+  $('#postEditor').classList.remove('hidden');
+  $('#editorNote').textContent=post?'编辑后保存即更新线上版本。':'新建保存后即发布，前台几分钟内可见。';
+  clearMsg($('#editorMsg'));
+  $('#postEditor').scrollIntoView({behavior:'smooth'});
+}
+$('#cancelEditBtn').addEventListener('click',()=>{$('#postEditor').classList.add('hidden');editingPost=null;});
+
+$('#savePostBtn').addEventListener('click',async()=>{
+  if(editingPost&&!confirm('保存并发布这篇修改？'))return;
+  const title=$('#fTitle').value.trim();
+  const content=$('#fContent').value;
+  if(!title){msg($('#editorMsg'),'标题不能为空。',false);return;}
+  if(!content.trim()){msg($('#editorMsg'),'正文不能为空。',false);return;}
+  const tags=$('#fTags').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
+  const dateVal=$('#fDate').value||new Date().toISOString().slice(0,10);
+  const summary=$('#fSummary').value.trim()||title;
+  const id=editingPost?editingPost.id:uuid();
+  const createdAt=editingPost?(editingPost.createdAt||(dateVal+'T12:00:00.000Z')):(dateVal+'T12:00:00.000Z');
+  const post={id,title,summary,content,createdAt,tags};
+  if(editingPost){
+    const i=posts.findIndex(p=>p.id===id);
+    posts[i]=post;
+  }else{
+    posts.push(post);
+  }
+  try{
+    await savePosts();
+    msg($('#editorMsg'),'已发布。',true);
+    $('#postEditor').classList.add('hidden');
+    editingPost=null;
+    renderPosts();
+  }catch(e){msg($('#editorMsg'),'发布失败：'+e.message,false);}
+});
+
+async function savePosts(){
+  const b64=btoa(unescape(encodeURIComponent(JSON.stringify({posts},null,2))));
+  let sha=null;
+  try{sha=(await apiGet(POSTS_PATH)).sha}catch(e){/* 新文件 */}
+  await apiPut(POSTS_PATH,{message:'admin: 更新文章列表',content:b64,sha});
+}
+
+/* ---------- MD 导入 ---------- */
+$('#importMdBtn').addEventListener('click',()=>$('#mdFile').click());
+$('#mdFile').addEventListener('change',e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const text=String(reader.result||'');
+    const parsed=parseMd(text);
+    openPostEditor(null);
+    $('#fTitle').value=parsed.title||file.name.replace(/\.md$/i,'');
+    $('#fSummary').value=parsed.summary||'';
+    $('#fContent').value=parsed.content;
+    $('#fDate').value=parsed.date||new Date().toISOString().slice(0,10);
+    $('#fTags').value=(parsed.tags||[]).join(', ');
+    $('#editorNote').textContent='已从 '+file.name+' 解析 frontmatter，检查无误后点「保存并发布」。';
+    clearMsg($('#editorMsg'));
+  };
+  reader.readAsText(file,'utf-8');
+  e.target.value='';
+});
+function parseMd(text){
+  const out={title:'',summary:'',date:'',tags:[],content:text};
+  const m=text.match(/^---\s*\n([\s\S]*?)\n---\s*\n/);
+  if(m){
+    const fm=m[1];
+    out.content=text.slice(m[0].length);
+    const titleM=fm.match(/^title:\s*(.+)$/m);
+    if(titleM)out.title=titleM[1].trim().replace(/^["']|["']$/g,'');
+    const tagsM=fm.match(/^tags:\s*\[(.*)\]$/m)||fm.match(/^tags:\s*$/m);
+    if(tagsM){
+      if(tagsM[1])out.tags=tagsM[1].split(',').map(s=>s.trim().replace(/^["']|["']$/g,'')).filter(Boolean);
+      else{
+        const block=text.slice(0,text.indexOf(m[0])+m[0].length);
+        const after=block.slice(block.indexOf('tags:')+5);
+        const arr=after.match(/^\s*\n?\s*-\s*(.+)$/gm)||[];
+        out.tags=arr.map(s=>s.replace(/^\s*-\s*/,'').trim().replace(/^["']|["']$/g,'')).filter(Boolean);
+      }
+    }
+    const dateM=fm.match(/^date:\s*(.+)$/m);
+    if(dateM)out.date=dateM[1].trim().replace(/^["']|["']$/g,'');
+    const sumM=fm.match(/^summary:\s*(.+)$/m);
+    if(sumM)out.summary=sumM[1].trim().replace(/^["']|["']$/g,'');
+  }
+  if(!out.title){
+    const hm=text.match(/^#\s+(.+)$/m);
+    if(hm)out.title=hm[1].trim();
+  }
+  return out;
+}
+
+/* ---------- 友链 ---------- */
+function renderLinks(){
+  $('#linkCount').textContent=links.length;
+  const box=$('#linkList');
+  box.innerHTML='';
+  links.forEach((lk,i)=>{
+    const div=document.createElement('div');
+    div.className='item';
+    const t=document.createElement('div');t.className='t';
+    const b=document.createElement('b');b.textContent=lk.name||'(未命名)';
+    const s=document.createElement('span');s.textContent=(lk.url||'')+(lk.description?(' · '+lk.description):'');
+    t.append(b,s);
+    const edit=document.createElement('button');edit.className='small';edit.textContent='编辑';
+    edit.addEventListener('click',()=>openLinkEditor(i));
+    const del=document.createElement('button');del.className='small danger';del.textContent='删除';
+    del.addEventListener('click',async()=>{
+      if(!confirm('删除友链「'+(lk.name||'')+'」并发布？'))return;
+      links.splice(i,1);
+      try{await saveLinks();renderLinks();msg($('#globalMsg'),'已删除并发布。',true);}
+      catch(e){renderLinks();msg($('#globalMsg'),'删除失败：'+e.message,false);}
+    });
+    div.append(t,edit,del);
+    box.append(div);
+  });
+  if(!links.length)box.innerHTML='<p class="hint">还没有友链。点「添加友链」。</p>';
+}
+$('#newLinkBtn').addEventListener('click',()=>openLinkEditor(null));
+function openLinkEditor(idx){
+  editingLink=idx;
+  $('#linkEditorTitle').textContent=idx==null?'添加友链':'编辑友链';
+  const lk=idx==null?{name:'',url:'',description:''}:links[idx];
+  $('#lName').value=lk.name||'';
+  $('#lUrl').value=lk.url||'';
+  $('#lDesc').value=lk.description||'';
+  $('#linkEditor').classList.remove('hidden');
+  clearMsg($('#linkEditorMsg'));
+}
+$('#cancelLinkBtn').addEventListener('click',()=>{$('#linkEditor').classList.add('hidden');editingLink=null;});
+$('#saveLinkBtn').addEventListener('click',async()=>{
+  const name=$('#lName').value.trim();
+  const url=$('#lUrl').value.trim();
+  if(!name||!url){msg($('#linkEditorMsg'),'名称和地址不能为空。',false);return;}
+  const link={name,url,description:$('#lDesc').value.trim()};
+  if(editingLink==null)links.push(link);
+  else links[editingLink]=link;
+  try{
+    await saveLinks();
+    msg($('#linkEditorMsg'),'已发布。',true);
+    $('#linkEditor').classList.add('hidden');
+    editingLink=null;
+    renderLinks();
+  }catch(e){msg($('#linkEditorMsg'),'发布失败：'+e.message,false);}
+});
+async function saveLinks(){
+  const b64=btoa(unescape(encodeURIComponent(JSON.stringify({links},null,2))));
+  let sha=null;
+  try{sha=(await apiGet(LINKS_PATH)).sha}catch(e){}
+  await apiPut(LINKS_PATH,{message:'admin: 更新友链列表',content:b64,sha});
+}
+
+/* ---------- Tabs ---------- */
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  $$('.tabs button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  $('#tab-posts').classList.toggle('hidden',b.dataset.tab!=='posts');
+  $('#tab-links').classList.toggle('hidden',b.dataset.tab!=='links');
+  $('#tab-about').classList.toggle('hidden',b.dataset.tab!=='about');
+}));
+
+function uuid(){
+  if(crypto.randomUUID)return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{
+    const r=Math.random()*16|0;return (c==='x'?r:(r&0x3|0x8)).toString(16);
+  });
+}
+
+/* 自动登录 */
+(function(){
+  const saved=localStorage.getItem(TOKEN_KEY);
+  if(saved){
+    token=saved;
+    $('#tokenInput').value=saved;
+    fetch(API+'/contents/.nojekyll',{headers:{Authorization:'Bearer '+saved,Accept:'application/vnd.github+json'}})
+      .then(r=>{if(r.ok)enterApp();else localStorage.removeItem(TOKEN_KEY);})
+      .catch(()=>{});
+  }
+})();
+</script>
+</body>
+</html>
