@@ -517,7 +517,11 @@ function parseMd(text){
         const block=text.slice(0,text.indexOf(m[0])+m[0].length);
         const after=block.slice(block.indexOf('tags:')+5);
         const arr=after.match(/^\s*\n?\s*-\s*(.+)$/gm)||[];
-        out.tags=arr.map(s=>s.replace(/^\s*-\s*/,'').trim().replace(/^["']|["']$/g,'')).filter(Boolean);
+        // 排除 frontmatter 闭合定界符（--- / ...）被误当列表项：先按原始行过滤，再剥离
+        out.tags=arr
+          .filter(s=>/^\s*[-]{3,}\s*$/.test(s)||/^\s*[.]{3,}\s*$/.test(s)?false:true)
+          .map(s=>s.replace(/^\s*-\s*/,'').trim().replace(/^["']|["']$/g,''))
+          .filter(Boolean);
       }
     }
     const dateM=fm.match(/^date:\s*(.+)$/m);
@@ -771,7 +775,7 @@ function parseSy(json,name){
   const ft=folderTag(name);
   if(ft&&!tags.includes(ft))tags.push(ft);
   const createdAt=tsToDate(props.updated||props.created)||new Date().toISOString().slice(0,10);
-  return {title,content:content||'',createdAt,tags:[...new Set(tags)],folder:ft};
+  return {title,content:optimizeText(content||''),createdAt,tags:[...new Set(tags)],folder:ft,suggested:suggestTags({title,content})};
 }
 
 /* 解析 .md 文件（含 frontmatter）→ 笔记对象 */
@@ -780,13 +784,70 @@ function parseMdNote(text,name){
   const ft=folderTag(name);
   const tags=(p.tags||[]).slice();
   if(ft&&!tags.includes(ft))tags.push(ft);
+  const content=optimizeText(p.content||'');
   return {
     title:p.title||name.replace(/\.md$/i,'').split('/').pop(),
-    content:p.content||'',
+    content,
     createdAt:p.date||new Date().toISOString().slice(0,10),
     tags:[...new Set(tags)],
-    folder:ft
+    folder:ft,
+    suggested:suggestTags({title:p.title||'',content})
   };
+}
+
+/* ===== 文本优化：公式语法统一、代码块语言标记、标题层级、空行清理 ===== */
+function optimizeText(content){
+  let s=String(content||'');
+  // 1) LaTeX 公式语法 → $ 语法（思源可能导出 \\( \\[ ）
+  s=s.replace(/\\\(([\s\S]+?)\\\)/g,(m,b)=>'$'+b+'$');
+  s=s.replace(/\\\[([\s\S]+?)\\\]/g,(m,b)=>'$$\n'+b+'\n$$');
+  // 2) 代码块语言标记：无标记的按内容猜
+  s=s.replace(/```\n/g,(m)=>{return '```text\n'});
+  s=s.replace(/(^|\n)```\n/g,(m)=>{return '$1```text\n'});
+  // 3) 标题层级连续化（#### → ####，跳级修正）
+  const levels=[];
+  s=s.replace(/^(#{1,6})\s/gm,(m,h)=>{
+    const n=h.length;
+    const prev=levels.length?levels[levels.length-1]:0;
+    // 不允许跳级超过 1 级
+    const fixed=Math.min(n,prev+1);
+    levels.push(fixed);
+    return '#'.repeat(fixed)+' ';
+  });
+  // 4) 多余空行：3+ 连续空行 → 2
+  s=s.replace(/\n{4,}/g,'\n\n\n');
+  // 5) 行尾空白
+  s=s.replace(/[ \t]+$/gm,'');
+  return s;
+}
+/* ===== 推荐标签：标题分词 + 代码语言 + 关键词 ===== */
+const TAG_RULES=[
+  {tag:'CS笔记',words:['算法','排序','数据结构','操作系统','体系结构','计算机','编译','网络','进程','存储','内存','CPU','指令','缓存','python','c语言','c++','java','代码','编程','程序','函数','指针','链表','树','图','动态规划','递归','复杂度','cpu','ic','cpi','指令集','汇编','微程序','流水线','cache','amdahl','系统结构','计算机组成','存储器','总线','中断','dma','io','操作系统','os','编译原理','软件工程','数据库','sql','机器学习','深度学习','神经网络']},
+  {tag:'徒步小记',words:['徒步','骑行','爬山','登山','户外','路线','装备','骑行','钱塘江','福泉山','茶垄','骑行','km','公里','出发','到达','风景','徒步']},
+  {tag:'日常感悟',words:['随笔','感悟','生活','心情','日记','记录','随想','思考','成长','生活','日常','平凡','认真','慢慢','时间','生活']},
+  {tag:'灵光一闪',words:['想法','灵感','点子','突然','想到','灵感','创意','新方法','优化','改进','发现']},
+];
+function suggestTags(note){
+  const text=((note.title||'')+' '+(note.content||'')).toLowerCase();
+  const scored=new Map();
+  for(const rule of TAG_RULES){
+    let score=0;
+    for(const w of rule.words){
+      const n=text.split(w.toLowerCase()).length-1;
+      if(n>0)score+=n;
+    }
+    if(score>0)scored.set(rule.tag,score);
+  }
+  // 代码语言倾向
+  const lang=(note.content||'').match(/```(python|c|cpp|java)/);
+  if(lang&&!scored.has('CS笔记'))scored.set('CS笔记',2);
+  // 与预设标签对齐（presetTags 里有的优先）
+  const preset=(typeof presetTags!=='undefined'?presetTags:[]);
+  const ordered=[...scored.entries()].sort((a,b)=>b[1]-a[1]);
+  const out=ordered.slice(0,4).map(e=>e[0]);
+  // 预设标签里没被命中的也带上（若内容里有命中词）
+  for(const t of preset){if(!out.includes(t)&&scored.has(t))out.push(t);}
+  return out.slice(0,4);
 }
 
 /* 主导入函数 */
@@ -845,10 +906,14 @@ async function importZip(){
       });
     });
 
-    noteLibrary=notes.map(n=>({...n,id:uuid(),selected:true}));
+    noteLibrary=notes.map(n=>{
+      const merged=[...new Set([...(n.tags||[]),...(n.suggested||[])])];
+      return {...n,tags:merged,suggested:n.suggested||[]};
+    });
     saveNoteLibrary();
     renderNoteLibrary();
-    msg($('#importMsg'),'已导入 '+notes.length+' 篇笔记到笔记库（含 '+[...new Set(notes.flatMap(n=>n.images.map(i=>i.path)))].length+' 张图片）。',true);
+    const withSug=notes.filter(n=>(n.suggested||[]).length).length;
+    msg($('#importMsg'),'已导入 '+notes.length+' 篇笔记到笔记库（含 '+[...new Set(notes.flatMap(n=>n.images.map(i=>i.path)))].length+' 张图片'+(withSug?('，'+withSug+' 篇已自动推荐标签，可在笔记库修改'):'')+'）。',true);
   }catch(e){
     msg($('#importMsg'),'导入失败：'+e.message,false);
   }
@@ -868,7 +933,8 @@ function renderNoteLibrary(){
     const main=document.createElement('div');main.className='ni-main';
     const b=document.createElement('b');b.textContent=n.title||'(无标题)';
     const meta=document.createElement('div');meta.className='ni-meta';
-    meta.textContent=(n.createdAt||'')+(n.folder?(' · 文件夹：'+n.folder):'')+(n.images&&n.images.length?(' · '+n.images.length+' 张图'):'');
+    const suggested=(n.suggested||[]).filter(s=>(n.tags||[]).includes(s));
+    meta.textContent=(n.createdAt||'')+(n.folder?(' · 文件夹：'+n.folder):'')+(n.images&&n.images.length?(' · '+n.images.length+' 张图'):'')+(suggested.length?(' · 推荐标签：'+suggested.join('、')):'');
     const tags=document.createElement('input');tags.className='ni-tags';
     tags.value=(n.tags||[]).join(', ');tags.placeholder='标签（逗号分隔）';
     tags.addEventListener('change',()=>{n.tags=tags.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);saveNoteLibrary();});
