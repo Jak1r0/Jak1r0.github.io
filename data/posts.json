@@ -3,7 +3,7 @@
     {
       "id": "cc785dcf-c01f-4378-84ec-b5b0aa59cd5c",
       "title": "2026-10-27",
-      "summary": "要成为AI的高效使用者 头脑风暴：如何成为 AI 的高效使用者 一、明确目标与角色 - 把 AI 当作“能力放大器”，而不是替代自己思考的工具。 - 使用前先问",
+      "summary": "如何把 AI 当能力放大器：明确目标角色、结构化提问、分步拆解任务",
       "content": "要成为AI的高效使用者\n\n## 头脑风暴：如何成为 AI 的高效使用者\n\n### 一、明确目标与角色\n\n- 把 AI 当作“能力放大器”，而不是替代自己思考的工具。\n- 使用前先问自己：我要解决什么问题？期望得到什么结果？\n- 区分“查资料”“写初稿”“做分析”“学知识”等不同使用场景。\n- 为 AI 设定清晰角色：老师、编辑、程序员、分析师、翻译、教练等。\n- 明确最终负责人是自己，AI 输出需要人工判断。\n\n### 二、学会提问与表达需求\n\n- 使用具体、清晰、有上下文的提示词，而不是模糊问题。\n- 提供背景信息：目标受众、用途、风格、字数、格式、限制条件。\n- 使用“角色 + 任务 + 要求 + 输出格式”的结构化提示。\n- 一次只聚焦一个核心任务，复杂任务拆分成多步。\n- 给 AI 提供示例，让它模仿你想要的风格或格式。\n- 明确告知“不要做什么”，例如不要使用术语、不要超过 500 字。\n- 不确定时，先让 AI 复述任务，确认理解一致。\n\n### 三、掌握迭代与对话技巧\n\n- 把第一次回答当作草稿，继续追问、修改、优化。\n- 学会说：“换一种说法”“更简洁一些”“给出三个不同版本”。\n- 对不满意的地方精准指出，而不是重新从头提问。\n- 使用追问链：先要框架，再要细节，最后要润色。\n- 让 AI 解释它的思路，而不只是给出答案。\n- 对重要答案要求来源、依据或推导过程。\n- 保存高质量提示词，建立自己的提示词库。\n\n### 四、善用 AI 的不同能力\n\n- 文本处理：总结、改写、翻译、润色、扩写、缩写、校对。\n- 知识学习：用苏格拉底式提问、费曼学习法、类比解释。\n- 编程开发：写代码、调试、解释代码、生成测试用例、优化性能。\n- 数据分析：整理表格、识别模式、生成公式、解释数据含义。\n- 决策支持：列出利弊、评估风险、提出替代方案、模拟结果。\n- 创意激发：头脑风暴、起名字、写标题、构思故事、设计产品。\n- 自动化协助：生成邮件模板、会议纪要、周报、合同草稿。\n\n### 五、提升信息辨别与验证能力\n\n- 不默认 AI 回答一定正确，关键事实需要交叉验证。\n- 学会识别“看似合理但实际错误”的内容。\n- 对涉及数字、法律、医疗、投资等高风险信息保持警惕。\n- 让 AI 标注不确定之处，或要求它说明置信度。\n- 用其他权威来源验证重要结论。\n- 注意 AI 可能存在的偏见、过时信息或编造内容。\n\n### 六、建立高效工作流程\n\n- 把重复性任务模板化，例如固定提示词处理日报、邮件、摘要。\n- 将 AI 嵌入现有工具链：文档、表格、代码编辑器、笔记软件。\n- 用 AI 做“初稿生成”，自己做“终审编辑”。\n- 为不同任务准备不同对话窗口，避免上下文混乱。\n- 定期整理 AI 生成的可用内容，沉淀为个人知识库。\n- 学会使用系统提示、自定义指令，让 AI 默认按你的偏好工作。\n\n### 七、持续学习与更新认知\n\n- 关注 AI 能力边界的变化，新模型可能解锁新用法。\n- 学习提示工程基础，但不迷信“万能提示词”。\n- 多尝试不同 AI 工具，了解各自优缺点。\n- 观察别人如何高效使用 AI，借鉴好方法。\n- 记录自己使用 AI 的成功与失败案例，持续改进。\n- 理解 AI 的基本原理，知道它擅长什么、不擅长什么。\n\n### 八、保持批判性思维与创造力\n\n- 把 AI 当“合作伙伴”，而不是“标准答案提供者”。\n- 对 AI 的建议保持开放但独立的态度。\n- 用 AI 激发灵感，但最终决策和创意要融入自己的判断。\n- 避免过度依赖，保持自己独立完成任务的能力。\n- 定期进行“无 AI 练习”，防止核心能力退化。\n- 反思：哪些工作可以交给 AI，哪些必须自己掌控。\n\n### 九、注意效率与成本\n\n- 对简单任务使用简单提示，避免过度复杂化。\n- 合理控制上下文长度，及时清理无关对话。\n- 学会在同一个对话中连续完成任务，减少重复说明。\n- 选择适合任务的模型或工具，不盲目追求最强版本。\n- 平衡速度与质量：有些任务值得多次迭代，有些快速完成即可。\n\n### 十、遵守伦理与安全边界\n\n- 不输入个人隐私、公司机密或敏感数据。\n- 不利用 AI 生成违法、有害、侵权内容。\n- 尊重知识产权，AI 生成内容用于公开场合时注意合规。\n- 不把 AI 输出直接当作专业意见，重要事项咨询专业人士。\n- 对 AI 生成的内容负责，不推卸给工具。\n- 在学术、工作等场景中按规范披露 AI 使用情况。\n\n### 一句话总结\n\n**高效使用 AI 的关键，不是会输入提示词，而是会思考、会判断、会迭代、会负责。**",
       "createdAt": "2026-10-27T12:00:00.000Z",
       "tags": [
@@ -13,318 +13,288 @@
     {
       "id": "ba371d84-59fa-4df4-b354-3efbb24695d0",
       "title": "面向对象设计的准则",
-      "summary": "面向对象设计（OOD）的准则用于指导类、接口和对象关系的划分，使系统更易维护、扩展、复用和测试。它们不是硬性规则，而是需要结合场景权衡的设计原则。 一、SOLI",
+      "summary": "OOD 与 SOLID 五原则：单一职责、开闭、里氏替换、接口隔离、依赖倒置",
       "content": "面向对象设计（OOD）的准则用于指导类、接口和对象关系的划分，使系统更易维护、扩展、复用和测试。它们不是硬性规则，而是需要结合场景权衡的设计原则。\n\n## 一、SOLID 五大原则\n\n1. **单一职责原则（SRP）**\n    - 一个类应只有一个引起它变化的原因。\n  - 目标是高内聚：把职责相近的行为放在一起，把不相关的职责分离出去。\n  - 例如：业务逻辑、持久化、日志记录不宜全部塞进同一个类。\n2. **开闭原则（OCP）**\n    - 软件实体应对扩展开放、对修改关闭。\n  - 通过抽象、多态和稳定的接口支持新增功能，尽量少改已有代码。\n  - 例如：新增支付方式时扩展新的支付实现，而不是反复修改支付服务中的条件分支。\n3. **里氏替换原则（LSP）**\n    - 子类型必须能够替换其基类型，而不破坏程序正确性。\n  - 子类不应强化前置条件、弱化后置条件，也不应违背父类契约。\n  - 例如：如果“正方形”继承“矩形”后改变了设置宽高的语义，就可能违反 LSP。\n4. **接口隔离原则（ISP）**\n    - 客户端不应被迫依赖它不使用的接口。\n  - 应使用小而专一的角色接口，避免“胖接口”。\n  - 例如：把“可读”“可写”“可删除”拆成不同接口，而不是一个庞大的数据操作接口。\n5. **依赖倒置原则（DIP）**\n    - 高层模块不应依赖低层模块，二者都应依赖抽象。\n  - 抽象不应依赖细节，细节应依赖抽象。\n  - 例如：业务服务依赖 ​`Repository`​ 接口，而不是直接依赖某个数据库实现。\n\n## 二、其他常用面向对象设计准则\n\n6. **迪米特法则（LoD，最少知识原则）**\n    - 一个对象应尽量少了解其他对象的内部结构。\n  - 只与直接朋友通信，避免长链调用和过度暴露内部对象。\n  - 目的是降低耦合，但也要避免为了“最少知识”制造过多转发方法。\n7. **合成复用原则**\n    - 优先使用组合/聚合复用行为，而不是继承。\n  - 继承会强化父子类耦合；组合更灵活，也更容易替换实现。\n  - 当关系确实是“is-a”且父类契约稳定时，再考虑继承。\n8. **高内聚、低耦合**\n    - 高内聚：一个模块内部元素围绕同一职责紧密协作。\n  - 低耦合：模块之间依赖尽量少、依赖关系清晰且稳定。\n  - 这是许多 OO 原则共同追求的目标。\n9. **封装与信息隐藏**\n    - 隐藏实现细节，只暴露必要且稳定的接口。\n  - 对象应维护自身不变式，避免外部代码直接修改内部状态。\n  - 封装不仅是 private 字段，更是职责边界和变化隔离。\n10. **抽象化**\n    - 从具体问题中提取稳定概念，用接口或抽象类表达共同契约。\n  - 好的抽象应围绕职责和变化点，而不是为了抽象而抽象。\n11. **模块化**\n    - 按业务能力和职责划分模块，减少跨模块的直接依赖。\n  - 模块边界应清晰，公共接口应稳定，内部实现可独立演进。\n\n## 三、辅助性的工程准则\n\n12. **DRY（不要重复自己）**\n    - 避免重复知识和重复逻辑。\n  - 注意：不是所有相似代码都必须抽离，只有同一知识点的重复才值得消除。\n13. **KISS（保持简单）**\n    - 在满足需求的前提下选择最简单可行的设计。\n  - 避免过度设计和不必要的抽象层次。\n14. **YAGNI（你不会需要它）**\n    - 不为尚未出现的需求预先构建复杂机制。\n  - 先满足当前明确需求，再通过重构支持变化。\n15. **关注点分离**\n    - 将业务逻辑、界面、持久化、基础设施等不同关注点分离。\n  - 这与单一职责、模块化和低耦合相互支撑。\n\n## 四、GRASP 职责分配思想\n\nGRASP 可作为对象职责分配的补充准则，包括：\n\n- **信息专家**：把职责分配给拥有所需信息的对象。\n- **创建者**：由合适对象负责创建其他对象。\n- **控制器**：由控制器对象接收并协调系统事件。\n- **低耦合、高内聚**：职责分配应减少依赖、增强内聚。\n- **多态**：用多态处理类型相关的行为变化。\n- **纯虚构**：为避免高耦合，可引入非领域概念的辅助对象。\n- **间接**：通过中间对象降低直接依赖。\n- **受保护变化**：围绕不稳定点建立稳定接口。\n\n## 总结\n\n面向对象设计的核心不是“多用类、多用继承”，而是通过**封装、抽象、职责分离、松耦合和高内聚**来隔离变化。实际设计时应以 SOLID 为基础，结合迪米特法则、合成复用、DRY、KISS、YAGNI 等准则进行权衡，避免教条化和过度设计。",
       "createdAt": "2026-11-17T12:00:00.000Z",
-      "tags": [
-        "知识"
-      ]
+      "tags": []
     },
     {
       "id": "6354c7dd-13b9-45ac-94ea-fc46588380c3",
       "title": "class(类)",
-      "summary": "构造方法 ​__init__​ 单下划线(_):只有类自己能访问 python class Person def speak(self): print('I a",
+      "summary": "Python 类基础：构造方法 __init__、单下划线私有、多继承与方法重写",
       "content": "###### 构造方法 ​`__init__`​\n\n\n\n单下划线(_):只有类自己能访问\n\n```python\nclass Person\n  def speak(self):\n\tprint('I am a Person.')\n  def speak_fun1(self):\n\tself.speak()\n  def speak_fun2(self):\n\tPerson.speak(self)\n\nclass Student(Person):     #括号里是父类\n  def speak(self):\n\tprint('I am a Student.')\n\ns=Student()\ns.speak_fun1()\ns.speak_fun2()\n```\n\n\n\n###### 多继承\n\n深度优先，从左往右\n\n> [!NOTE] ✏️\n> 避免派生继承的两个基类都是由一个父类继承而来\n\n###### ​​`pass`​ 相当于占位符\n\n```python\nclass Employee\n  pass\njohn=Employee()   #空类\njohn.name='John Doe'\njohn.dept='computer lab'\njohn.salary==1000\n```\n\n###### ​`Boolean isinstance(object,type)`​判断对象是否是一个已知的类型\n\n\n\nSample\n\n```python\na=2\nprint(isinstance(a,(str,int,list)))   #True\n```\n\n###### ​`super()`​函数使用父类\n\n```python\nclass Foo():\n  def __init__(self,a,b):\n\tself.a=a\n\tself.b=b\nclass Bar(Foo):\n  def __init__(self):\n\tsuper(self).__init__()\n```\n\n##### 练习一\n\n```python\nclass Person():\n    def __init__(self, num, price, quantity):\n        self.num = num\n        self.price = price\n        self.quantity = quantity\n        self.sum = 0  # 该商品销售总额\n        self.n = 0    # 该商品销售总数量\n\ndef main():\n    product = {\"101\": [5, 23.5], \"102\": [12, 24.56], \"103\": [100, 21.5]}\n    person = {}\n    total_sum = 0  # 销售总额\n    total_n = 0    # 销售总数量\n\n    for key in product.keys():\n        quantity = product[key][0]\n        price = product[key][1]\n        person[key] = Person(key, price, quantity)\n        person[key].sum += quantity * price\n        person[key].n += quantity\n        total_sum += person[key].sum\n        total_n += person[key].n\n\n    print(\"销售总额：\", total_sum)\n    if total_n != 0:\n        avg_price = total_sum / total_n\n        print(\"平均销售单价：\", round(avg_price, 2))\n    else:\n        print(\"平均销售单价：0\")\n\nmain()\n```\n\n私有方法\n\n​`_private_method`​",
       "createdAt": "2026-11-03T12:00:00.000Z",
       "tags": [
-        "知识",
-        "python"
+        "Python"
       ]
     },
     {
       "id": "80c96f14-151c-47ad-9758-e913cf4cecdc",
       "title": "Numpy",
-      "summary": "​pip install numpy​ 多维数组ndarray python import numpy as np data1=6,7,5,4,58,1 dat",
+      "summary": "NumPy 多维数组 ndarray：创建、维度 shape、等差数列 arange 与常用属性",
       "content": "​`pip install numpy`​\n\n###### 多维数组ndarray\n\n```python\nimport numpy as np\n\ndata1=[6,7,5,4,58,1]\ndata2=(5,9,6,3,7,0,1)\ndata3=\"abcde\"\n\narr1=np.array(data1)\narr2=np.array(data2)\narr3=np.array(data3)\n```\n\n利用嵌套序列生成多维数组\n\n​`array.ndim`​数组维度 ​`array.shape`​数组类型\n\n等差数列​`np.arange([start,]stop[,step,],dtype=None)`​\n\n```python\nimport numpy as py\n# 1D Array\na=np.array([0,1,2,3,4])\nb=np.array((0,1,2,3,4))\nc=np.arange(5)\nd=np.linspace(0,2*np.pi,5)#0到2π这个区间均分五个点\n```\n\n###### ndarray的切片\n\n​`[start:stop:step]`​",
       "createdAt": "2026-11-03T12:00:00.000Z",
       "tags": [
-        "知识",
-        "python"
+        "Python"
       ]
     },
     {
       "id": "51dc580c-ef5f-4912-83ce-23705141b8bc",
       "title": "Pandas",
-      "summary": "DataFrame 是一种表格型的数据结构，既有行索引也有列索引，可以看做由series组成的字典 构造方法​pandas.DataFrame(data,ind",
+      "summary": "DataFrame 表格结构：行列索引、由 Series 组成、构造与 iloc 取值",
       "content": "##### DataFrame\n\n是一种表格型的数据结构，既有行索引也有列索引，可以看做由series组成的字典\n\n构造方法​`pandas.DataFrame(data,index,columns,dtype,copy[False])`​\n\n设置值​`df.iloc[]`​",
       "createdAt": "2026-11-10T12:00:00.000Z",
       "tags": [
-        "知识",
-        "python"
+        "Python"
       ]
     },
     {
       "id": "3fa2dcc0-ceed-4ec2-9f26-ddaf5f3289af",
       "title": "GUI",
-      "summary": "python import tkinter win=tkinter.Tk() win.title(\"新建窗口\") Lab=tkinter.Label(win,t",
+      "summary": "Tkinter 图形界面：窗口、Label、Button 组件与事件回调示例",
       "content": "```python\nimport tkinter\nwin=tkinter.Tk()\nwin.title(\"新建窗口\")\nLab=tkinter.Label(win,text=\"Label组件使用例子\")\nLab.pack()   #显示label组件的方法\nwin.mainloop()\n```\n\n​`Button(窗口对象,text=button名字,command=点击后调用)`​\n\n```python\nimport tkinter\nfrom tkinter import messagebox\n\ndef submit(m):\n\tmessagebox.showinfo(title=\"\",message=m)\n\ndef buttonCallback():\n\tbutton.config(state='disabled')\n\ntkinter.Button(win,text='按钮',command=lambda:label.comfig(text='有内容')).pack()\n\nwin=tkinter.Tk()\nwin.title(\"使用Button的组件的简单例子\")\nmsa=\"Hellp CJLU!\"\nb=tkinter.Button(win,text=\"提交\",command=lambda:submit(msg))\nb.pack()\nwin.mainloop()\n```",
       "createdAt": "2026-11-10T12:00:00.000Z",
       "tags": [
-        "知识",
-        "python"
+        "Python"
       ]
     },
     {
       "id": "b6319a57-d995-481f-8ebb-624a6d27297a",
       "title": "云数据库",
-      "summary": "特性 - 动态可扩展 - 高可用性 - 较低的使用代价 - 易用性 - 高性能 - 免维护 - 安全 满足中小企业IT预算有限的需求 NoSQL - 键值 - ",
+      "summary": "云数据库特性：可扩展、高可用、低成本；NoSQL 四类与 RDS 关系库",
       "content": "##### 特性\n\n- 动态可扩展\n- 高可用性\n- 较低的使用代价\n- 易用性\n- 高性能\n- 免维护\n- 安全\n\n> 满足中小企业IT预算有限的需求\n> \n\n###### NoSQL\n\n- 键值\n- 文档\n- 列式\n- 图\n\n##### 云数据库\n\nRDS关系数据库",
       "createdAt": "2026-10-27T12:00:00.000Z",
       "tags": [
-        "知识",
         "大数据"
       ]
     },
     {
       "id": "06699a8e-d936-487a-a330-6741aa0d0128",
       "title": "MapReduce",
-      "summary": "MapReduce 是一种用于大规模数据并行处理的编程模型，最早由 Google 提出，用于解决海量数据的分布式计算问题。它的核心思想是“分而治之”：将大规模数",
+      "summary": "MapReduce 分而治之：Map 拆分键值对、Reduce 分组汇总，Google 提出的大数据并行模型",
       "content": "MapReduce 是一种用于大规模数据并行处理的编程模型，最早由 Google 提出，用于解决海量数据的分布式计算问题。它的核心思想是“分而治之”：将大规模数据集切分成小块，分发到集群中的多个节点并行处理，最后汇总结果。\n\n## 核心组成\n\nMapReduce 模型主要包含两个阶段：\n\n### 1. Map 阶段\n\n- 输入：原始数据，通常以键值对（key-value）形式表示。\n- 处理：每个 Map 任务处理一个数据分片，将输入数据转换为若干中间键值对。\n- 输出：中间键值对列表，例如 ​`(key, value)`​。\n\n### 2. Reduce 阶段\n\n- 输入：Map 阶段产生的中间键值对，经过分组后，相同 key 的数据会被发送到同一个 Reduce 任务。\n- 处理：对同一个 key 的所有 value 进行聚合、汇总或其他计算。\n- 输出：最终结果，通常也是键值对形式。\n\n## 中间过程：Shuffle 和 Sort\n\n在 Map 和 Reduce 之间还有一个重要过程：\n\n- **Shuffle**：将 Map 输出的中间结果按键进行分区，并把相同 key 的数据传输到对应的 Reduce 节点。\n- **Sort**：在 Reduce 端对相同 key 的 value 进行排序或分组，方便后续处理。\n\n## 执行流程\n\n1. 输入数据被切分成多个分片。\n2. 每个分片由一个 Map 任务处理。\n3. Map 输出中间键值对。\n4. 系统对中间结果进行分区、排序和合并。\n5. Reduce 任务接收同一 key 的所有 value。\n6. 汇总计算后输出最终结果。\n\n## 示例\n\n以统计文档中每个单词出现次数为例：\n\n- **Map 阶段**：输入一行文本，输出 ​`(单词, 1)`​。\n- **Shuffle 阶段**：将相同单词的键值对归到一起。\n- **Reduce 阶段**：对同一单词的 value 列表求和，输出 ​`(单词, 总次数)`​。\n\n## 优点\n\n- 编程简单：只需实现 Map 和 Reduce 两个函数。\n- 可扩展性强：可以运行在数千台普通服务器上。\n- 容错性好：任务失败可自动重试。\n- 适合处理 PB 级以上的离线数据。\n\n## 缺点\n\n- 不适合实时计算和低延迟场景。\n- 不适合迭代计算，如机器学习中的多次迭代。\n- 中间结果需要写磁盘，I/O 开销较大。\n- 编程模型相对固定，不适合复杂图计算等场景。\n\n## 典型应用\n\n- 日志分析\n- 倒排索引构建\n- 数据排序\n- 大规模统计与汇总\n- 网页链接分析，如 PageRank\n\n## 典型实现\n\n- Hadoop MapReduce：最广泛使用的开源实现。\n- Google MapReduce：原始论文实现。\n- 其他类似框架也借鉴了 MapReduce 思想，如 Spark 虽然支持更丰富计算模型，但仍保留类似 Map/Reduce 的操作。\n\n采用了Master/Slave架构，Master上运行JobTracker，Slave上运行TaskTracker\n\nTaskTracker使用\"slot\"等量划分本节点上的资源量",
       "createdAt": "2026-11-10T12:00:00.000Z",
       "tags": [
-        "知识",
         "大数据"
       ]
     },
     {
       "id": "823ca25e-da19-4d16-9651-7cab49466f9d",
       "title": "Hadoop",
-      "summary": "Hadoop 本质上是一套用普通服务器集群来解决“海量数据怎么存、怎么算”问题的开源基础软件。理解它，抓住“存”和“算”两条主线就够了。 --- 核心功能：一个",
+      "summary": "HDFS 切块三副本负责存，MapReduce 分阶段负责算，普通服务器集群的海量数据方案",
       "content": "Hadoop 本质上是一套**用普通服务器集群来解决“海量数据怎么存、怎么算”问题的开源基础软件**。理解它，抓住“存”和“算”两条主线就够了。\n\n---\n\n### 核心功能：一个“存”，一个“算”\n\nHadoop 最核心的是两个组件，后来增加了一个“调度员”：\n\n**① HDFS（Hadoop Distributed File System）：负责“存”**\n\n它把一个大文件切成多个数据块（默认128MB），分散存到集群中不同的机器上，并且每块默认保存3份副本。一台机器坏了，数据不会丢，换一台照样读。它适合存超大数据集，但不擅长存海量小文件。\n\n**② MapReduce：负责“算”**\n\n它的思路是把一个大计算任务拆成“Map（拆分处理）”和“Reduce（汇总结果）”两个阶段，分发到存有数据的机器上并行执行。设计原则是“把计算搬到数据旁边”，而不是把数据搬到计算旁边，从而省去大量网络传输。MapReduce 擅长**批处理**，即一次处理一大批历史数据，对延迟不敏感。\n\n**③ YARN：负责“调度”**\n\n它管理整个集群的CPU和内存资源，决定哪个任务先跑、用多少资源。有了 YARN，Hadoop 就不只能跑 MapReduce，还可以同时运行 Spark、Flink 等其他计算框架。\n\n> \n> 广义上的“Hadoop”还包含一个生态圈：用 **Hive** 写 SQL 查询数据，用 **HBase** 做毫秒级随机读写，用 **Spark** 做更快的内存计算，用 **Sqoop** 在数据库和 HDFS 之间搬数据等。\n\n---\n\n### 发展历史：从模仿 Google 论文开始\n\nHadoop 的起源很“极客”：它的创始人 Doug Cutting 在做开源搜索引擎 Nutch 时，遇到了“数据太多存不下、搜得太慢”的瓶颈。恰好 Google 在 2003—2004 年公开发表了两篇论文，介绍了自己的分布式文件系统 GFS 和计算模型 MapReduce。Cutting 和伙伴用业余时间照着论文实现了类似机制，Nutch 性能因此大幅提升。\n\n关键节点如下：\n\n- **2005 年**：Hadoop 作为 Lucene 的子项目 Nutch 的一部分，进入 Apache 基金会。\n- **2006 年 3 月**：MapReduce 和 NDFS（HDFS 的前身）正式并入 Hadoop 项目，**Hadoop 作为一个独立项目正式诞生**。名字来自 Cutting 儿子的一只玩具大象。\n- **2007 年**：第一个可追溯的 0.x 版本发布。\n- **2011 年 12 月**：Hadoop **1.0.0** 发布，核心是 HDFS + MapReduce。\n- **2013 年 10 月**：Hadoop **2.0.0** 发布，引入 **YARN**，把“资源调度”和“计算模型”解耦，使 Hadoop 从“只能跑 MapReduce”变成可以承载多种计算框架的平台。\n- **2017 年 12 月**：Hadoop **3.0.0** 正式 GA，在扩展性、容错等方面继续增强。\n\n---\n\n### 应用场景：它适合做什么，不适合做什么\n\nHadoop 最适合的场景有一个共同特征：**数据量巨大，但不需要毫秒级响应**。\n\n**典型落地场景：**\n\n- **金融风控与合规审计**：某银行用 Hadoop 存储交易日志，结合流式计算做实时风控，同时对 HDFS 中的敏感字段加密、记录审计日志以满足监管要求。\n- **物流路径优化**：某物流企业用 HDFS 存储全国订单、车辆位置、天气等数据，用 Spark MLlib 训练路径预测模型，对外提供配送路径查询服务。\n- **历史数据挖掘与离线分析**：对积累多年的业务数据做批量统计、报表生成、用户行为回溯分析等，这是 Hadoop 最“对口”的任务。\n\n**需要留意的边界：**\n\nHadoop 的 MapReduce 基于磁盘读写，**延迟较高**，不适合需要秒级甚至毫秒级响应的交互式查询或实时流处理。如果业务对实时性要求高，通常会引入 Spark、Flink 等内存计算或流计算框架，与 Hadoop 的 HDFS/YARN 配合使用，而不是单独依赖 MapReduce。\n\n---\n\n简言之：**HDFS 解决“存得下”，MapReduce 解决“算得动”，YARN 让集群“调度得开”**。它从 Google 论文的工程实现起步，经过近二十年演进，至今仍是许多企业大数据平台的底层存储与批处理基石。\n\nHadoop的体系架构经历了一次根本性的重构，核心正是为了解决你提到的 JobTracker 与 TaskTracker 架构的固有缺陷。### 🏗️ 旧体系：Hadoop 1.x 的“单脑多手脚”架构\nHadoop 1.x 采用经典的**主从架构（Master/Slave）**，结构简单直接：一个“大脑”指挥一群“手脚”。\n\n为了解决上述根本性缺陷，Hadoop从 **0.23.0版本** 开始进行了彻底重构，诞生了 **YARN（Yet Another Resource Negotiator）**，也就是Hadoop 2.x的核心。\nYARN 的核心思想非常清晰：**将JobTracker的“资源管理”和“作业调度/监控”两大功能彻底拆分，交由不同的独立组件承担**。\n新的架构包含三个关键角色：- **ResourceManager（全局资源总管）**：替代了JobTracker的**资源管理**职能。它是一个纯粹的调度器，只负责整个集群资源的统一分配，不关心具体作业的运行状态。- **NodeManager（单节点管家）**：替代了TaskTracker，运行在每台机器上，负责管理本节点的资源，并向ResourceManager汇报。- **ApplicationMaster（每个作业的“项目经理”）**：这是YARN引入的关键角色。**每个应用程序（如一个MapReduce作业）都会拥有一个专属的ApplicationMaster**。它负责向ResourceManager申请资源，并与NodeManager协作，监控自己这个作业内所有任务的执行。\n同时，YARN用**动态的容器（Container）** 取代了静态的槽位。容器是一个**动态的资源包**，可以同时包含内存、CPU等多种资源，按需分配，粒度更细，彻底解决了1.x中静态槽位造成的浪费问题。\n这次演进使Hadoop从一个“只能跑MapReduce的专用系统”，进化为了一个**通用的、支持多计算框架（如MapReduce、Spark、Flink等）的资源管理平台**，完成了从“单脑”到“分层协作”的质变。\n\n- **JobTracker（唯一的大脑，部署在Master节点）**：它**身兼两职**，既负责**资源管理**（记录整个集群的空闲算力），又负责**作业调度与监控**（将作业拆成任务、安排执行、追踪进度）。所有任务的每一次状态变化，都必须经过JobTracker的内存与线程处理。- **TaskTracker（听话的手脚，每台Slave节点一个）**：它定期向JobTracker发送**心跳**，汇报“我还活着，我有几个空槽位”，并领取新任务，然后在槽位中启动子进程执行。这里的“槽位（Slot）”是1.x的资源计量单位，并且被**静态地划分为Map槽和Reduce槽**，互不通用。\n\n### ⚠️ 致命缺陷：旧架构为何撑不下去\n\n这套架构的瓶颈是结构性的，主要集中在JobTracker和TaskTracker身上。\n**JobTracker的“原罪”：职责过载与单点瓶颈**根本问题在于，**资源管理和作业调度这两个本应分离的职责，被强行压在了一个组件上**。这违背了软件设计的“单一职责原则”，引发了一系列连锁反应：1. **单点故障与性能天花板**：JobTracker是整个集群的**单一集中处理点**。它一旦崩溃，整个集群立即瘫痪。同时，随着集群规模扩大，所有节点的心跳和任务状态更新都会涌向它，其内存和处理能力会线性吃紧。业界实践普遍表明，**旧架构的集群规模在4000个节点左右时就逼近了极限**。2. **“心跳风暴”与恶性循环**：集群越大，心跳越密集。JobTracker稍有迟滞，TaskTracker就可能因心跳超时被**误判为死亡**，触发不必要的任务重派，而这又会进一步加剧JobTracker的负载，形成恶性循环。3. **框架锁定**：因为MapReduce的逻辑与JobTracker深度耦合，**所有计算都必须被转换为MapReduce模型**，想在同一个集群上运行其他计算框架（如Spark、Flink）极为困难。\n**TaskTracker的“粗放”：资源模型过于简陋**TaskTracker的问题在于其资源管理方式过于简单和静态：1. **无视真实资源**：仅用“运行中的Map/Reduce任务数量”来代表资源，**完全不考虑CPU和内存的实际占用**。如果两个大内存消耗的任务被调度到同一节点，很容易导致内存溢出（OOM）。2. **静态槽位导致资源浪费**：Map槽和Reduce槽是**静态隔离**的。当一个作业主要需要Map任务时，空闲的Reduce槽无法被利用，反之亦然，造成集群**资源利用率低下**。\n\nHadoop的体系架构经历了一次根本性的重构，核心正是为了解决你提到的 JobTracker 与 TaskTracker 架构的固有缺陷。### 🏗️ 旧体系：Hadoop 1.x 的“单脑多手脚”架构\nHadoop 1.x 采用经典的**主从架构（Master/Slave）**，结构简单直接：一个“大脑”指挥一群“手脚”。",
       "createdAt": "2026-11-10T12:00:00.000Z",
       "tags": [
-        "知识",
         "大数据"
       ]
     },
     {
       "id": "77fec8f9-0961-4103-9fdc-d545851d31eb",
       "title": "存储器管理",
-      "summary": "层次结构 存储结构 - CPU寄存器 - 主存：高速缓存、主储存器、磁盘缓存 - 辅存：固定磁盘、可移动介质 程序的装入和链接 程序的运行步骤 1. 编译​co",
+      "summary": "存储层次结构；编译、链接、装入三步；物理地址与逻辑地址及内存保护",
       "content": "## 层次结构\n\n#### 存储结构\n\n- CPU寄存器\n\n- 主存：高速缓存、主储存器、磁盘缓存\n- `辅存：固定磁盘、可移动介质`\n\n### 程序的装入和链接\n\n#### 程序的运行步骤\n\n1. 编译​`compile`​：由编译程序​`Compiler`​对源程序进行编译，形成若干个目标模块\n2. 链接​`link`​:由链接程序​`Linker`​将目标模块和它们所需要的库函数链接在一起，形成一个完整的装入模块\n3. 装入​`load`​:由装入程序​`Loader`​将装入模块装入内存\n\n### 物理地址和逻辑地址\n\n#### 物理地址（绝对地址）\n\n物理内存的地址，内存以字节为单位编址\n\n物理地址空间\n\n#### 逻辑地址（虚拟地址、相对地址）\n\n程序内的地址\n\n### 内存保护\n\n基地址——界限存储器\n\n#### 程序的装入\n\n- 绝对装入方式\n  > \n> 适合没有操作系统的机器 etc.单片机\n- 可重定位装入方式（已淘汰）\n    `在装入时完成重定位`\n    在装入时完成重定位\n- 动态运行时装入方式\n    在运行时，完成重定位\n\n#### 程序的链接\n\n- 静态链接\n    运行大型程序速度慢\n    固定链接库的版本          \n- 装入时动态链接\n- 运行时动态链接\n\n#### 分页存储管理\n\n对某特定机器，其地址结构是一定的。若给定一个逻辑地址空间中的地址为 $$，页面的大小为 $$，则页号 $$ 和页内地址 $$ 可按下式求得：\n\n$$\nP = \\text{INT} \\left[ \\frac{A}{L} \\right], \\quad d = [A] \\text{ MOD } L\n$$\n\n逻辑地址空间最大为**4MB**\n\n页表随着进程的运行只能变长不会变小",
       "createdAt": "2026-11-04T12:00:00.000Z",
       "tags": [
-        "知识",
         "OS"
       ]
     },
     {
       "id": "7b8344be-ecf8-4447-8978-02833346340f",
       "title": "引论",
-      "summary": "特征 - 四大特征：并发、共享、虚拟、异步。 - 最基本的特征：并发和共享。（两者互为存在条件）。",
+      "summary": "操作系统四大特征：并发、共享、虚拟、异步，并发与共享互为条件",
       "content": "特征\n\n- 四大特征：并发、共享、虚拟、异步。\n- 最基本的特征：并发和共享。（两者互为存在条件）。",
       "createdAt": "2026-11-06T12:00:00.000Z",
       "tags": [
-        "知识",
         "OS"
       ]
     },
     {
       "id": "423fcbca-43dd-4f6f-97cc-bd7b000e41bb",
       "title": "进程同步",
-      "summary": "用原子的信号器解决同步问题 整型信号量 记录性信号集 AND信号量集 管程​Monitor​（管理程序） 相当于面向对象中的类​class​ 一个管程定义了一个",
+      "summary": "信号量与管程：整型/记录性/AND 信号量，条件变量 wait/signal 实现进程同步",
       "content": "> \n> 用原子的信号器解决同步问题\n\n###### 整型信号量\n\n###### 记录性信号集\n\n###### AND信号量集\n\n#### 管程​`Monitor`​（管理程序）\n\n> \n> 相当于面向对象中的类​`class`​\n\n一个管程定义了一个数据结构和能为并发进程所执行（在该数据结构上）的一组操作，这组操作能同步进程和改变管程中的数据\n\n###### 条件变量​`condition x,y`​\n\n阻塞操作​`wait`​\n\n唤醒操作​`signal`​",
       "createdAt": "2026-11-16T12:00:00.000Z",
       "tags": [
-        "知识",
         "OS"
       ]
     },
     {
       "id": "b37c64fb-df8d-422d-bd95-48f8ccf4bcf9",
       "title": "进程",
-      "summary": "OS内核 功能 - 支撑功能 （1）中断处理 （2）时钟管理 （3）原语操作 - 资源管理功能 （1）进程管理 （2）存储器管理 （3）设备管理",
+      "summary": "OS 内核两大功能：中断与时钟等支撑功能，进程、存储、设备三大资源管理",
       "content": "#### OS内核\n\n##### 功能\n\n- 支撑功能\n    （1）中断处理\n    （2）时钟管理\n    （3）原语操作\n- 资源管理功能\n    （1）进程管理\n    （2）存储器管理\n    （3）设备管理",
       "createdAt": "2026-11-09T12:00:00.000Z",
       "tags": [
-        "知识",
         "OS"
       ]
     },
     {
       "id": "c2439d12-5046-4728-9d44-1533255f8cb7",
       "title": "File System",
-      "summary": "​ls -l | wc -l​ - ​ls -l​：以长格式列出当前目录的内容，每个条目占一行（权限、链接数、属主、大小、时间、名称） - ​|​：管道，把左边",
+      "summary": "ls -l | wc -l 统计目录条目数：管道原理、total 行减一、注意隐藏文件",
       "content": "​`ls -l | wc -l`​\n\n- ​`ls -l`​：以长格式列出当前目录的内容，每个条目占一行（权限、链接数、属主、大小、时间、名称）\n- ​`|`​：管道，把左边命令的标准输出作为右边命令的标准输入\n- ​`wc -l`​：统计输入的行数（​`-l`​ = lines）\n\n**结论**：​`ls -l | wc -l`​ 用来统计当前目录下的条目数量（文件 + 子目录）。\n\n需要注意的几点：\n\n1. **通常比实际条目多 1**：GNU ​`ls -l`​ 的第一行是 ​`total 12`​ 这类汇总行，也会被计入行数，所以真实条目数 = 结果 − 1。\n2. **不含隐藏文件**：​`.xxx`​ 点文件默认不列出；需要包含时用 ​`ls -al | wc -l`​（​`-A`​ 含隐藏文件但去掉 ​`.`​ 和 ​`..`​）。\n3. **只统计普通文件**：​`find . -maxdepth 1 -type f | wc -l`​ 更精确。\n4. **文件名含换行会多算**：极端情况下一个文件名里的换行会被当作两行。\n5. ​`ls -l`​ 无论是否在管道中都是「一行一个条目」，所以这种统计方式成立；而裸 ​`ls`​ 输出到终端时会按列排版，数行数就没有意义了。\n\n​`ls -alh`​计算文件大小\n\n​`d`​目录​`rwx`​所有者权限read owner excute​`rwx`​所属组权限​`rwx`​其他人权限\n\n​`chmod`​ ​`chown`​修改文件权限\n\n#### 文件系统的功能\n\n- 对文件存储空间的管理\n- 对文件目录的管理\n- 转换逻辑地址至物理地址\n- 对文件读写管理\n- 对文件的共享和保护\n\n#### 文件系统有关的软件\n\n1. I/O控制层\n2. 基本文件系统层\n3. 文件组织模块\n4. 逻辑文件系统\n\n\n\n​`cat`​ ​`caffeinate`​",
       "createdAt": "2026-11-30T12:00:00.000Z",
       "tags": [
-        "知识",
         "OS"
       ]
     },
     {
       "id": "a75c39ec-bb26-4435-80cc-884138be91ac",
       "title": "封装",
-      "summary": "声明和实现放两个文件里 构造函数 析构函数 接口函数 ​class::func(){}​ !TIP 💡 cpp里面不能定义函数的默认值 ​friend​可以无",
+      "summary": "C++ 封装：声明与实现分离文件，构造析构、接口函数，friend 突破私有",
       "content": "声明和实现放两个文件里\n\n构造函数\n\n析构函数\n\n接口函数\n\n​`class::func(){}`​\n\n> [!TIP] 💡\n> cpp里面不能定义函数的默认值\n\n#### ​`friend`​可以无视是否私有\n\n```cpp\nclass matrix{\n\tfriend class gray_image::light_adjust(const int);\n}\n```",
       "createdAt": "2026-10-29T12:00:00.000Z",
       "tags": [
-        "知识",
         "CPP"
       ]
     },
     {
       "id": "4a76c161-be87-40e7-beb3-aa95491f009a",
       "title": "指针",
-      "summary": "裸指针 智能指针​unique_ptr​ 在​&lt;memory&gt;​库中 ​_data=std::move(data)​ 会自动释放内存",
+      "summary": "裸指针与智能指针 unique_ptr：<memory> 库，std::move 自动释放内存",
       "content": "裸指针\n\n智能指针​`unique_ptr`​\n\n在​`&lt;memory&gt;`​库中\n\n​`_data=std::move(data)`​\n\n会自动释放内存",
       "createdAt": "2026-11-04T12:00:00.000Z",
       "tags": [
-        "知识",
         "CPP"
       ]
     },
     {
       "id": "89bc205d-fca3-436b-a321-87fe0fd1b26a",
       "title": "异常",
-      "summary": "异常自定义 cpp include <memory include <string class OutOfBoundsException public std:",
+      "summary": "C++ 自定义异常类继承 std::exception，try-catch 处理代码与环境异常",
       "content": "### 异常自定义\n\n```cpp\n#include <memory>\n#include <string>\n\nclass OutOfBoundsException public std::exception{\npublic:\n\tOutOfBoundsException()=default;\n\tOutOfBoundsException(const std::string &message):_message(message);\nprivate:\n\tstd:::string &m;\n}\nstd:：string(__function__)\n}\n```\n\n### 导致异常的情况\n\n- 代码导致的异常\n- 环境导致的异常\n\n### 异常处理\n\n```cpp\ntry{\n\tcout<<result.get_value(0,0)<<endl\n}\ncatch(const OutOfBoundsException &e){\n\tcerr<<\"Error:\"<<e.what()<<endl;\n}\ncatch(const std::exception &e){\n\tcerr<<\"Error:\"<<e.what()<<endl;\n}\ncatch(...){\n\tcerr<<\"Unknow error occured\"<<endl;\n}\n```",
       "createdAt": "2026-11-04T12:00:00.000Z",
       "tags": [
-        "知识",
         "CPP"
       ]
     },
     {
       "id": "1fc82899-6763-415a-8946-4c114a1be538",
       "title": "模板",
-      "summary": "cpp template<typename T T add(const T &a,const T &b){ //用引用来优化大数据 return a+b; } ",
+      "summary": "函数模板 typename 泛型编程：引用传大数据、隐式转换、显式特化 add<double>",
       "content": "```cpp\ntemplate<typename T>\nT add(const T &a,const T &b){    //用引用来优化大数据\n\treturn a+b;\n}\n```\n\n> \n> 隐式类型转换\n> 处理方法​`add&lt;double&gt;(3.4,4.7)`​\n\n##### 模板的特化\n\n在自定义类型中特化函数的代码",
       "createdAt": "2026-11-04T12:00:00.000Z",
       "tags": [
-        "知识",
         "CPP"
       ]
     },
     {
       "id": "5aff1efe-4aba-4d2c-b586-2167b0ec4726",
       "title": "运算符重载",
-      "summary": "cpp template<typename T //重载+号 T operator +(const matrix<T &a,const matrix<T &b)",
+      "summary": "运算符重载：matrix<T> 重载 + 号，逐元素相加返回结果矩阵",
       "content": "```cpp\ntemplate<typename T>                                    //重载+号\nT operator +(const matrix<T> &a,const matrix<T> &b){\n\tmatrix<T> result(a._rows,a._cols);\n\n\tfor(int i=1;i<a._rows;i++){\n\t\tfor(int j=1;j<a._cols;j++){\n\t\t\tresult.setvalue(i,j,a.get_value(i,j)+b.get_value(i,j));\n\t\t}\n\t}\n}\n```\n\n```cpp\nmatrix<int>a(3+3);\nmatrix<int>b(3+3);\n\nauto result = a+b;\n```\n\n```cpp\nT* operator[](int row) const{    //重载[]运算\n\treturn _data + row * _cols;\n}\n```",
       "createdAt": "2026-11-04T12:00:00.000Z",
       "tags": [
-        "知识",
         "CPP"
       ]
     },
     {
       "id": "462a9261-87ef-49bc-a242-f3360d80334a",
       "title": "数据链路层",
-      "summary": "使用广播信道的数据链路层 CSMA/CD：载波监听多点接入/碰撞检测 多点接入 载波监听 碰撞检测 适用于有限以太网 CSMA/CA 适用于无线以太网 <div",
+      "summary": "CSMA/CD 载波监听碰撞检测用于有线，CSMA/CA 用于无线以太网",
       "content": "## 使用广播信道的数据链路层\n\n#### CSMA/CD：载波监听多点接入/碰撞检测\n\n##### 多点接入\n\n##### 载波监听\n\n##### 碰撞检测\n\n适用于有限以太网\n\nCSMA/CA 适用于无线以太网\n\n<div>\n<svg viewBox=\"0 0 880 680\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- 背景 -->\n  <rect width=\"880\" height=\"680\" fill=\"#fafafa\"/>\n  <!-- 标题 -->\n  <text x=\"440\" y=\"36\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"20\" font-weight=\"bold\" fill=\"#1a1a2e\">信号传播时延与碰撞检测的必要性</text>\n  <!-- ========== 站点A图标 ========== -->\n  <rect x=\"110\" y=\"62\" width=\"52\" height=\"36\" rx=\"4\" fill=\"#1565c0\" stroke=\"#0d47a1\" stroke-width=\"1.5\"/>\n  <rect x=\"116\" y=\"68\" width=\"40\" height=\"20\" rx=\"2\" fill=\"#e3f2fd\"/>\n  <line x1=\"128\" y1=\"84\" x2=\"144\" y2=\"84\" stroke=\"#1565c0\" stroke-width=\"1.5\"/>\n  <line x1=\"122\" y1=\"78\" x2=\"122\" y2=\"90\" stroke=\"#1565c0\" stroke-width=\"1.5\"/>\n  <text x=\"136\" y=\"116\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#1565c0\">站点 A</text>\n  <!-- ========== 站点B图标 ========== -->\n  <rect x=\"718\" y=\"62\" width=\"52\" height=\"36\" rx=\"4\" fill=\"#e65100\" stroke=\"#bf360c\" stroke-width=\"1.5\"/>\n  <rect x=\"724\" y=\"68\" width=\"40\" height=\"20\" rx=\"2\" fill=\"#fff3e0\"/>\n  <line x1=\"736\" y1=\"84\" x2=\"752\" y2=\"84\" stroke=\"#e65100\" stroke-width=\"1.5\"/>\n  <line x1=\"730\" y1=\"78\" x2=\"730\" y2=\"90\" stroke=\"#e65100\" stroke-width=\"1.5\"/>\n  <text x=\"744\" y=\"116\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#e65100\">站点 B</text>\n  <!-- ========== 连接线（总线） ========== -->\n  <line x1=\"162\" y1=\"80\" x2=\"718\" y2=\"80\" stroke=\"#424242\" stroke-width=\"3\" stroke-dasharray=\"8,4\"/>\n  <!-- 距离标注 -->\n  <text x=\"440\" y=\"98\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#424242\">传播距离 D —— 传播时延 τ = D/v</text>\n  <!-- ========== 时间轴区域 ========== -->\n  <!-- 时间轴竖直线 -->\n  <line x1=\"430\" y1=\"140\" x2=\"430\" y2=\"540\" stroke=\"#9e9e9e\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <!-- 时间轴箭头 -->\n  <polygon points=\"430,545 424,532 436,532\" fill=\"#424242\"/>\n  <text x=\"447\" y=\"545\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#424242\">时间 t</text>\n  <!-- 时间刻度线 -->\n  <line x1=\"422\" y1=\"140\" x2=\"438\" y2=\"140\" stroke=\"#616161\" stroke-width=\"1.5\"/>\n  <text x=\"400\" y=\"144\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#333\">t=0</text>\n  <line x1=\"422\" y1=\"300\" x2=\"438\" y2=\"300\" stroke=\"#616161\" stroke-width=\"1.5\"/>\n  <text x=\"400\" y=\"304\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#333\">t=τ/2</text>\n  <line x1=\"422\" y1=\"460\" x2=\"438\" y2=\"460\" stroke=\"#616161\" stroke-width=\"1.5\"/>\n  <text x=\"400\" y=\"464\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#333\">t=τ</text>\n  <!-- ========== 信号线：A → B（红色） ========== -->\n  <!-- 碰撞前部分 -->\n  <line x1=\"136\" y1=\"140\" x2=\"430\" y2=\"300\" stroke=\"#d32f2f\" stroke-width=\"3.5\"/>\n  <!-- 碰撞后部分（虚线，表示信号失真后继续传播） -->\n  <line x1=\"430\" y1=\"300\" x2=\"724\" y2=\"460\" stroke=\"#d32f2f\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\" opacity=\"0.7\"/>\n  <!-- ========== 信号线：B → A（蓝色） ========== -->\n  <!-- 碰撞前部分 -->\n  <line x1=\"724\" y1=\"140\" x2=\"430\" y2=\"300\" stroke=\"#1565c0\" stroke-width=\"3.5\"/>\n  <!-- 碰撞后部分（虚线） -->\n  <line x1=\"430\" y1=\"300\" x2=\"136\" y2=\"460\" stroke=\"#1565c0\" stroke-width=\"2.5\" stroke-dasharray=\"6,4\" opacity=\"0.7\"/>\n  <!-- ========== 碰撞点高亮 ========== -->\n  <circle cx=\"430\" cy=\"300\" r=\"16\" fill=\"#ffeb3b\" stroke=\"#f9a825\" stroke-width=\"2.5\"/>\n  <line x1=\"422\" y1=\"292\" x2=\"438\" y2=\"308\" stroke=\"#c62828\" stroke-width=\"3\"/>\n  <line x1=\"438\" y1=\"292\" x2=\"422\" y2=\"308\" stroke=\"#c62828\" stroke-width=\"3\"/>\n  <!-- 碰撞点标注 -->\n  <text x=\"445\" y=\"296\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#c62828\">碰撞发生</text>\n  <!-- ========== 时延标注 ========== -->\n  <!-- τ 标注 -->\n  <line x1=\"110\" y1=\"140\" x2=\"110\" y2=\"460\" stroke=\"#757575\" stroke-width=\"1.2\" stroke-dasharray=\"3,3\"/>\n  <text x=\"100\" y=\"300\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#333\">τ</text>\n  <text x=\"88\" y=\"320\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#555\">传播时延</text>\n  <!-- 盲区标注 -->\n  <rect x=\"120\" y=\"140\" width=\"120\" height=\"160\" fill=\"#ffe0b2\" opacity=\"0.35\" rx=\"4\"/>\n  <text x=\"132\" y=\"228\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#e65100\">A的“盲区”</text>\n  <text x=\"132\" y=\"244\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#bf360c\">A不知道B已在发送</text>\n  <rect x=\"640\" y=\"140\" width=\"120\" height=\"160\" fill=\"#ffe0b2\" opacity=\"0.35\" rx=\"4\"/>\n  <text x=\"652\" y=\"228\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#e65100\">B的“盲区”</text>\n  <text x=\"652\" y=\"244\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#bf360c\">B不知道A已在发送</text>\n  <!-- ========== t=τ 时刻标注 ========== -->\n  <!-- A检测到碰撞 -->\n  <circle cx=\"136\" cy=\"460\" r=\"8\" fill=\"#1565c0\" stroke=\"#0d47a1\" stroke-width=\"2\"/>\n  <text x=\"136\" y=\"484\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#1565c0\">A收到失真信号</text>\n  <text x=\"136\" y=\"500\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#c62828\">→ 检测到碰撞！</text>\n  <!-- B检测到碰撞 -->\n  <circle cx=\"724\" cy=\"460\" r=\"8\" fill=\"#e65100\" stroke=\"#bf360c\" stroke-width=\"2\"/>\n  <text x=\"724\" y=\"484\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#e65100\">B收到失真信号</text>\n  <text x=\"724\" y=\"500\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#c62828\">→ 检测到碰撞！</text>\n  <!-- ========== 碰撞窗口标注 ========== -->\n  <rect x=\"765\" y=\"140\" width=\"100\" height=\"320\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"1.5\" stroke-dasharray=\"6,4\" rx=\"6\"/>\n  <text x=\"815\" y=\"310\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#c62828\">碰撞</text>\n  <text x=\"815\" y=\"330\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#c62828\">窗口</text>\n  <text x=\"815\" y=\"350\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#c62828\">= 2τ</text>\n  <!-- ========== 底部说明框 ========== -->\n  <rect x=\"80\" y=\"560\" width=\"720\" height=\"105\" rx=\"10\" fill=\"#fff\" stroke=\"#bdbdbd\" stroke-width=\"1.5\"/>\n  <text x=\"100\" y=\"584\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#333\">\n    ① t=0 时，站点 A 和 B 同时检测到信道空闲，各自开始发送数据。\n  </text>\n  <text x=\"100\" y=\"606\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#333\">\n    ② 由于信号传播时延 τ，双方在发送后一段时间内都无法感知到对方的信号。\n  </text>\n  <text x=\"100\" y=\"628\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#333\">\n    ③ 直到 t=τ，双方才收到对方的信号，但此时信号已在中途叠加失真——碰撞已无法避免。\n  </text>\n  <text x=\"100\" y=\"650\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#c62828\">\n    结论：只要存在传播时延，就无法完全避免碰撞 → 因此必须进行碰撞检测（CSMA/CD）。\n  </text>\n</svg>\n</div>\n\n截断二进制退避规则是什么\n\n截断二进制退避规则是 CSMA/CD（载波监听多点接入/碰撞检测）协议中，以太网在发生冲突后用于决定重传等待时间的一种随机退避算法。\n\n其基本做法是：\n\n1. 把时间划分为离散的“退避时隙”，一个时隙通常等于以太网的争用期，即端到端往返传播时延 \\span2\\tau\\span。\n2. 当站点发生第 \\spank\\span 次冲突时，从集合\n\\span\n\\span0, 1, 2, \\dots, 2^k - 1\\span\n\\span\n中随机选择一个数 \\spanr\\span。\n3. 站点等待的时间为：\n\\span\n\\text{退避时间} = r \\times \\text{一个争用期}\n\\span\n4. 其中 \\spank\\span 按以下方式截断：\n\\span\nk = \\min(\\text{冲突次数}, 10)\n\\span\n也就是说，当冲突次数超过 10 次后，随机选择范围不再继续扩大，最大为：\n\\span\n\\span0, 1, 2, \\dots, 1023\\span\n\\span\n即最多等待 1023 个争用期。\n5. 如果重传次数达到 16 次仍然发生冲突，则放弃发送，并向高层报告错误。\n\n​![](/assets/imports/Screenshot_2026-10-29-11-46-06-368_com.microsoft.emmx-20261029114705-efpdqvd.png)​\n\n“截断”的含义是：二进制退避窗口不会随着冲突次数无限增大，而是在冲突次数达到 10 次后封顶，避免退避时间无限制增长，从而保证网络性能。\n\n#### 集线器\n\n​![](/assets/imports/Screenshot_2026-10-29-12-08-16-290_org.readera-20261029120827-5k5yjzt.png)​",
       "createdAt": "2026-10-29T12:00:00.000Z",
       "tags": [
-        "知识",
         "网络原理"
       ]
     },
     {
       "id": "fd9059be-a8e2-41ab-b5fa-8988ff094b12",
       "title": "History",
-      "summary": "从单个网络ARPANET向互联网发展的过程 1969年美国国防部创建的第一个分组交换网ARPANET最初只是一个单个的分组交换网 !WARNING ⚠️ int",
+      "summary": "互联网发展：ARPANET 到三级结构再到多层次 ISP，TCP/IP 协议族",
       "content": "#### 从单个网络ARPANET向互联网发展的过程\n\n1969年美国国防部创建的第一个分组交换网ARPANET最初只是一个单个的分组交换网\n\n> [!WARNING] ⚠️\n> internet（互连网）是一个通用名词，它泛指由多个计算机网络互连而成的计算机网络\n> Internet（互联网）则是一个专有名词，指当前最大的特定互连网，采用TCP/IP协议族作为通信的规则，且其前身为美国的ARPANET\n\n#### 建成了三级结构的互联网\n\n#### 逐渐形成了多层次ISP结构的互联网\n\n> \n> ISP(Internet Service Provider)",
       "createdAt": "2026-11-25T12:00:00.000Z",
       "tags": [
-        "知识",
         "体系结构"
       ]
     },
     {
       "id": "6feab566-398f-43bf-95b4-af4c0e55247a",
       "title": "指令级并行",
-      "summary": "动态分支预测技术 核心目标 - 在分支结果未知时，利用运行时历史信息预测分支方向和目标地址。 - 减少流水线刷新和控制冒险带来的性能损失，提高 IPC。 - 关",
+      "summary": "动态分支预测：1-bit/2-bit 预测器、BTB、RAS 与局部历史预测降低流水线刷新",
       "content": "## 动态分支预测技术\n\n### 核心目标\n\n- 在分支结果未知时，利用运行时历史信息预测分支方向和目标地址。\n- 减少流水线刷新和控制冒险带来的性能损失，提高 IPC。\n- 关键权衡：预测准确率、误预测恢复代价、硬件面积、功耗、延迟。\n\n### 基础预测机制\n\n- **1-bit 预测器**：记录上次是否跳转，成本极低，但循环边界等场景容易连续误预测。\n- **2-bit 饱和计数器**：用有限状态机记录强/弱跳转状态，需要连续两次错误才改变预测，能容忍偶发反向。\n- **BTB 分支目标缓冲**：缓存分支目标地址，加速目标计算。\n- **返回地址栈 RAS**：针对函数调用/返回地址进行专用预测，对 call/return 模式非常有效。\n\n### 基于历史的预测\n\n- **局部历史预测**：每条分支维护独立历史，适合行为相对固定的分支。\n- **全局历史预测**：用全局分支历史索引模式表，捕获分支之间的相关性。\n- **两级自适应预测**：分支历史寄存器 + 模式历史表，根据不同历史路径区分同一分支的不同行为。\n- **gshare**：将全局历史与分支 PC 异或后索引预测表，减少索引冲突。\n- **gselect**：拼接全局历史和 PC 低位索引，提高索引区分度。\n- **路径历史预测**：不仅记录分支方向，还记录实际执行路径，增强上下文信息。\n\n### 现代高级技术\n\n- **混合/锦标赛预测器**：同时运行局部预测器和全局预测器，用选择器动态选择更准的预测来源。\n- **TAGE 预测器**：使用多张不同历史长度的表，自动适应不同相关距离，是现代高性能核心主流方案。\n- **感知器/神经网络预测器**：把分支特征作为输入，通过学习权重进行分类，可表达更复杂的非线性模式。\n- **循环预测器**：识别规律循环次数，提前预测循环退出，弥补普通计数器在循环边界的滞后。\n- **间接分支预测**：对虚函数调用、switch 等间接跳转进行多目标预测和目标缓存。\n- **置信度预测器**：不仅给出方向，还给出置信度，用于控制推测执行深度。\n\n### 降低冲突与硬件优化\n\n- **索引哈希与随机化**：通过哈希、异或等方式减少不同分支映射到同一表项的冲突。\n- **skewed 预测器**：多张表使用不同哈希函数，降低同时冲突概率。\n- **表项复用策略**：动态调整历史长度、表大小和更新策略，适配程序阶段。\n- **压缩与近似存储**：用有限位宽、饱和计数、近似编码减少存储开销。\n- **低功耗设计**：减少无关表项访问，仅在低置信度时读取复杂预测结构。\n\n### 误预测恢复与更新策略\n\n- **及时更新**：分支执行后立即更新预测器，学习速度快，但可能引入错误路径污染。\n- **提交时更新**：仅在分支退休/提交后更新，信息更可靠，但学习速度慢。\n- **快照与检查点**：保存预测器状态，误预测后快速恢复。\n- **流水线刷新优化**：减少误预测到正确路径重新填充的延迟。\n- **选择性更新**：仅更新置信度低或影响大的分支，避免无效扰动。\n\n### 安全与可靠性\n\n- **Spectre 类攻击**：分支预测器可能被用于侧信道攻击，需要考虑状态隔离、预测器清除、随机化。\n- **多租户环境隔离**：不同进程或虚拟机之间避免共享可被利用的预测状态。\n- **故障检测**：预测器软错误可能影响控制流，需要校验或刷新机制。\n\n### 实验与研究性方向\n\n- **软硬件协同预测**：编译器提供静态分支倾向、循环次数等提示，硬件再根据运行时信息修正。\n- **相位检测与动态重配置**：识别程序阶段，动态切换预测器结构、历史长度和更新策略。\n- **机器学习增强**：利用强化学习在线调整预测参数，或用轻量级神经网络提升复杂模式识别。\n- **价值预测与分支预测融合**：提前预测影响分支条件的值，从而间接提升分支预测准确率。\n- **针对数据中心负载优化**：现代云服务、解释型语言、动态语言的分支行为复杂，需要更长历史或专用结构。\n- **预测预热与上下文切换恢复**：线程切换时保存/恢复预测状态，减少冷启动误预测。\n- **减少误预测惩罚**：预测正确性之外，误预测恢复速度同样重要，可研究选择性投机、双路径执行。\n- **细粒度预测**：不止预测 taken/not taken，还可预测循环次数、分支目标、跳转强度。",
       "createdAt": "2026-10-29T12:00:00.000Z",
       "tags": [
-        "知识",
         "体系结构"
       ]
     },
     {
       "id": "5f3b6d3c-3a6e-4139-8d88-538ffd2ed580",
       "title": "定量分析技术",
-      "summary": "Amdahl定律 $$ \\text{加速比} = \\frac{\\text{系统性能}_{\\text{改进后}}}{\\text{系统性能}_{\\text{改进前}",
+      "summary": "Amdahl 加速比公式与 CPU 时间 = IC × CPI / 时钟频率",
       "content": "#### Amdahl定律\n\n$$\n\\text{加速比} = \\frac{\\text{系统性能}_{\\text{改进后}}}{\\text{系统性能}_{\\text{改进前}}} = \\frac{\\text{总执行时间}_{\\text{改进前}}}{\\text{总执行时间}_{\\text{改进后}}}\n$$\n\n$$\n\\text{加速比} = \\frac{\\text{总执行时间}_{\\text{改进前}}}{\\text{总执行时间}_{\\text{改进后}}} = \\frac{1}{(1 - \\text{可改进比例}) + \\frac{\\text{可改进比例}}{\\text{部件加速比}}}\n$$\n\n#### **CPU 性能公式（定量分析）**\n\n$$\n\\text{CPU时间} = {IC} \\times{CPI} \\times \\text{时钟周期时间}\n$$\n\n也可写成：\n\n$$\n\\text{CPU时间} = \\frac{\\text{IC} \\times \\text{CPI}}{\\text{时钟频率}}\n$$\n\n其中：\n\n- **指令数（Instruction Count, IC）**：程序执行过程中实际执行的指令总条数。\n它主要取决于程序本身、编译器优化程度和指令集体系结构。\n- **CPI（Cycles Per Instruction）**：每条指令的平均时钟周期数，即平均执行一条指令需要多少个时钟周期。\n它取决于处理器微架构、指令类型、流水线效率、缓存命中率等。\n- **时钟周期时间（Clock Cycle Time,** **(****$$****)）**：处理器一个时钟周期的持续时间，单位通常为秒/周期。\n它主要由处理器实现技术、电路设计和工作电压等决定。\n- **时钟频率（Clock Rate,** **(****$$****)）**：时钟周期时间的倒数，单位通常为 Hz。\n$$​\n\n\n因此，**CPU时间** 表示程序在处理器上实际执行所花费的时间，是衡量计算机性能最直接的指标。要提升性能，需要减少指令数、降低 CPI 或缩短时钟周期时间（提高时钟频率）。\n\n$$\n\\begin{aligned}\n\\text{CPU 时间} &= \\text{CPU 时钟周期数} \\times \\text{时钟周期时间} \\\\\n&= \\sum_{i=1}^{n} (CPI_i \\times IC_i) \\times \\text{时钟周期时间}\n\\end{aligned}\n$$\n\n$$ 可以表示为\n\n$$\nCPI = \\frac{\\text{时钟周期数}}{IC} = \\frac{\\sum_{i=1}^{n} (CPI_i \\times IC_i)}{IC} = \\sum_{i=1}^{n} \\left( CPI_i \\times \\frac{IC_i}{IC} \\right)\n$$",
       "createdAt": "2026-11-02T12:00:00.000Z",
       "tags": [
-        "知识",
         "体系结构"
       ]
     },
     {
       "id": "0220a463-0d8b-4f76-bb97-4281ed944ec9",
       "title": "存储系统",
-      "summary": "存储系统的层次结构 程序访问的局部性原理 查找方法 并行查找的实现方法 相联存储器 ​!(/assets/imports/Screenshot_2026-11-",
+      "summary": "存储层次与局部性：相联存储器、替换算法 FIFO/LRU 及硬件实现",
       "content": "#### 存储系统的层次结构\n\n###### 程序访问的局部性原理\n\n#### 查找方法\n\n##### 并行查找的实现方法\n\n###### 相联存储器\n\n​![](/assets/imports/Screenshot_2026-11-16-08-16-06-754_org.readera-20261116081615-oke7ak5.png)​\n\n每个相联存储区的大小为$$位\n\n###### 单体多字的按地址访问的存储器和比较器\n\n#### 替换算法\n\n###### 随机法\n\n###### 先进先出法FIFO\n\n###### 最近最少使用法LRU\n\n##### LRU算法的硬件实现\n\n###### 堆栈法\n\n###### 比较对法\n\n​![](/assets/imports/Screenshot_2026-11-16-08-39-54-641_org.readera-20261116084010-5utbixw.png)​\n\n​![](/assets/imports/Screenshot_2026-11-16-08-40-01-899_org.readera-20261116084010-p0oprux.png)​\n\n$$\n\\begin{aligned}\nCPU时间&amp;=IC\\times\\left(CPI_{execution}+\\frac{访问次数}{指令数}\\times不命中率\\times不命中开销\\right)\\times时钟周期时间\\\\\n&amp;=IC\\times\\left(CPI_{exection}+每条指令的平均访问次数\\times不命中率\\times 不命中开销\\right)\\times时钟周期时间\n\\end{aligned}\n$$",
       "createdAt": "2026-11-16T12:00:00.000Z",
       "tags": [
-        "知识",
         "体系结构"
       ]
     },
     {
       "id": "3bbbfe3b-7a7b-474f-bdae-de3f66b55569",
       "title": "Tree",
-      "summary": "Binary tree",
+      "summary": "二叉树 Binary tree 基础概念与结构",
       "content": "Binary tree",
       "createdAt": "2026-10-30T12:00:00.000Z",
       "tags": [
-        "知识",
         "数据结构"
       ]
     },
     {
       "id": "7f038046-8e2b-40c5-b53e-867a8a6adf3e",
       "title": "哈希表",
-      "summary": "介绍一下数据结构中的哈希表，并给出几道例题和例题解析 哈希表简介 哈希表（Hash Table），也叫散列表，是一种根据键（Key）直接访问值（Value）的数",
+      "summary": "哈希表：哈希函数、除留余数，链地址法解决冲突，平均 O(1) 查找",
       "content": "介绍一下数据结构中的哈希表，并给出几道例题和例题解析\n\n## 哈希表简介\n\n哈希表（Hash Table），也叫散列表，是一种根据键（Key）直接访问值（Value）的数据结构。它通过哈希函数将键映射到数组的某个位置，从而实现平均时间复杂度为 O(1) 的插入、删除和查找操作。\n\n### 核心原理\n\n1. **哈希函数**\n将任意大小的键转换为固定范围内的整数索引，常用的哈希函数包括：\n    - 除留余数法：​`index = key % table_size`​\n  - 乘法哈希\n  - 平方取中法\n  - 随机哈希\n2. **哈希冲突**\n不同键可能映射到同一个索引，称为哈希冲突。常见的冲突解决方法：\n    - **链地址法**：每个桶存储一个链表，冲突元素追加到链表中。\n  - **开放寻址法**：冲突时按照某种探测序列寻找下一个空槽，如线性探测、二次探测、双重哈希。\n  - **再哈希法**：使用多个哈希函数，冲突时换一个哈希函数重新计算。\n  - **公共溢出区**：所有冲突元素存入一个公共区域。\n3. **负载因子与扩容**\n负载因子 = 元素数量 / 桶数量。负载因子过大时冲突概率增加，性能下降，因此通常会在超过阈值时进行扩容，并重新哈希所有元素。\n4. **时间复杂度**\n    - 平均情况：查找、插入、删除均为 O(1)\n  - 最坏情况：如果哈希函数设计不当，所有键都冲突，可能退化为 O(n)\n\n### 常见应用\n\n- 缓存系统：如 LRU Cache\n- 去重与集合操作\n- 计数与频率统计\n- 映射关系存储\n- 快速查找：如两数之和、字符串匹配等\n\n---\n\n## 例题与解析\n\n### 例题 1：两数之和\n\n**题目描述**\n给定一个整数数组 ​`nums`​ 和一个目标值 ​`target`​，请在数组中找出和为目标值的两个整数，并返回它们的下标。假设每种输入只会对应一个答案。\n\n**思路**\n使用哈希表存储已经遍历过的数字及其下标。遍历数组时，计算当前数字的补数 ​`target - num`​，如果补数已经在哈希表中，则直接返回两个下标；否则将当前数字存入哈希表。\n\n**代码**\n\n```python\ndef two_sum(nums, target):\n    index = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in index:\n            return [index[complement], i]\n        index[num] = i\n    return []\n```\n\n**复杂度分析**\n\n- 时间复杂度：O(n)，只需遍历一次数组\n- 空间复杂度：O(n)，哈希表最多存储 n 个元素\n\n---\n\n### 例题 2：字符串中的第一个唯一字符\n\n**题目描述**\n给定一个字符串 ​`s`​，找到它的第一个不重复的字符，并返回它的索引。如果不存在，则返回 -1。\n\n**思路**\n先遍历一次字符串，用哈希表统计每个字符出现的次数。再遍历一次字符串，找到第一个出现次数为 1 的字符，返回其索引。\n\n**代码**\n\n```python\nfrom collections import Counter\n\ndef first_uniq_char(s):\n    count = Counter(s)\n    for i, ch in enumerate(s):\n        if count[ch] == 1:\n            return i\n    return -1\n```\n\n**复杂度分析**\n\n- 时间复杂度：O(n)，遍历两次字符串\n- 空间复杂度：O(1) 或 O(字符集大小)，只存储有限字符的计数\n\n---\n\n### 例题 3：最长连续序列\n\n**题目描述**\n给定一个未排序的整数数组 ​`nums`​，找出数字连续的最长序列的长度。要求时间复杂度为 O(n)。\n\n**思路**\n将所有数字放入哈希集合中，以便 O(1) 判断某个数字是否存在。遍历集合中的每个数字，只从连续序列的起点开始向后查找，避免重复计算。如果 ​`num - 1`​ 不在集合中，说明 ​`num`​ 是一个序列的起点，然后不断检查 ​`num + 1`​、​`num + 2`​ 是否在集合中，统计序列长度。\n\n**代码**\n\n```python\ndef longest_consecutive(nums):\n    num_set = set(nums)\n    longest = 0\n\n    for num in num_set:\n        # 只从序列起点开始计算\n        if num - 1 not in num_set:\n            current_num = num\n            current_streak = 1\n\n            while current_num + 1 in num_set:\n                current_num += 1\n                current_streak += 1\n\n            longest = max(longest, current_streak)\n\n    return longest\n```\n\n**复杂度分析**\n\n- 时间复杂度：O(n)，每个数字最多被访问两次\n- 空间复杂度：O(n)，哈希集合存储所有数字\n\n---\n\n### 例题 4：LRU 缓存机制\n\n**题目描述**\n设计一个 LRU（最近最少使用）缓存数据结构，支持 ​`get`​ 和 ​`put`​ 操作，且时间复杂度均为 O(1)。当缓存容量满时，淘汰最久未使用的键。\n\n**思路**\n使用哈希表 + 双向链表实现：\n\n- 哈希表用于 O(1) 查找键对应的链表节点\n- 双向链表维护访问顺序，链表头表示最近使用，链表尾表示最久未使用\n- 每次访问或更新时，将节点移动到链表头\n- 容量满时，删除链表尾节点，并同步删除哈希表中的键\n\n**代码**\n\n```python\nclass DLinkedNode:\n    def __init__(self, key=0, value=0):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.cache = {}\n        self.capacity = capacity\n        self.size = 0\n        self.head = DLinkedNode()\n        self.tail = DLinkedNode()\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _add_node(self, node):\n        node.prev = self.head\n        node.next = self.head.next\n        self.head.next.prev = node\n        self.head.next = node\n\n    def _remove_node(self, node):\n        prev = node.prev\n        nxt = node.next\n        prev.next = nxt\n        nxt.prev = prev\n\n    def _move_to_head(self, node):\n        self._remove_node(node)\n        self._add_node(node)\n\n    def _pop_tail(self):\n        node = self.tail.prev\n        self._remove_node(node)\n        return node\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        node = self.cache[key]\n        self._move_to_head(node)\n        return node.value\n\n    def put(self, key, value):\n        if key in self.cache:\n            node = self.cache[key]\n            node.value = value\n            self._move_to_head(node)\n        else:\n            new_node = DLinkedNode(key, value)\n            self.cache[key] = new_node\n            self._add_node(new_node)\n            self.size += 1\n\n            if self.size > self.capacity:\n                tail = self._pop_tail()\n                del self.cache[tail.key]\n                self.size -= 1\n```\n\n**复杂度分析**\n\n- 时间复杂度：​`get`​ 和 ​`put`​ 均为 O(1)\n- 空间复杂度：O(capacity)，哈希表和双向链表最多存储 capacity 个元素",
       "createdAt": "2026-10-30T12:00:00.000Z",
       "tags": [
-        "知识",
         "数据结构"
       ]
     },
     {
       "id": "acc27963-03e1-486a-833d-ae5f0a7af92d",
       "title": "Sorting",
-      "summary": "数据结构课程中的排序算法，通常按内部排序（数据全部在内存中）讨论。下面介绍常见排序算法的思想、时间复杂度、空间复杂度与稳定性，并给出例题。 --- 一、常见排序",
+      "summary": "内部排序算法：插入排序思想、复杂度与稳定性对比",
       "content": "数据结构课程中的排序算法，通常按**内部排序**（数据全部在内存中）讨论。下面介绍常见排序算法的思想、时间复杂度、空间复杂度与稳定性，并给出例题。\n\n---\n\n## 一、常见排序算法介绍\n\n### 1. 直接插入排序\n\n**思想**：将待排序元素依次插入到前面已经有序的序列中。\n**过程**：从第 2 个元素开始，向前比较并移动，找到合适位置插入。\n\n- 时间复杂度：最好 O(n)，平均 O(n²)，最坏 O(n²)\n- 空间复杂度：O(1)\n- 稳定性：稳定\n\n**示例代码（C语言）**：\n\n```c\n// 升序排序\nvoid insertionSort(int arr[], int n) {\n    int i, j, key;\n    for (i = 1; i < n; i++) {\n        key = arr[i];\n        j = i - 1;\n        while (j >= 0 && arr[j] > key) {\n            arr[j + 1] = arr[j];\n            j--;\n        }\n        arr[j + 1] = key;\n    }\n}\n```\n\n---\n\n### 2. 希尔排序\n\n**思想**：将整个序列按某个增量分成若干子序列，分别进行直接插入排序；然后缩小增量，再排序，直到增量为 1。\n**特点**：是插入排序的改进版，效率取决于增量序列。\n\n- 时间复杂度：约 O(n^1.3) ~ O(n²)，与增量有关\n- 空间复杂度：O(1)\n- 稳定性：不稳定\n\n**示例代码（C语言）**：\n\n```c\n// 升序排序，使用希尔增量 gap = n/2, n/4, ..., 1\nvoid shellSort(int arr[], int n) {\n    int gap, i, j, temp;\n    for (gap = n / 2; gap > 0; gap /= 2) {\n        for (i = gap; i < n; i++) {\n            temp = arr[i];\n            j = i;\n            while (j >= gap && arr[j - gap] > temp) {\n                arr[j] = arr[j - gap];\n                j -= gap;\n            }\n            arr[j] = temp;\n        }\n    }\n}\n```\n\n---\n\n### 3. 冒泡排序\n\n**思想**：依次比较相邻元素，逆序则交换，每一趟将最大或最小元素“冒”到一端。\n**过程**：进行 n-1 趟，每趟比较次数逐渐减少。\n\n- 时间复杂度：最好 O(n)，平均 O(n²)，最坏 O(n²)\n- 空间复杂度：O(1)\n- 稳定性：稳定\n\n**示例代码（C语言）**：\n\n```c\n// 升序排序，带提前结束优化\nvoid bubbleSort(int arr[], int n) {\n    int i, j, temp;\n    int swapped;\n    for (i = 0; i < n - 1; i++) {\n        swapped = 0;\n        for (j = 0; j < n - 1 - i; j++) {\n            if (arr[j] > arr[j + 1]) {\n                temp = arr[j];\n                arr[j] = arr[j + 1];\n                arr[j + 1] = temp;\n                swapped = 1;\n            }\n        }\n        if (!swapped) {\n            break;\n        }\n    }\n}\n```\n\n---\n\n### 4. 快速排序\n\n**思想**：每次选择一个基准元素，将序列分成左右两部分，左边小于基准，右边大于基准，然后递归排序左右部分。\n**特点**：平均性能最好的内部排序算法之一。\n\n- 时间复杂度：最好 O(n log n)，平均 O(n log n)，最坏 O(n²)\n- 空间复杂度：最好 O(log n)，最坏 O(n)\n- 稳定性：不稳定\n\n**示例代码（C语言）**：\n\n```c\n// 升序排序，选取最右侧元素作为基准\nint partition(int arr[], int low, int high) {\n    int pivot = arr[high];\n    int i = low - 1;\n    int j, temp;\n\n    for (j = low; j < high; j++) {\n        if (arr[j] <= pivot) {\n            i++;\n            temp = arr[i];\n            arr[i] = arr[j];\n            arr[j] = temp;\n        }\n    }\n\n    temp = arr[i + 1];\n    arr[i + 1] = arr[high];\n    arr[high] = temp;\n\n    return i + 1;\n}\n\nvoid quickSort(int arr[], int low, int high) {\n    if (low < high) {\n        int pi = partition(arr, low, high);\n        quickSort(arr, low, pi - 1);\n        quickSort(arr, pi + 1, high);\n    }\n}\n```\n\n---\n\n### 5. 简单选择排序\n\n**思想**：每一趟从待排序元素中选出最小或最大的一个，放到已排序序列的末尾。\n**过程**：进行 n-1 趟，每趟在剩余元素中找最值并交换。\n\n- 时间复杂度：最好 O(n²)，平均 O(n²)，最坏 O(n²)\n- 空间复杂度：O(1)\n- 稳定性：不稳定\n\n**示例代码（C语言）**：\n\n```c\n// 升序排序\nvoid selectionSort(int arr[], int n) {\n    int i, j, minIdx, temp;\n    for (i = 0; i < n - 1; i++) {\n        minIdx = i;\n        for (j = i + 1; j < n; j++) {\n            if (arr[j] < arr[minIdx]) {\n                minIdx = j;\n            }\n        }\n        if (minIdx != i) {\n            temp = arr[i];\n            arr[i] = arr[minIdx];\n            arr[minIdx] = temp;\n        }\n    }\n}\n```\n\n---\n\n### 6. 堆排序\n\n**思想**：利用堆这种完全二叉树结构进行排序。升序通常用大顶堆，降序通常用小顶堆。\n**过程**：先建堆，然后反复将堆顶元素与末尾元素交换，再调整堆。\n\n- 时间复杂度：O(n log n)\n- 空间复杂度：O(1)\n- 稳定性：不稳定\n\n**示例代码（C语言）**：\n\n```c\n// 升序排序，使用大顶堆\nvoid heapify(int arr[], int n, int i) {\n    int largest = i;\n    int left = 2 * i + 1;\n    int right = 2 * i + 2;\n    int temp;\n\n    if (left < n && arr[left] > arr[largest]) {\n        largest = left;\n    }\n    if (right < n && arr[right] > arr[largest]) {\n        largest = right;\n    }\n\n    if (largest != i) {\n        temp = arr[i];\n        arr[i] = arr[largest];\n        arr[largest] = temp;\n        heapify(arr, n, largest);\n    }\n}\n\nvoid heapSort(int arr[], int n) {\n    int i, temp;\n\n    // 建大顶堆\n    for (i = n / 2 - 1; i >= 0; i--) {\n        heapify(arr, n, i);\n    }\n\n    // 依次将堆顶元素移动到末尾\n    for (i = n - 1; i > 0; i--) {\n        temp = arr[0];\n        arr[0] = arr[i];\n        arr[i] = temp;\n        heapify(arr, i, 0);\n    }\n}\n```\n\n---\n\n### 7. 归并排序\n\n**思想**：采用分治法，将序列不断分成两半，分别排序后再合并为有序序列。\n**过程**：递归划分，再两两归并。\n\n- 时间复杂度：O(n log n)\n- 空间复杂度：O(n)\n- 稳定性：稳定\n\n**示例代码（C语言）**：\n\n```c\n// 升序排序，left 和 right 分别为起止下标\nvoid merge(int arr[], int left, int mid, int right) {\n    int n1 = mid - left + 1;\n    int n2 = right - mid;\n    int L[n1], R[n2];  // C99变长数组，也可使用malloc代替\n    int i, j, k;\n\n    for (i = 0; i < n1; i++) {\n        L[i] = arr[left + i];\n    }\n    for (j = 0; j < n2; j++) {\n        R[j] = arr[mid + 1 + j];\n    }\n\n    i = 0;\n    j = 0;\n    k = left;\n\n    while (i < n1 && j < n2) {\n        if (L[i] <= R[j]) {\n            arr[k++] = L[i++];\n        } else {\n            arr[k++] = R[j++];\n        }\n    }\n\n    while (i < n1) {\n        arr[k++] = L[i++];\n    }\n    while (j < n2) {\n        arr[k++] = R[j++];\n    }\n}\n\nvoid mergeSort(int arr[], int left, int right) {\n    if (left < right) {\n        int mid = left + (right - left) / 2;\n        mergeSort(arr, left, mid);\n        mergeSort(arr, mid + 1, right);\n        merge(arr, left, mid, right);\n    }\n}\n```\n\n---\n\n### 8. 基数排序\n\n**思想**：按关键字的每一位进行分配和收集。通常从最低位开始，依次按个位、十位、百位等排序。\n**特点**：适用于整数或字符串等可以按位比较的数据。\n\n- 时间复杂度：O(d × (n + r))，d 为位数，r 为基数\n- 空间复杂度：O(n + r)\n- 稳定性：稳定\n\n**示例代码（C语言）**：\n\n```c\n// 升序排序，适用于非负整数，按十进制位进行分配收集\nvoid countingSortByDigit(int arr[], int n, int exp) {\n    int output[n];       // C99变长数组\n    int count[10] = {0};\n    int i, digit;\n\n    for (i = 0; i < n; i++) {\n        count[(arr[i] / exp) % 10]++;\n    }\n\n    for (i = 1; i < 10; i++) {\n        count[i] += count[i - 1];\n    }\n\n    for (i = n - 1; i >= 0; i--) {\n        digit = (arr[i] / exp) % 10;\n        output[count[digit] - 1] = arr[i];\n        count[digit]--;\n    }\n\n    for (i = 0; i < n; i++) {\n        arr[i] = output[i];\n    }\n}\n\nvoid radixSort(int arr[], int n) {\n    int max = arr[0];\n    int exp;\n    int i;\n\n    for (i = 1; i < n; i++) {\n        if (arr[i] > max) {\n            max = arr[i];\n        }\n    }\n\n    for (exp = 1; max / exp > 0; exp *= 10) {\n        countingSortByDigit(arr, n, exp);\n    }\n}\n```\n\n---\n\n## 二、排序算法比较总结\n\n| 排序算法 | 最好时间 | 平均时间 | 最坏时间 | 空间复杂度 | 稳定性 |\n| --- | --- | --- | --- | --- | --- |\n\n---\n\n## 三、例题与解析\n\n### 例题 1：直接插入排序过程\n\n**题目**：已知待排序序列为：\n\n```text\n49 38 65 97 76 13 27\n```\n\n写出直接插入排序每一趟结束后的序列。\n\n**解析**：\n\n直接插入排序从第 2 个元素开始，将当前元素插入前面已排序的序列中。\n\n初始序列：\n\n```text\n49 | 38 65 97 76 13 27\n```\n\n前面 ​`49`​ 已有序。\n\n---\n\n第 1 趟：插入 38\n\n```text\n38 49 | 65 97 76 13 27\n```\n\n---\n\n第 2 趟：插入 65\n\n```text\n38 49 65 | 97 76 13 27\n```\n\n---\n\n第 3 趟：插入 97\n\n```text\n38 49 65 97 | 76 13 27\n```\n\n---\n\n第 4 趟：插入 76\n\n```text\n38 49 65 76 97 | 13 27\n```\n\n---\n\n第 5 趟：插入 13\n\n```text\n13 38 49 65 76 97 | 27\n```\n\n---\n\n第 6 趟：插入 27\n\n```text\n13 27 38 49 65 76 97\n```\n\n所以每一趟结束后的序列依次为：\n\n```text\n38 49 65 97 76 13 27\n38 49 65 97 76 13 27\n38 49 65 97 76 13 27\n38 49 65 76 97 13 27\n13 38 49 65 76 97 27\n13 27 38 49 65 76 97\n```\n\n注意：第 1 趟结果与第 2 趟结果相同，因为 65 本身已在合适位置。\n\n---\n\n### 例题 2：快速排序每趟结果\n\n**题目**：对序列：\n\n```text\n49 38 65 97 76 13 27\n```\n\n以第一个元素 49 为基准，进行一趟快速排序，写出排序结果。\n\n**解析**：\n\n快速排序一趟划分的目标是：把比基准 49 小的元素放到左边，比 49 大的元素放到右边。\n\n初始序列：\n\n```text\n49 38 65 97 76 13 27\n```\n\n以 49 为基准，常用方法是从右向左找比基准小的，从左向右找比基准大的，然后交换。\n\n过程：\n\n1. 从右向左找到 27，比 49 小；\n2. 从左向右找到 65，比 49 大；\n3. 交换 27 和 65：\n\n```text\n49 38 27 97 76 13 65\n```\n\n4. 继续从右向左找到 13，比 49 小；\n5. 从左向右找到 97，比 49 大；\n6. 交换 13 和 97：\n\n```text\n49 38 27 13 76 97 65\n```\n\n7. 继续从右向左找到 13，但左右指针相遇，停止。\n\n最后将基准 49 放到指针相遇位置，即与 13 交换：\n\n```text\n13 38 27 49 76 97 65\n```\n\n所以一趟快速排序后的结果为：\n\n```text\n13 38 27 49 76 97 65\n```\n\n此时基准 49 左边的元素都比它小，右边的元素都比它大。\n\n---\n\n### 例题 3：堆排序建初始堆\n\n**题目**：已知序列：\n\n```text\n4 10 3 5 1 2\n```\n\n若采用大顶堆进行升序排序，写出建堆后的结果，并说明第一趟交换和调整后的结果。\n\n**解析**：\n\n将序列看作完全二叉树的顺序存储：\n\n```text\n下标： 0  1  2  3  4  5\n数值： 4 10  3  5  1  2\n```\n\n对应的完全二叉树为：\n\n```text\n        4\n      /   \\\n    10     3\n   /  \\   /\n  5    1 2\n```\n\n建大顶堆采用从最后一个非叶子节点开始调整。最后一个非叶子节点下标为：\n\n```text\nn/2 - 1 = 6/2 - 1 = 2\n```\n\n即从下标 2 的元素 3 开始调整。\n\n**第一步：调整下标 2，值为 3**\n\n其左孩子下标为 5，值为 2。3 > 2，不需要交换。\n\n**第二步：调整下标 1，值为 10**\n\n其左右孩子为下标 3、4，值为 5、1。10 最大，不需要交换。\n\n**第三步：调整下标 0，值为 4**\n\n其左右孩子为下标 1、2，值为 10、3。左孩子 10 最大，交换 4 和 10：\n\n```text\n        10\n      /   \\\n    4      3\n   /  \\   /\n  5    1 2\n```\n\n交换后，下标 1 处的 4 需要继续向下调整。其左右孩子为下标 3、4，值为 5、1。右孩子 1 小于左孩子 5，5 最大，交换 4 和 5：\n\n```text\n        10\n      /   \\\n    5      3\n   /  \\   /\n  4    1 2\n```\n\n此时下标 3 的 4 没有孩子，调整结束。\n\n建堆后的序列为：\n\n```text\n10 5 3 4 1 2\n```\n\n即大顶堆建堆结果为：\n\n```text\n10 5 3 4 1 2\n```\n\n---\n\n**第一趟堆排序：**\n\n将堆顶元素 10 与末尾元素 2 交换：\n\n```text\n2 5 3 4 1 10\n```\n\n此时堆的大小缩小为 5，对前 5 个元素 ​`2 5 3 4 1`​ 重新调整为大顶堆。\n\n调整过程：\n\n从堆顶下标 0 开始，值为 2，左右孩子为 5 和 3，5 最大，交换 2 和 5：\n\n```text\n5 2 3 4 1 10\n```\n\n交换后，下标 1 的 2 继续向下调整，左右孩子为 4 和 1，4 最大，交换 2 和 4：\n\n```text\n5 4 3 2 1 10\n```\n\n第一趟堆排序完成后序列为：\n\n```text\n5 4 3 2 1 10\n```\n\n---\n\n### 例题 4：归并排序各趟结果\n\n**题目**：对序列：\n\n```text\n49 38 65 97 76 13 27\n```\n\n采用二路归并排序，写出每一趟归并后的结果。\n\n**解析**：\n\n二路归并排序第一趟将相邻两个元素归并成长度为 2 的有序段，第二趟将相邻两个有序段归并成长度为 4 的有序段，依次类推。\n\n初始序列：\n\n```text\n[49] [38] [65] [97] [76] [13] [27]\n```\n\n---\n\n第 1 趟：两两归并\n\n```text\n[49] 和 [38] → [38 49]\n[65] 和 [97] → [65 97]\n[76] 和 [13] → [13 76]\n[27] 单独\n```\n\n结果：\n\n```text\n38 49 65 97 13 76 27\n```\n\n---\n\n第 2 趟：将相邻长度为 2 的有序段归并\n\n```text\n[38 49] 和 [65 97] → [38 49 65 97]\n[13 76] 和 [27] → [13 27 76]\n```\n\n结果：\n\n```text\n38 49 65 97 13 27 76\n```\n\n---\n\n第 3 趟：将相邻长度为 4 和 3 的有序段归并\n\n```text\n[38 49 65 97] 和 [13 27 76] → [13 27 38 49 65 76 97]\n```\n\n结果：\n\n```text\n13 27 38 49 65 76 97\n```\n\n排序完成。\n\n---\n\n### 例题 5：稳定性判断\n\n**题目**：以下排序算法中，哪些是稳定的？哪些是不稳定的？\n\n```text\n直接插入排序、希尔排序、冒泡排序、快速排序、\n简单选择排序、堆排序、归并排序、基数排序\n```\n\n**解析**：\n\n稳定排序是指排序过程中值相同的元素相对位置不会发生改变。\n\n- 直接插入排序：稳定\n- 希尔排序：不稳定，因为相同元素可能被分到不同子序列中交换\n- 冒泡排序：稳定，相同元素不会交换\n- 快速排序：不稳定，基准划分时相同元素位置可能改变\n- 简单选择排序：不稳定，例如 ​`2 2 1`​，第一趟选最小 1 与第一个 2 交换，两个 2 的相对位置改变\n- 堆排序：不稳定，建堆和调整堆时位置变化较大\n- 归并排序：稳定，归并时相同元素可保持前后顺序\n- 基数排序：稳定，按位分配收集不会改变相同元素的相对位置\n\n因此：\n\n```text\n稳定的：直接插入排序、冒泡排序、归并排序、基数排序\n不稳定的：希尔排序、快速排序、简单选择排序、堆排序\n```\n\n---\n\n### 例题 6：比较次数计算\n\n**题目**：对含有 n 个元素的序列进行简单选择排序，第一趟需要进行多少次关键字比较？总共需要进行多少次比较？\n\n**解析**：\n\n简单选择排序的第一趟是从 n 个元素中选出最小元素，需要比较：\n\n```text\nn - 1 次\n```\n\n第二趟从剩余 n-1 个元素中选出最小元素，需要比较：\n\n```text\nn - 2 次\n```\n\n依此类推，最后一趟需要比较 1 次。\n\n总比较次数为：\n\n```text\n(n - 1) + (n - 2) + ... + 1 = n(n - 1) / 2\n```\n\n所以：\n\n```text\n第一趟比较次数：n - 1 次\n总比较次数：n(n - 1) / 2 次\n```\n\n该比较次数与初始序列是否有序无关，因此简单选择排序的时间复杂度始终为 O(n²)。\n\n---\n\n### 例题 7：冒泡排序与改进冒泡排序\n\n**题目**：对序列：\n\n```text\n1 2 3 4 5\n```\n\n若采用普通冒泡排序，第一趟结束后序列是什么？若加入“本趟是否发生交换”的标志，第一趟结束后能否提前结束？\n\n**解析**：\n\n普通冒泡排序第一趟从前往后比较相邻元素：\n\n```text\n1 和 2 比较：不交换\n2 和 3 比较：不交换\n3 和 4 比较：不交换\n4 和 5 比较：不交换\n```\n\n第一趟结束后序列仍为：\n\n```text\n1 2 3 4 5\n```\n\n如果算法中设置标志位记录本趟是否发生交换，第一趟没有发生任何交换，说明序列已经有序，因此可以提前结束排序，不需要再进行后面的 n-2 趟。\n\n改进后的冒泡排序最好时间复杂度为：\n\n```text\nO(n)\n```\n\n而普通冒泡排序即使序列已经有序，仍然会进行全部 n-1 趟，时间复杂度为 O(n²)。\n\n---\n\n### 例题 8：快速排序最坏情况\n\n**题目**：什么情况下快速排序会退化为 O(n²)？如何避免？\n\n**解析**：\n\n快速排序的性能与基准元素的选择有关。\n\n如果每次选择的基准都将序列划分得极不均匀，例如：\n\n- 待排序序列已经正序或逆序；\n- 每次选择第一个元素或最后一个元素作为基准时，划分结果是一边有 n-1 个元素，另一边为空。\n\n此时递归深度为 n，每趟划分需要 O(n) 的比较，总时间复杂度为：\n\n```text\nO(n²)\n```\n\n避免方法：\n\n1. 随机选择基准元素；\n2. 取首、中、尾三个元素的中位数作为基准；\n3. 当子序列较短时改用直接插入排序。\n\n这些方法可以降低出现最坏情况的概率，使快速排序在平均情况下保持 O(n log n)。\n\n---\n\n以上介绍和例题涵盖了数据结构课程中排序算法的主要内容，可作为学习和复习参考。",
       "createdAt": "2026-10-30T12:00:00.000Z",
       "tags": [
-        "知识",
         "数据结构"
       ]
     },
     {
       "id": "b13aa53d-dd48-447b-a2e6-e5949548a4bf",
       "title": "Map",
-      "summary": "一、Map 是什么 Map（映射）是一种存储 键值对（key-value） 的数据结构。每个键 ​key​ 在 Map 中唯一，通过 ​key​ 可以快速找到对",
+      "summary": "Map 键值对结构：put/get/remove 操作，哈希表与红黑树两种实现",
       "content": "### 一、Map 是什么\n\nMap（映射）是一种存储 **键值对（key-value）** 的数据结构。每个键 ​`key`​ 在 Map 中唯一，通过 ​`key`​ 可以快速找到对应的 ​`value`​。\n\n常见操作：\n\n- ​`put(key, value)`​：插入或更新键值对\n- ​`get(key)`​：根据键获取值\n- ​`remove(key)`​：删除键值对\n- ​`containsKey(key)`​：判断键是否存在\n- 遍历所有键、值或键值对\n\n### 二、Map 的常见实现\n\nMap 主要有两种底层实现：\n\n#### 1. 哈希表实现\n\n例如 Java 的 ​`HashMap`​、C++ 的 ​`unordered_map`​、Python 的 ​`dict`​。\n\n- 平均时间复杂度：​`O(1)`​\n- 特点：无序、查找快、不支持下界/上界等顺序操作\n- 依赖哈希函数，冲突时可能退化为 ​`O(n)`​\n\n#### 2. 平衡二叉搜索树实现\n\n例如 Java 的 ​`TreeMap`​、C++ 的 ​`map`​。\n\n- 时间复杂度：​`O(log n)`​\n- 特点：键有序，支持范围查询、最小值、最大值、前驱、后继等操作\n\n#### 复杂度对比\n\n| 操作 | HashMap / unordered_map / dict | TreeMap / std::map |\n| --- | --- | --- |\n\n### 三、Map 的典型应用\n\n- 计数统计：统计单词频率、字符出现次数\n- 快速查找：根据键快速获取信息\n- 去重\n- 分组\n- 缓存\n- 滑动窗口问题中记录位置\n\n---\n\n## 例题讲解\n\n### 例题 1：两数之和\n\n**题目描述**\n\n给定一个整数数组 ​`nums`​ 和一个目标值 ​`target`​，请你在数组中找出两个数，使它们的和等于 ​`target`​，并返回这两个数的下标。假设每种输入只会对应一个答案，且不能重复使用同一个元素。\n\n**思路**\n\n暴力做法需要两层循环，时间复杂度 ​`O(n²)`​。\n\n使用 Map 优化：\n\n1. 遍历数组，对于当前数字 ​`nums[i]`​，计算它需要的另一个数：​`target - nums[i]`​\n2. 如果这个数已经存在于 Map 中，说明找到了答案\n3. 否则将当前数字 ​`nums[i]`​ 和它的下标 ​`i`​ 存入 Map\n\n这样只需要遍历一次数组，时间复杂度 ​`O(n)`​。\n\n**代码实现**\n\n```python\ndef twoSum(nums, target):\n    index_map = {}\n    \n    for i, num in enumerate(nums):\n        complement = target - num\n        \n        if complement in index_map:\n            return [index_map[complement], i]\n        \n        index_map[num] = i\n    \n    return []\n```\n\n**复杂度分析**\n\n- 时间复杂度：​`O(n)`​\n- 空间复杂度：​`O(n)`​\n\n---\n\n### 例题 2：无重复字符的最长子串\n\n**题目描述**\n\n给定一个字符串 ​`s`​，请找出其中不含重复字符的最长子串的长度。\n\n例如：\n\n```python\n输入：s = \"abcabcbb\"\n输出：3\n解释：最长无重复字符子串是 \"abc\"，长度为 3。\n```\n\n**思路**\n\n使用滑动窗口 + Map。\n\n- 用两个指针维护一个窗口，窗口内没有重复字符\n- Map 记录每个字符最近一次出现的位置\n- 遍历字符串，当遇到重复字符时，左指针跳到重复字符上一次出现位置的后一位\n- 每次更新最大长度\n\n**代码实现**\n\n```python\ndef lengthOfLongestSubstring(s):\n    char_index = {}\n    left = 0\n    max_len = 0\n    \n    for right, ch in enumerate(s):\n        # 如果字符已经出现过，并且在当前窗口内\n        if ch in char_index and char_index[ch] >= left:\n            left = char_index[ch] + 1\n        \n        char_index[ch] = right\n        max_len = max(max_len, right - left + 1)\n    \n    return max_len\n```\n\n**复杂度分析**\n\n- 时间复杂度：​`O(n)`​\n- 空间复杂度：​`O(min(n, m))`​，其中 ​`m`​ 为字符集大小\n\n---\n\n### 例题 3：字母异位词分组\n\n**题目描述**\n\n给定一个字符串数组 ​`strs`​，将字母异位词分到同一组。字母异位词是指由相同字母组成，但排列顺序可能不同的字符串。\n\n例如：\n\n```python\n输入：[\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]\n输出：[[\"eat\", \"tea\", \"ate\"], [\"tan\", \"nat\"], [\"bat\"]]\n```\n\n**思路**\n\n字母异位词排序后会得到相同的字符串。\n\n例如：\n\n- ​`\"eat\"`​ 排序后是 ​`\"aet\"`​\n- ​`\"tea\"`​ 排序后是 ​`\"aet\"`​\n- ​`\"ate\"`​ 排序后是 ​`\"aet\"`​\n\n因此可以把排序后的字符串作为 Map 的键，原字符串作为值。遍历数组，将每个字符串放入对应键的列表中。\n\n**代码实现**\n\n```python\ndef groupAnagrams(strs):\n    groups = {}\n    \n    for s in strs:\n        key = ''.join(sorted(s))\n        \n        if key not in groups:\n            groups[key] = []\n        \n        groups[key].append(s)\n    \n    return list(groups.values())\n```\n\n**复杂度分析**\n\n- 时间复杂度：​`O(n * k log k)`​，其中 ​`n`​ 是字符串数量，​`k`​ 是字符串的最大长度\n- 空间复杂度：​`O(n * k)`​\n\n---\n\n### 总结\n\nMap 是处理键值映射问题最常用的数据结构。遇到需要快速查找、计数、分组、记录位置等问题时，可以优先考虑使用 Map。哈希表实现适合一般查找场景，平衡树实现适合需要有序遍历或范围查询的场景。",
       "createdAt": "2026-11-05T12:00:00.000Z",
       "tags": [
-        "知识",
         "数据结构"
       ]
     },
     {
       "id": "7245d108-edd1-4ab8-b0de-a69ccede0627",
       "title": "Season",
-      "summary": "Q&A 1. Which season best matches your personality? 2. Do you think people fall i",
+      "summary": "英语 Q&A：四季与个性、恋爱、天气与音乐，词汇 diversity/vibrant 等",
       "content": "Q&A\n\n1. Which season best matches your personality?\n2. Do you think people fall in love momre easily in spring,summer,autumn or winter?\n3. Do you think the weather changes the music you choose to listen to? \n\nDiversity：多样性\ndormant：休眠的；蛰伏的\nFabulous：极好的，绝妙的\nFoliage：枝叶；叶子\nPaintbrush：画笔；油漆刷\npeak：顶峰；山峰；峰值\npotential：潜力；潜能；潜在的\nvibrant：充满活力的；鲜艳的\n\nshovel 铲子；jumper 套头衫；earmuffs 耳罩；goggles 护目镜；toboggan 平底雪橇；mittens 连指手套；coupled 耦合的/成对的；humidity 湿度；phenomenon 现象；susceptible 易受影响的；abruptly 突然地；vulnerable 脆弱的；cramps 抽筋；hypothermia 体温过低；evaporate 蒸发\n\nnostalgic 怀旧的",
       "createdAt": "2026-11-05T12:00:00.000Z",
       "tags": [
-        "知识",
         "英语"
       ]
     },
     {
       "id": "73a6cc4d-db5a-4f5f-8b20-b4cd97bbb09b",
-      "title": "Eat&amp;Socie Media",
-      "summary": "convincing：令人信服的；有说服力的 provoke：激起；挑衅；引发 tempt：引诱；诱惑 resolve：解决；决心；决议 favourable：",
+      "title": "Eat&Socie Media",
+      "summary": "英语词汇：convincing、provoke、tempt、resolve 等高频词释义",
       "content": "convincing：令人信服的；有说服力的\n\nprovoke：激起；挑衅；引发\n\ntempt：引诱；诱惑\n\nresolve：解决；决心；决议\n\nfavourable：有利的；赞同的\n\nconvert：转换；改变；皈依\n\ncontradict：反驳；与……矛盾\n\ncompromise：妥协；折中；危及",
       "createdAt": "2026-11-13T12:00:00.000Z",
       "tags": [
-        "知识",
         "英语"
       ]
     }
