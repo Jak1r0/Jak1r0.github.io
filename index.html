@@ -1374,7 +1374,8 @@ async function markdownHtml(text){
   let raw=window.marked.parse(protectedMath.text,{gfm:true,breaks:true});
   raw=window.DOMPurify.sanitize(raw,{
     USE_PROFILES:{html:true},
-    FORBID_TAGS:['style','iframe','form','input','button','textarea','select','option','object','embed','video','audio','source','link','meta','base'],
+    /* 放行 video/iframe（嵌入视频与外站内容）；script/事件处理器由 DOMPurify html profile 默认清除 */
+    FORBID_TAGS:['style','form','input','button','textarea','select','option','object','embed','audio','source','link','meta','base'],
     FORBID_ATTR:['style','srcset','id']
   });
   return restoreMath(raw,protectedMath.store);
