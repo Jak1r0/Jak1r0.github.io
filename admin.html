@@ -98,6 +98,7 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
       <button data-tab="posts" class="active">文章</button>
       <button data-tab="links">友链</button>
       <button data-tab="import">导入笔记</button>
+      <button data-tab="ai">AI 整理</button>
       <button data-tab="about">说明</button>
     </div>
 
@@ -183,6 +184,39 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
         </div>
         <div id="noteList"></div>
         <div id="genMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <!-- AI 整理 -->
+    <div id="tab-ai" class="hidden">
+      <div class="card">
+        <h2>AI 整理分析（DeepSeek）</h2>
+        <p class="hint">
+          用大模型通读全部文章，产出「建议清单」——每项都等你确认后才应用，不会直接改动线上数据。<br>
+          API Key 只存于本机浏览器（键 <code>p1xel-ds-key</code>），不经过任何第三方。
+        </p>
+        <label>DeepSeek API Key</label>
+        <div class="row" style="align-items:center">
+          <input id="dsKeyInput" type="password" placeholder="sk-…（首次使用填入并保存）" autocomplete="off" style="flex:1">
+          <div style="flex:0 0 auto"><button id="saveDsKeyBtn">保存 Key</button></div>
+        </div>
+        <div id="dsKeyMsg" class="msg"></div>
+        <p class="hint" style="margin:8px 0 0">
+          没有 DeepSeek Key？到 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">platform.deepseek.com/api_keys</a> 创建（充几块钱够用很久），复制 <code>sk-…</code> 粘到上面。
+        </p>
+      </div>
+      <div class="card">
+        <div class="row" style="align-items:center">
+          <h2 style="margin:0;flex:1">四项分析（每项独立运行，产出建议清单）</h2>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button id="aiDedupBtn">① 去重检查</button>
+          <button id="aiTagsBtn">② 标签体检</button>
+          <button id="aiFixBtn">③ 公式代码修复</button>
+          <button id="aiSummaryBtn">④ 生成摘要</button>
+        </div>
+        <div id="aiMsg" class="msg"></div>
+        <div id="aiResult"></div>
       </div>
     </div>
 
@@ -614,6 +648,198 @@ $('#changePassBtn').addEventListener('click',async()=>{
   }catch(e){msg($('#passMsg'),'修改失败：'+e.message,false);}
 });
 
+/* ---------- AI 整理分析（DeepSeek） ---------- */
+const DS_KEY='p1xel-ds-key';
+let dsKey=localStorage.getItem(DS_KEY)||'';
+
+function dsHeaders(){
+  if(!dsKey)throw new Error('尚未保存 DeepSeek API Key——请先在「AI 整理」页填写并保存。');
+  return {'Content-Type':'application/json','Authorization':'Bearer '+dsKey};
+}
+function saveDsKey(){
+  const k=$('#dsKeyInput').value.trim();
+  if(!k){msg($('#dsKeyMsg'),'Key 不能为空。',false);return;}
+  dsKey=k;localStorage.setItem(DS_KEY,k);
+  msg($('#dsKeyMsg'),'Key 已保存到本机浏览器（'+k.slice(0,6)+'…）。',true);
+}
+$('#saveDsKeyBtn').addEventListener('click',saveDsKey);
+
+/* 调 DeepSeek chat/completions，返回文本 */
+async function dsChat(systemPrompt,userPrompt){
+  const r=await fetch('https://api.deepseek.com/v1/chat/completions',{
+    method:'POST',headers:dsHeaders(),
+    body:JSON.stringify({
+      model:'deepseek-chat',
+      messages:[
+        {role:'system',content:systemPrompt},
+        {role:'user',content:userPrompt}
+      ],
+      temperature:0.2,
+      max_tokens:4000
+    })
+  });
+  if(r.status===401)throw new Error('API Key 无效或已过期（HTTP 401）· 请到 platform.deepseek.com 检查 Key');
+  if(r.status===429)throw new Error('请求过于频繁或额度不足（HTTP 429）· 请稍后再试或检查余额');
+  if(!r.ok){
+    let detail='';
+    try{detail=(await r.json()).error?.message||''}catch(e){}
+    throw new Error('API 请求失败：HTTP '+r.status+(detail?' · '+detail:''));
+  }
+  const data=await r.json();
+  const text=data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;
+  if(!text)throw new Error('API 返回为空');
+  return text;
+}
+
+/* 文章清单（只发标题+摘要+标签，控制 token；公式代码修复时发正文） */
+function postBrief(){
+  return posts.map((p,i)=>({
+    idx:i+1,
+    id:p.id,
+    title:p.title||'(无标题)',
+    summary:(p.summary||'').slice(0,60),
+    tags:(p.tags||[]).join(',')
+  }));
+}
+function postDigest(){
+  return posts.map((p,i)=>({
+    idx:i+1,id:p.id,
+    title:p.title||'(无标题)',
+    content:String(p.content||'').slice(0,1200),
+    tags:(p.tags||[]).join(',')
+  }));
+}
+
+/* ① 去重检查 */
+async function aiDedup(){
+  const msgEl=$('#aiMsg'),result=$('#aiResult');
+  msg(msgEl,'正在通读 30 篇文章检查重复…',true);
+  try{
+    const out=await dsChat(
+      '你是文章整理助手。找出内容重复或高度相似的笔记对。输出严格 JSON 数组，元素形如 {"pair":[{"idx":3,"title":"…"},{"idx":7,"title":"…"}],"reason":"…"}。没有重复时输出 []。只输出 JSON，不要解释。',
+      JSON.stringify({posts:postBrief()}));
+    renderSuggest('去重检查',out,post=>{
+      const ids=post.pair.map(p=>posts[p.idx-1].id);
+      return {ids,warning:'以下 '+ids.length+' 篇疑似重复，可考虑删除：'+post.pair.map(p=>p.idx+'.'+p.title).join('、')};
+    });
+  }catch(e){msg(msgEl,'去重检查失败：'+e.message,false);}
+}
+
+/* ② 标签体检 */
+async function aiTags(){
+  const msgEl=$('#aiMsg'),result=$('#aiResult');
+  msg(msgEl,'正在分析标签体系…',true);
+  try{
+    const out=await dsChat(
+      '你是博客标签整理助手。通读文章后重新归类标签（当前太多文章挂同一粗标签）。输出严格 JSON 对象：{"tags":["新标签名",…],"assign":[{"idx":3,"tags":["新标签1","新标签2"]},…]}。assign 覆盖全部文章。只输出 JSON。',
+      JSON.stringify({posts:postBrief()}));
+    let parsed={};
+    try{parsed=JSON.parse(out)}catch(e){}
+    const assign=Array.isArray(parsed.assign)?parsed.assign:[];
+    if(!assign.length){result.innerHTML='<div class="card"><p class="hint">模型返回无法解析或无 assign 数据，原文：</p><pre style="white-space:pre-wrap;font-size:12px">'+String(out).slice(0,600)+'</pre></div>';return;}
+    renderSuggest('标签体检',assign,a=>({
+      ids:[posts[a.idx-1]?posts[a.idx-1].id:null].filter(Boolean),
+      suggestedTags:a.tags||[]
+    }));
+  }catch(e){msg(msgEl,'标签体检失败：'+e.message,false);}
+}
+
+/* ③ 公式代码修复 */
+async function aiFix(){
+  const msgEl=$('#aiMsg'),result=$('#aiResult');
+  msg(msgEl,'正在检查公式与代码块…（正文较长，可能需几十秒）',true);
+  try{
+    const out=await dsChat(
+      '你是 Markdown 技术编辑。检查每篇文章：① LaTeX 公式语法错误（应统一用 $ 行内 / $$ 块）；② 代码块语言标记缺失或错误；③ 明显的代码语法错误。输出严格 JSON 数组，元素 {"idx":3,"fixes":["…具体修正建议…"],"newContent":"修正后的完整正文（没有问题的文章不列入）"}。只输出 JSON。',
+      JSON.stringify({posts:postDigest()}));
+    renderSuggest('公式代码修复',out,post=>{
+      const p=posts[post.idx-1];
+      return {ids:[p.id],newContent:post.newContent||'',fixes:post.fixes||[]};
+    });
+  }catch(e){msg(msgEl,'公式代码修复失败：'+e.message,false);}
+}
+
+/* ④ 生成摘要 */
+async function aiSummary(){
+  const msgEl=$('#aiMsg'),result=$('#aiResult');
+  msg(msgEl,'正在为缺摘要的文章生成摘要…',true);
+  try{
+    const noSummary=posts.filter((p,i)=>!String(p.summary||'').trim());
+    if(!noSummary.length){msg(msgEl,'所有文章都已有摘要。',true);return;}
+    const out=await dsChat(
+      '你是博客编辑。为文章生成一句话中文摘要（30 字内）。输出严格 JSON 数组 [{"idx":3,"summary":"…"}]，只包含给定文章。只输出 JSON。',
+      JSON.stringify({posts:noSummary.map((p,i)=>({idx:posts.indexOf(p)+1,title:p.title,content:String(p.content||'').slice(0,600)}))}));
+    renderSuggest('生成摘要',out,post=>{
+      return {ids:[posts[post.idx-1].id],summary:post.summary};
+    });
+  }catch(e){msg(msgEl,'生成摘要失败：'+e.message,false);}
+}
+
+/* 渲染建议清单：每项带「应用」按钮，应用后写入 posts 并提示保存 */
+function renderSuggest(title,rawText,mapper){
+  const result=$('#aiResult');
+  let items=[];
+  try{
+    items=JSON.parse(rawText);
+  }catch(e){
+    result.innerHTML='<div class="card"><h2>'+title+'</h2><p class="hint">模型返回无法解析为 JSON，原文如下：</p><pre style="white-space:pre-wrap;font-size:12px">'+String(rawText).slice(0,800)+'</pre></div>';
+    return;
+  }
+  if(!Array.isArray(items))items=[items];
+  result.innerHTML='';
+  const head=document.createElement('div');
+  head.className='card';
+  head.innerHTML='<h2>'+title+' · 建议清单（'+items.length+' 项）</h2><p class="hint">逐项确认后再应用；应用后点「保存并发布」才生效。</p>';
+  result.append(head);
+  items.forEach(item=>{
+    const mapped=mapper(item);
+    if(!mapped||!mapped.ids||!mapped.ids.length)return;
+    const card=document.createElement('div');
+    card.className='card';
+    const b=document.createElement('b');
+    b.textContent=(mapped.warning||('文章：'+mapped.ids.map(id=>posts.find(p=>p.id===id)?.title||id).join('、')));
+    const desc=document.createElement('div');
+    desc.className='hint';
+    if(mapped.suggestedTags&&mapped.suggestedTags.length)desc.textContent='建议标签：'+mapped.suggestedTags.join('、');
+    if(mapped.fixes&&mapped.fixes.length)desc.textContent+=(desc.textContent?' | ':'')+'修正：'+mapped.fixes.join('；');
+    if(mapped.summary)desc.textContent+=(desc.textContent?' | ':'')+'新摘要：'+mapped.summary;
+    const apply=document.createElement('button');
+    apply.className='primary small';
+    apply.textContent='应用';
+    apply.addEventListener('click',()=>{
+      mapped.ids.forEach(id=>{
+        const p=posts.find(x=>x.id===id);
+        if(!p)return;
+        if(mapped.suggestedTags){p.tags=[...new Set([...(p.tags||[]),...mapped.suggestedTags])];}
+        if(mapped.newContent){p.content=mapped.newContent;}
+        if(mapped.summary){p.summary=mapped.summary;}
+        if(mapped.warning){/* 去重：仅标记，需手动删除 */}
+      });
+      msg($('#aiMsg'),'已应用到本地列表。点文章页「保存并发布」或下方「保存全部」生效。',true);
+      renderPosts();
+    });
+    const skip=document.createElement('button');
+    skip.className='small';
+    skip.textContent='跳过';
+    const row=document.createElement('div');
+    row.className='row';
+    row.style.marginTop='10px';
+    row.append(b,desc,apply,skip);
+    card.append(row);
+    result.append(card);
+  });
+  if(!result.children.length){
+    result.innerHTML='<div class="card"><p class="hint">没有发现需要处理的问题。</p></div>';
+  }
+  msg($('#aiMsg'),'分析完成，'+items.length+' 项建议。',true);
+}
+
+$('#aiDedupBtn').addEventListener('click',aiDedup);
+$('#aiTagsBtn').addEventListener('click',aiTags);
+$('#aiFixBtn').addEventListener('click',aiFix);
+$('#aiSummaryBtn').addEventListener('click',aiSummary);
+(function(){const s=localStorage.getItem(DS_KEY);if(s)dsKey=s;$('#dsKeyInput').value=s||'';})();
+
 /* ---------- 思源笔记 ZIP 导入 ---------- */
 const NOTES_KEY='p1xel-note-library';
 let noteLibrary=[];   // {id,title,content,createdAt,folder,tags,selected,images:[{path,data}]}
@@ -1031,6 +1257,7 @@ $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   $('#tab-posts').classList.toggle('hidden',b.dataset.tab!=='posts');
   $('#tab-links').classList.toggle('hidden',b.dataset.tab!=='links');
   $('#tab-import').classList.toggle('hidden',b.dataset.tab!=='import');
+  $('#tab-ai').classList.toggle('hidden',b.dataset.tab!=='ai');
   $('#tab-about').classList.toggle('hidden',b.dataset.tab!=='about');
 }));
 
