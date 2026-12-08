@@ -1024,25 +1024,33 @@ function parseMdNote(text,name){
 /* ===== 文本优化：公式语法统一、代码块语言标记、标题层级、空行清理 ===== */
 function optimizeText(content){
   let s=String(content||'');
-  // 1) LaTeX 公式语法 → $ 语法（思源可能导出 \\( \\[ ）
+  // 1) 零宽空格（U+200B/C/D、U+FEFF）会破坏 markdown 图片/公式解析，统一清除
+  s=s.replace(/[\u200b\u200c\u200d\ufeff]/g,'');
+  // 2) LaTeX 公式语法 → $ 语法（思源可能导出 \( \[ ）
   s=s.replace(/\\\(([\s\S]+?)\\\)/g,(m,b)=>'$'+b+'$');
   s=s.replace(/\\\[([\s\S]+?)\\\]/g,(m,b)=>'$$\n'+b+'\n$$');
-  // 2) 代码块语言标记：无标记的按内容猜
+  // 3) 公式里的 HTML 实体还原为纯符号（&amp; → & 等，否则 KaTeX 渲染成乱码）
+  s=s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+  // 4) 行内孤立 $$（如「为$$位」）：只有独占一行的 $$ 才是块公式定界符，行内的一律删除
+  const ls=s.split('\n');
+  for(let i=0;i<ls.length;i++){
+    if(ls[i].trim()!=='$$')ls[i]=ls[i].replace(/\$\$/g,'');
+  }
+  s=ls.join('\n');
+  // 5) 代码块语言标记：无标记的补 text
   s=s.replace(/```\n/g,(m)=>{return '```text\n'});
-  s=s.replace(/(^|\n)```\n/g,(m)=>{return '$1```text\n'});
-  // 3) 标题层级连续化（#### → ####，跳级修正）
+  // 6) 标题层级连续化（跳级修正）
   const levels=[];
   s=s.replace(/^(#{1,6})\s/gm,(m,h)=>{
     const n=h.length;
     const prev=levels.length?levels[levels.length-1]:0;
-    // 不允许跳级超过 1 级
     const fixed=Math.min(n,prev+1);
     levels.push(fixed);
     return '#'.repeat(fixed)+' ';
   });
-  // 4) 多余空行：3+ 连续空行 → 2
+  // 7) 多余空行：3+ 连续空行 → 2
   s=s.replace(/\n{4,}/g,'\n\n\n');
-  // 5) 行尾空白
+  // 8) 行尾空白
   s=s.replace(/[ \t]+$/gm,'');
   return s;
 }
@@ -1140,6 +1148,29 @@ async function importZip(){
     renderNoteLibrary();
     const withSug=notes.filter(n=>(n.suggested||[]).length).length;
     msg($('#importMsg'),'已导入 '+notes.length+' 篇笔记到笔记库（含 '+[...new Set(notes.flatMap(n=>n.images.map(i=>i.path)))].length+' 张图片'+(withSug?('，'+withSug+' 篇已自动推荐标签，可在笔记库修改'):'')+'）。',true);
+    /* 有 DeepSeek Key 时：含公式/代码的笔记自动送模型精修（后台进行，不阻塞导入完成提示） */
+    if(dsKey){
+      const needFix=noteLibrary.filter(n=>/\$\$|\$[^$\n]+\$|```/.test(n.content));
+      if(needFix.length){
+        msg($('#importMsg'),'正在用 AI 精修 '+needFix.length+' 篇含公式/代码的笔记…',true);
+        (async()=>{
+          try{
+            for(const n of needFix){
+              const fixed=await dsChat(
+                '你是 Markdown 技术编辑。修正文章的 LaTeX 公式语法（统一 $ 行内 / $$ 块）、代码块语言标记与明显错误，保持原文结构与中文表述，只输出修正后的完整正文。',
+                JSON.stringify({title:n.title,content:String(n.content||'').slice(0,6000)}));
+              if(fixed&&fixed.trim()&&fixed.trim()!==String(n.content||'').trim()){
+                n.content=fixed.trim();
+              }
+            }
+            saveNoteLibrary();renderNoteLibrary();
+            msg($('#importMsg'),'AI 精修完成：'+needFix.length+' 篇含公式/代码的笔记已自动修复（可在笔记库查看修改）。',true);
+          }catch(e){
+            msg($('#importMsg'),'AI 精修失败（不影响已导入内容）：'+e.message,false);
+          }
+        })();
+      }
+    }
   }catch(e){
     msg($('#importMsg'),'导入失败：'+e.message,false);
   }
