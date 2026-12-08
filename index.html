@@ -1366,22 +1366,33 @@ function renderPostCards(){
   observeReveals(list);
 }
 async function loadPosts(){
-  try{
-    const response=await fetch(POSTS_DATA,{headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)});
+  const list=document.getElementById('postList');
+  /* 带时间戳取数：绕过浏览器 HTTP 缓存与 CDN 边缘缓存（max-age=600），
+     保证后台发布后刷新即可看到新文章 */
+  const fetchOnce=async()=>{
+    const response=await fetch(POSTS_DATA+'?t='+Date.now(),{cache:'no-store',headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)});
     if(!response.ok)throw new Error('posts_http_'+response.status);
-    const data=await response.json();
+    return await response.json();
+  };
+  let data=null;
+  try{
+    data=await fetchOnce();
+  }catch(error){
+    // GitHub Pages 刚构建完成时，CDN 可能短暂返回不完整内容：等 2 秒重试一次
+    await new Promise(r=>setTimeout(r,2000));
+    try{data=await fetchOnce();}catch(error2){data=null;}
+  }
+  if(data){
     allPosts=Array.isArray(data.posts)?data.posts.slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))):[];
     postsCache=allPosts;
     await loadConfig();
     activeTag=readTagHash();
     renderTagFilter();
     renderPostCards();
-  }catch(error){
-    const list=document.getElementById('postList');
-    if(!list)return;
-    list.replaceChildren();
-    list.append(postState('文章数据暂时没有加载出来','刷新页面再试一次。'));
+    return;
   }
+  list.replaceChildren();
+  list.append(postState('文章数据暂时没有加载出来','刷新页面再试一次。'));
 }
 function readerBackLink(){
   const link=document.createElement('a');
@@ -1494,7 +1505,7 @@ async function openReader(id){
     let post=null;
     if(postsCache)post=postsCache.find(p=>p.id===id);
     if(!post){
-      const response=await fetch(POSTS_DATA,{headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)});
+      const response=await fetch(POSTS_DATA+'?t='+Date.now(),{cache:'no-store',headers:{accept:'application/json'},signal:AbortSignal.timeout(8000)});
       if(!response.ok)throw new Error('post_http_'+response.status);
       const data=await response.json();
       postsCache=Array.isArray(data.posts)?data.posts:[];
