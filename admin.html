@@ -1031,10 +1031,13 @@ function optimizeText(content){
   s=s.replace(/\\\[([\s\S]+?)\\\]/g,(m,b)=>'$$\n'+b+'\n$$');
   // 3) 公式里的 HTML 实体还原为纯符号（&amp; → & 等，否则 KaTeX 渲染成乱码）
   s=s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
-  // 4) 行内孤立 $$（如「为$$位」）：只有独占一行的 $$ 才是块公式定界符，行内的一律删除
+  // 4) 行内孤立 $$（如「为$$位」「****$$****」）：只有独占一行的 $$ 才是块公式定界符，行内的一律删除
   const ls=s.split('\n');
   for(let i=0;i<ls.length;i++){
-    if(ls[i].trim()!=='$$')ls[i]=ls[i].replace(/\$\$/g,'');
+    if(ls[i].trim()!=='$$'){
+      ls[i]=ls[i].replace(/\*+\$\$+\*+/g,'');  // 星号包裹的 ****$$****
+      ls[i]=ls[i].replace(/\$\$/g,'');  // 其余行内 $$
+    }
   }
   s=ls.join('\n');
   // 5) 代码块语言标记：无标记的补 text
