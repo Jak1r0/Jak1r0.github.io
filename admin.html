@@ -433,11 +433,31 @@ $('#savePostBtn').addEventListener('click',async()=>{
   }catch(e){msg($('#editorMsg'),'发布失败：'+e.message,false);}
 });
 
+/* UTF-8 → base64（浏览器里 btoa 只接受 Latin-1，必须先转义） */
+function utf8ToB64(str){
+  const bytes=new TextEncoder().encode(str);
+  let bin='';
+  const chunk=0x8000;
+  for(let i=0;i<bytes.length;i+=chunk){
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));
+  }
+  return btoa(bin);
+}
 async function savePosts(){
-  const b64=btoa(unescape(encodeURIComponent(JSON.stringify({posts},null,2))));
+  const b64=utf8ToB64(JSON.stringify({posts},null,2));
   let sha=null;
   try{sha=(await apiGet(POSTS_PATH)).sha}catch(e){/* 新文件 */}
-  await apiPut(POSTS_PATH,{message:'admin: 更新文章列表',content:b64,sha});
+  try{
+    await apiPut(POSTS_PATH,{message:'admin: 更新文章列表',content:b64,sha});
+  }catch(e){
+    // 若文件其实已存在而 sha 没取到（PUT 会报 422），重新取 sha 再试一次
+    if(/\b422\b/.test(e.message)){
+      const fresh=(await apiGet(POSTS_PATH)).sha;
+      await apiPut(POSTS_PATH,{message:'admin: 更新文章列表',content:b64,sha:fresh});
+      return;
+    }
+    throw e;
+  }
 }
 
 /* ---------- MD 导入 ---------- */
@@ -545,7 +565,7 @@ $('#saveLinkBtn').addEventListener('click',async()=>{
   }catch(e){msg($('#linkEditorMsg'),'发布失败：'+e.message,false);}
 });
 async function saveLinks(){
-  const b64=btoa(unescape(encodeURIComponent(JSON.stringify({links},null,2))));
+  const b64=utf8ToB64(JSON.stringify({links},null,2));
   let sha=null;
   try{sha=(await apiGet(LINKS_PATH)).sha}catch(e){}
   await apiPut(LINKS_PATH,{message:'admin: 更新友链列表',content:b64,sha});
@@ -559,7 +579,7 @@ $('#changePassBtn').addEventListener('click',async()=>{
   try{
     const cur=JSON.parse(base64ToUtf8((await apiGet('/contents/'+CONFIG_PATH)).content||'{}'));
     cur.adminPasswordHash=await sha256(pwd);
-    const b64=btoa(unescape(encodeURIComponent(JSON.stringify(cur,null,2))));
+    const b64=utf8ToB64(JSON.stringify(cur,null,2));
     let sha=null;
     try{sha=(await apiGet('/contents/'+CONFIG_PATH)).sha}catch(e){}
     await apiPut(CONFIG_PATH,{message:'admin: 修改后台密码',content:b64,sha});
