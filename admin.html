@@ -162,9 +162,12 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
     <!-- 导入思源笔记 -->
     <div id="tab-import" class="hidden">
       <div class="card">
-        <h2>导入思源笔记 ZIP</h2>
+        <h2>导入笔记 ZIP</h2>
         <p class="hint">
-          支持思源「导出数据」生成的 ZIP（<code>.sy</code> JSON 笔记）和「导出 Markdown」生成的 ZIP（<code>.md</code> 文件，含 <code>assets/</code> 图片）。<br>
+          支持两类 ZIP：<br>
+          ① 思源「导出数据」ZIP（<code>.sy</code> JSON 笔记）；<br>
+          ② 思源「导出 Markdown」ZIP（<code>.md</code> 文件 + <code>assets/</code> 图片），也兼容 Obsidian / Typora 等导出的课程笔记 ZIP（含 frontmatter、按课程分文件夹）。<br>
+          文件夹名会自动转成标签（课程映射成中文标签）；只含标题的「文件夹索引」文件会自动跳过。<br>
           流程：导入 → 笔记库（可勾选、改标签）→ 生成文章 → 发布到 GitHub。
         </p>
         <input id="zipFile" type="file" accept=".zip,application/zip" style="margin-top:10px">
@@ -861,12 +864,23 @@ function zipEntries(zip){
   zip.forEach((rel,entry)=>{if(!entry.dir)out.push({name:rel,entry});});
   return out;
 }
+/* 课程文件夹英文名 → 站内中文标签（对齐已有标签体系） */
+const COURSE_TAG_MAP={
+  'computer archtecture':'体系结构','computer architecture':'体系结构','computer organization':'体系结构',
+  'data structures':'数据结构','algorithm':'算法','operating system':'操作系统','os':'操作系统',
+  'network':'计算机网络','computer network':'计算机网络','big data':'大数据','python':'python',
+  'web':'web','c++':'c++','c':'c语言','java':'java','software engineering':'软件工程',
+  'android':'android','oj':'刷题','database':'数据库','compiler':'编译原理'
+};
 function folderTag(name){
   const parts=name.split('/');
   if(parts.length>1){
     const f=parts[0];
     // 思源导出根目录形如 data-20261208000139，不是有意义的标签
-    if(f&&f!=='assets'&&f!=='data'&&!/^data-\d+$/.test(f))return f;
+    if(f&&f!=='assets'&&f!=='data'&&!/^data-\d+$/.test(f)){
+      const mapped=COURSE_TAG_MAP[String(f).toLowerCase().trim()];
+      return mapped||f;
+    }
   }
   return '';
 }
@@ -1011,9 +1025,20 @@ function parseSy(json,name){
   return {title,content:optimizeText(content||''),createdAt,tags:[...new Set(tags)],folder:ft,suggested:suggestTags({title,content})};
 }
 
-/* 解析 .md 文件（含 frontmatter）→ 笔记对象 */
+/* 索引文件判定：正文去掉 frontmatter 后只剩一个一级标题 + 空白（文件夹占位，不是文章） */
+function isIndexMd(text){
+  // 零宽字符（U+200B/C/D、U+FEFF）不算内容，先剥掉再判定
+  let body=String(text||'').replace(/^---\s*\n[\s\S]*?\n---\s*\n/,'').replace(/[\u200b\u200c\u200d\ufeff]/g,'');
+  body=body.trim();
+  if(!body)return true;
+  const lines=body.split('\n').map(l=>l.trim()).filter(Boolean);
+  if(lines.length!==1)return false;
+  return /^#\s+\S.*$/.test(lines[0]);
+}
+/* 解析 .md 文件（含 frontmatter）→ 笔记对象；索引文件返回 null */
 function parseMdNote(text,name){
   const p=parseMd(text);
+  if(isIndexMd(text))return null;
   const ft=folderTag(name);
   const tags=(p.tags||[]).slice();
   if(ft&&!tags.includes(ft))tags.push(ft);
@@ -1117,33 +1142,41 @@ async function importZip(){
       }
       msg($('#importMsg'),'识别为思源数据 ZIP：'+syFiles.length+' 个 .sy 文件。',true);
     }else if(mdFiles.length){
+      let skipped=0;
       for(const e of mdFiles){
         const text=await e.entry.async('string');
         const note=parseMdNote(text,e.name);
-        if(note.content.trim())notes.push(note);
+        if(note&&note.content.trim())notes.push(note);
+        else skipped++;
       }
-      msg($('#importMsg'),'识别为 Markdown ZIP：'+mdFiles.length+' 个 .md 文件。',true);
+      msg($('#importMsg'),'识别为 Markdown ZIP：'+mdFiles.length+' 个 .md 文件'
+        +(skipped?('（跳过 '+skipped+' 个文件夹索引文件）'):'')+'。',true);
     }else{
       msg($('#importMsg'),'ZIP 里没找到 .sy 或 .md 笔记文件。',false);return;
     }
     if(!notes.length){msg($('#importMsg'),'笔记文件都为空或无法解析。',false);return;}
 
-    // 图片：从 zip 的 assets/ 里读取，存为 base64 待上传
+    // 图片：从 zip 的 assets/ 里读取，存为 base64 待上传。
+    // 键同时存「完整相对路径」与「文件名」：md 里写 assets/x.png 时按文件名命中，
+    // 万一两个课程文件夹里出现同名图片，完整路径优先、不会互相覆盖。
     const imgMap=new Map();
     for(const e of assetFiles){
       if(!/\.(png|jpe?g|gif|webp|svg)$/i.test(e.name))continue;
       const data=await e.entry.async('base64');
-      imgMap.set(e.name.split('/').pop(),data);
       imgMap.set(e.name,data);
+      const base=e.name.split('/').pop();
+      if(!imgMap.has(base))imgMap.set(base,data);
     }
-    // 替换笔记正文里的图片路径
+    // 替换笔记正文里的图片路径（md 相对路径 → 站内 /assets/imports/）
     notes.forEach(n=>{
       n.images=[];
       n.content=n.content.replace(/!\[([^\]]*)\]\(([^)]+)\)/g,(full,alt,src)=>{
-        const key=src.split('/').pop().split('?')[0];
-        if(imgMap.has(key)){
-          const imgName='imports/'+decodeURIComponent(key).replace(/[^\w\u4e00-\u9fa5.\-]/g,'_');
-          if(!n.images.some(i=>i.path===imgName))n.images.push({path:imgName,data:imgMap.get(key)});
+        const clean=src.split('?')[0].replace(/\\/g,'/');
+        const base=clean.split('/').pop();
+        const hit=imgMap.has(clean)?clean:(imgMap.has(base)?base:null);
+        if(hit!==null&&imgMap.get(hit)){
+          const imgName='imports/'+decodeURIComponent(base).replace(/[^\w\u4e00-\u9fa5.\-]/g,'_');
+          if(!n.images.some(i=>i.path===imgName))n.images.push({path:imgName,data:imgMap.get(hit)});
           return '!['+alt+'](/assets/'+imgName+')';
         }
         return full;
