@@ -91,6 +91,7 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
         · 最省事：<a href="https://github.com/settings/tokens/new?scopes=repo&description=p1xeL-blog-admin" target="_blank" rel="noopener">经典令牌（已预填 repo 权限）</a> → 点 Generate token → 复制 <code>ghp_…</code> 粘贴到上面；<br>
         · 更收敛：<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained 令牌</a> → Repository access 选 <b>Jak1r0/Jak1r0.github.io</b>，Permissions 里 <b>Contents: Read and write</b>。<br>
         令牌只存在这台电脑的浏览器里，不会上传到仓库。</p>
+      <p class="hint" style="margin:6px 0 0"><b>没有可用令牌也能发：</b>点「导出 JSON」把 <code>posts.json</code> / <code>links.json</code> 下载到本地，然后到 GitHub 网页打开 <code>data/posts.json</code> → 右上角铅笔 → 全选删除后粘贴新内容 → Commit changes。效果与令牌保存完全一致，只是多两步手动操作。</p>
     </div>
 
     <div class="tabs">
@@ -107,6 +108,7 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
           <h2 style="margin:0;flex:1">文章列表（<span id="postCount">0</span>）</h2>
           <button id="newPostBtn">新建文章</button>
           <button id="importMdBtn">导入 MD 文件</button>
+          <button id="exportPostsBtn">导出 JSON</button>
           <input id="mdFile" type="file" accept=".md,.markdown,text/markdown" class="hidden">
         </div>
         <div id="postList"></div>
@@ -139,6 +141,7 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
         <div class="row" style="align-items:center">
           <h2 style="margin:0;flex:1">友链列表（<span id="linkCount">0</span>）</h2>
           <button id="newLinkBtn">添加友链</button>
+          <button id="exportLinksBtn">导出 JSON</button>
         </div>
         <div id="linkList"></div>
       </div>
@@ -188,8 +191,8 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
       <div class="card">
         <h2>工作原理</h2>
         <p class="hint">
-          后台是纯静态页面，保存时直接用你的 Token 调用 GitHub Contents API，把 <code>data/posts.json</code> / <code>data/links.json</code> 提交到 <code>Jak1r0/Jak1r0.github.io</code> 仓库，前台几分钟内自动生效。<br><br>
-          Token 存于本机浏览器 localStorage（键 <code>p1xel-admin-token</code>），不经过任何第三方。为安全起见，建议给后台单独建一个只授权这一个仓库的 Token。
+          后台是纯静态页面：<b>读取</b>直接拉公开仓库（不需要令牌），<b>保存</b>时用你的 Token 调用 GitHub Contents API，把 <code>data/posts.json</code> / <code>data/links.json</code> 提交到 <code>Jak1r0/Jak1r0.github.io</code> 仓库，前台 1–3 分钟内自动生效。<br><br>
+          Token 只存于本机浏览器 localStorage（键 <code>p1xel-gh-token</code>），不经过任何第三方，也不会写进仓库。建议给后台单独建一个只授权这一个仓库的 Token；不用时可以在 GitHub 设置页直接删掉，删掉后只是不能保存，浏览和导入仍可用。
         </p>
       </div>
       <div class="card">
@@ -206,7 +209,7 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
           1. 打开 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub Token 设置页</a>，点 <b>Fine-grained tokens → New token</b><br>
           2. <b>Repository access</b> 选 <b>Only select repositories</b>，勾选 <code>Jak1r0/Jak1r0.github.io</code><br>
           3. <b>Repository permissions</b> 里给 <b>Contents: Read and write</b><br>
-          4. 生成后复制 <code>github_pat_…</code> 粘到登录框
+          4. 生成后复制 <code>github_pat_…</code> 粘到页面顶部「GitHub 发布令牌」并点保存
         </p>
       </div>
     </div>
@@ -927,6 +930,24 @@ $('#selectAllNotesBtn').addEventListener('click',()=>{noteLibrary.forEach(n=>n.s
 $('#deselectAllNotesBtn').addEventListener('click',()=>{noteLibrary.forEach(n=>n.selected=false);saveNoteLibrary();renderNoteLibrary();});
 $('#genPostsBtn').addEventListener('click',generatePosts);
 loadNoteLibrary();
+
+/* ---------- 导出 JSON（免令牌发布兜底路径） ---------- */
+function downloadJson(filename,obj){
+  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+$('#exportPostsBtn').addEventListener('click',()=>{
+  downloadJson('posts.json',{posts});
+  msg($('#globalMsg'),'已下载 posts.json（'+posts.length+' 篇）。到 GitHub 网页 data/posts.json → 铅笔编辑 → 全文粘贴 → Commit 即可发布。',true);
+});
+$('#exportLinksBtn').addEventListener('click',()=>{
+  downloadJson('links.json',{links});
+  msg($('#globalMsg'),'已下载 links.json（'+links.length+' 条）。到 GitHub 网页 data/links.json → 铅笔编辑 → 全文粘贴 → Commit 即可发布。',true);
+});
 
 /* ---------- Tabs ---------- */
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{
