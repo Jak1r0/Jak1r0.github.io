@@ -203,18 +203,63 @@ section[id]{scroll-margin-top:96px}
 .info-card b{display:block;font-family:var(--f-display);font-size:18.5px;font-weight:900;line-height:1.3}
 .info-card b.clock{font-family:var(--f-mono);font-size:21px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .info-card small{font-size:11.5px;color:var(--muted)}
-/* ============ 离线时间 ============ */
-.offduty{margin-top:calc(clamp(26px,4vw,42px) * var(--site-space,1));border:1px solid var(--line);border-radius:calc(var(--site-radius) * .82);
-  background:color-mix(in srgb,var(--surface) 86%,var(--bg));padding:18px 22px 8px}
-.od-head{display:flex;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.od-head .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--accent)}
-.od-head b{font-family:var(--f-display);font-size:18px;font-weight:900}
-.od-head .hint{margin-left:auto;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted)}
-.od-row{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line)}
-.od-row:last-child{border-bottom:0}
-.od-k{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--muted);padding-top:4px}
-.od-v{font-family:var(--f-display);font-weight:700;font-size:16px;line-height:1.6}
-.od-v small{display:block;font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+/* ============ 游戏与娱乐 ============ */
+.play-panel{margin-top:calc(clamp(26px,4vw,42px) * var(--site-space,1));border:1px solid var(--line);
+  border-radius:calc(var(--site-radius) * .82);background:color-mix(in srgb,var(--surface) 86%,var(--bg));
+  padding:18px 22px 20px}
+.pl-head{display:flex;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.pl-head .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--accent)}
+.pl-head b{font-family:var(--f-display);font-size:18px;font-weight:900}
+.pl-head .hint{margin-left:auto;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted)}
+.pl-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+  margin:16px 0 4px;border:1px solid var(--line);border-radius:calc(var(--site-radius) * .6);overflow:hidden}
+.pl-stat{background:color-mix(in srgb,var(--surface) 94%,var(--bg));padding:11px 13px;display:flex;
+  flex-direction:column;gap:3px;transition:background .3s ease}
+.pl-stat:hover{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.pl-stat b{font-family:var(--f-mono);font-size:19px;font-weight:500;font-variant-numeric:tabular-nums;
+  letter-spacing:-.01em;line-height:1.1}
+.pl-stat b em{font-style:normal;font-size:12px;color:var(--muted);margin-left:1px}
+.pl-stat span{font-family:var(--f-body);font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+.pl-games{margin-top:6px}
+.pl-g{display:grid;grid-template-columns:28px minmax(0,1fr) 84px;align-items:start;gap:14px;
+  padding:13px 10px 13px 2px;margin:0 -10px;border-bottom:1px dashed var(--line);border-radius:8px;
+  animation:plIn .34s cubic-bezier(.2,.8,.2,1) backwards;transition:background .28s ease}
+.pl-g:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.pl-g:last-child{border-bottom:0}
+@keyframes plIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.pl-rank{font-family:var(--f-mono);font-size:10px;color:color-mix(in srgb,var(--muted) 82%,transparent);
+  letter-spacing:.04em;text-align:right;font-variant-numeric:tabular-nums;padding-top:3px}
+.pl-main{min-width:0}
+.pl-name{display:flex;align-items:baseline;gap:8px;font-family:var(--f-display);font-weight:700;
+  font-size:16px;line-height:1.4;letter-spacing:.005em}
+.pl-name>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-crown{flex:none;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.08em;
+  color:color-mix(in srgb,var(--accent) 88%,var(--fg));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));
+  border-radius:3px;padding:1px 5px;transform:translateY(-1px)}
+.pl-bar{margin-top:7px;height:4px;background:color-mix(in srgb,var(--fg) 9%,transparent);border-radius:3px;overflow:hidden}
+.pl-bar i{display:block;height:100%;border-radius:3px;transform-origin:left;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 62%,var(--fg)),color-mix(in srgb,var(--accent) 92%,var(--fg)));
+  animation:plBar .8s cubic-bezier(.2,.8,.2,1) backwards}
+.pl-g.is-perfect .pl-bar i{background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#fff))}
+.pl-g:hover .pl-bar i{filter:brightness(1.12)}
+@keyframes plBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pl-h{font-family:var(--f-mono);font-size:13.5px;font-variant-numeric:tabular-nums;text-align:right;
+  color:color-mix(in srgb,var(--fg) 90%,var(--muted));white-space:nowrap;padding-top:1px}
+.pl-h small{display:block;font-size:9px;color:var(--muted);letter-spacing:.03em;margin-top:3px;
+  white-space:normal;line-height:1.3}
+.pl-more{margin:10px 0 0;width:100%;padding:9px;border:1px solid var(--line);border-radius:calc(var(--site-radius) * .5);
+  background:transparent;color:var(--muted);font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;
+  cursor:pointer;transition:.25s ease}
+.pl-more em{font-style:normal;opacity:.55;margin-left:4px}
+.pl-more:hover{color:var(--fg);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));
+  background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.pl-rows{margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+.pl-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:11px 0;
+  border-bottom:1px dashed var(--line)}
+.pl-row:last-child{border-bottom:0}
+.pl-k{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--muted);padding-top:3px}
+.pl-v{font-family:var(--f-display);font-weight:700;font-size:15px;line-height:1.6}
+.pl-v small{display:block;font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
 /* ============ 生活照片 ============ */
 .gallery-head{display:flex;align-items:baseline;gap:12px;margin:clamp(30px,4vw,46px) 0 14px}
 .gallery-head .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--accent)}
@@ -471,6 +516,14 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .md-body th,.md-body td{border:1px solid var(--line);padding:.55em .8em;text-align:left;vertical-align:top}
 .md-body th{background:color-mix(in srgb,var(--fg) 5%,transparent);font-weight:700}
 .md-body del{color:var(--muted)}
+/* 公式块：长公式横向滚动而不是撑破版面；行内公式跟随文字断行 */
+.md-body .katex-display{margin:1.4em 0;padding:.2em 0;overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.md-body .katex-display::-webkit-scrollbar{height:4px}
+.md-body .katex-display::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 40%,transparent);border-radius:4px}
+.md-body .katex-display>.katex{display:block;white-space:nowrap;padding:.1em 2px;font-size:1.02em}
+.md-body .katex{font-size:1.04em;max-width:100%}
+.md-body .katex-error{color:var(--muted);font-family:var(--f-mono);font-size:.85em}
 .reader-end{margin:2.4em auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .reader-end span{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--muted)}
 /* ============ 响应式 ============ */
@@ -488,6 +541,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .post-card{min-height:0;padding:20px}
   .post-card.is-feature h3{font-size:calc(clamp(24px,5.8vw,30px) * var(--site-type,1))}
   .post-reader{padding:18px 16px 24px;border-radius:calc(var(--site-radius) * .9)}
+  .md-body .katex-display{font-size:.92em}
   .reader-bar{padding-bottom:14px}
   .reader-meta{font-size:9.5px;gap:10px}
   .reader-head{padding-top:22px}
@@ -499,10 +553,15 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .plates{grid-template-columns:1fr 1fr;gap:10px}
   .plate-open{aspect-ratio:4/5}
   .plate figcaption{font-size:9.5px;padding:8px 10px}
-  .offduty{padding:16px 16px 6px}
-  .od-head .hint{display:none}
-  .od-row{grid-template-columns:74px 1fr;gap:12px}
-  .od-v{font-size:15px}
+  .play-panel{padding:16px 15px 16px}
+  .pl-head .hint{display:none}
+  .pl-stats{grid-template-columns:repeat(2,1fr)}
+  .pl-stat b{font-size:17px}
+  .pl-g{grid-template-columns:20px minmax(0,1fr) 62px;gap:9px;padding:8px 0}
+  .pl-name{font-size:13.5px}
+  .pl-h{font-size:11.5px}
+  .pl-row{grid-template-columns:74px 1fr;gap:12px}
+  .pl-v{font-size:14px}
   .lb-fig img{max-height:62vh}
   .lb-cap{font-size:15px}
   .lb-desc{font-size:12px}
@@ -560,6 +619,8 @@ html.lb-open,html.lb-open body{overflow:hidden}
   html.has-cursor,html.has-cursor *{cursor:auto!important}
   .cursor-ring,.cursor-dot{display:none}
   .lightbox,.lb-fig{transition:none}
+  .pl-g,.pl-bar i{animation:none !important;opacity:1;transform:none}
+  .pl-g:hover{background:transparent}
 }
 </style>
 <noscript><style>
@@ -718,11 +779,23 @@ html.lb-open,html.lb-open body{overflow:hidden}
         <div class="info-card rv" data-card="1" style="--d:.06s"><span class="k">OUTDOOR</span><b>徒步 · 骑行 · 驾驶</b><small>闲不住，周末基本在路上</small></div>
       </aside>
     </div>
-    <div class="offduty rv" aria-label="游戏与娱乐">
-      <div class="od-head"><span class="k">PLAY</span><b>游戏与娱乐</b><span class="hint">GAMES / TABLETOP / CARDS</span></div>
-      <div class="od-row" data-od="0"><span class="od-k">GAMES</span><span class="od-v">CS2 4557 小时 · Apex 1211 小时 · 雀魂 184 小时<small>Steam 115 款游戏 · 累计 6914 小时 · 成就 2251</small></span></div>
-      <div class="od-row" data-od="1"><span class="od-k">TABLETOP</span><span class="od-v">偶尔玩玩永恒牌、地外文明、时序迷局。</span></div>
-      <div class="od-row" data-od="2"><span class="od-k">CARDS</span><span class="od-v">掼蛋、麻将。</span></div>
+    <div class="play-panel rv" aria-labelledby="playTitle">
+      <div class="pl-head">
+        <span class="k">PLAY</span><b id="playTitle">游戏与娱乐</b>
+        <span class="hint">STEAM · TABLETOP · CARDS</span>
+      </div>
+      <div class="pl-stats" role="list">
+        <div class="pl-stat" role="listitem"><b id="plTotalHours">8313</b><span>总时长 / 小时</span></div>
+        <div class="pl-stat" role="listitem"><b id="plGameCount">115</b><span>库内游戏</span></div>
+        <div class="pl-stat" role="listitem"><b id="plPerfect">5</b><span>成就全解锁</span></div>
+        <div class="pl-stat" role="listitem"><b id="plTopShare">55<em>%</em></b><span>CS2 占比</span></div>
+      </div>
+      <div class="pl-games" id="plGames" aria-live="off"></div>
+      <button class="pl-more" type="button" id="plMore" aria-expanded="false" hidden>展开全部 <em>GAMES</em></button>
+      <div class="pl-rows">
+        <div class="pl-row" data-od="1"><span class="pl-k">TABLETOP</span><span class="pl-v">偶尔玩玩永恒牌、地外文明、时序迷局。</span></div>
+        <div class="pl-row" data-od="2"><span class="pl-k">CARDS</span><span class="pl-v">掼蛋、麻将。</span></div>
+      </div>
     </div>
   </section>
   <section class="contact" id="contact" aria-labelledby="contactTitle" data-cursor="light">
@@ -1308,11 +1381,26 @@ function loadMarkdownLibs(){
   return mdLibPromise;
 }
 /* 公式占位：marked 的 breaks:true 会把 $$...$$ 里的换行拆成 <br>，
-   所以先把公式抠出来换成安全占位符，markdown 渲染后再用 KaTeX 填回。 */
+   所以先把公式抠出来换成安全占位符，markdown 渲染后再用 KaTeX 填回。
+   针对思源导入常见的「定界符错位」三重保护：
+   1) 只有独占一行的 $$ 才算块定界符，行内 $$ 一律不算
+   2) 定界符为奇数个时，枚举剔除哪一个能配出最多「合法公式」，据此丢掉多余的那个
+   3) 配出的内容若带 markdown 块结构 / 内部还有 $$ / 去掉 LaTeX 后大半是中文 → 判为正文，不渲染 */
+const MATH_STRONG=$=>/[\\][a-zA-Z]+|[_^]\{|\{|\}|\\\\/.test($);
+function isFormulaBody(body){
+  const s=String(body||'');
+  if(!MATH_STRONG(s))return false;
+  if(s.includes('$$'))return false;                                   /* 内部还夹着定界符 → 配对错位 */
+  if(/^\s*(?:[-*+]\s|#{1,6}\s|>|\d+[.)]\s)/m.test(s))return false;    /* 含列表/标题/引用 → 正文 */
+  const stripped=s.replace(/\\text\{[^}]*\}/g,'').replace(/\\[a-zA-Z]+/g,'').replace(/[{}\[\]_^&\\\s]/g,'');
+  if(!stripped)return true;
+  const cjk=(stripped.match(/[\u3400-\u9fff]/g)||[]).length;
+  return cjk/stripped.length<=0.5;                                    /* 剥掉 LaTeX 后大半是中文 → 正文 */
+}
 function protectMath(text){
   const store=[];
   const token=i=>'P1XELMATHTOKEN'+i+'END';
-  // 按行扫描：代码块（``` 或 ~~~ 开头）内容换成占位符，避免代码里的 $ 被当公式
+  /* 按行扫描：代码块（``` 或 ~~~ 开头）内容换成占位符，避免代码里的 $ 被当公式 */
   const lines=String(text).split('\n');
   const out=[];
   const codes=[];
@@ -1335,20 +1423,67 @@ function protectMath(text){
     }
     out.push(line);
   }
-  let result=out.join('\n');
-  // 块公式 $$...$$（含跨行，优先处理）
-  result=result.replace(/\$\$([\s\S]+?)\$\$/g,(m,body)=>{
-    store.push({type:'block',body});
-    return '\n\n'+token(store.length-1)+'\n\n';
-  });
-  // 行内公式 $...$（单行内）
-  result=result.replace(/\$([^$\n]+?)\$/g,(m,body)=>{
+  const bare=[];
+  for(let i=0;i<out.length;i++)if(out[i].trim()==='$$')bare.push(i);
+  const pairsFor=skip=>{
+    const idx=bare.filter((_,k)=>k!==skip);
+    const pairs=[];
+    for(let k=0;k+1<idx.length;k+=2)pairs.push([idx[k],idx[k+1]]);
+    return {idx,pairs};
+  };
+  const score=skip=>{
+    let n=0;
+    for(const [a,b] of pairsFor(skip).pairs)if(isFormulaBody(out.slice(a+1,b).join('\n')))n++;
+    return n;
+  };
+  let skip=-1;
+  if(bare.length%2===1){
+    let best=-1,bestScore=-1;
+    for(let k=0;k<bare.length;k++){
+      const sc=score(k);
+      if(sc>bestScore){bestScore=sc;best=k;}
+    }
+    skip=best;
+  }
+  const {idx,pairs}=pairsFor(skip);
+  const inside=new Set();
+  const blocks=new Map();
+  for(const [a,b] of pairs){
+    const body=out.slice(a+1,b).join('\n');
+    if(isFormulaBody(body)){
+      blocks.set(a,b);
+      for(let k=a;k<=b;k++)inside.add(k);
+    }else{
+      inside.add(a);inside.add(b);      /* 不是公式：只丢定界符，中间正文保留 */
+    }
+  }
+  for(const i of idx)if(!inside.has(i))inside.add(i);   /* 未配对的定界符 */
+  if(skip>=0)inside.add(bare[skip]);                    /* 被剔除的那个也要丢掉 */
+
+  const result=[];
+  for(let i=0;i<out.length;i++){
+    if(blocks.has(i)){
+      const b=blocks.get(i);
+      store.push({type:'block',body:out.slice(i+1,b).join('\n')});
+      result.push('',token(store.length-1),'');
+      i=b;
+      continue;
+    }
+    if(inside.has(i))continue;
+    result.push(out[i]);
+  }
+  let joined=result.join('\n');
+  /* 行内公式 $...$：
+     含 LaTeX 记号，或是纯 ASCII 的短变量名（如 $T_c$、$f$）才算公式；
+     其余（如「价格$5」这种误写）只去掉 $ 保留原文 */
+  joined=joined.replace(/\$([^$\n]+?)\$/g,(m,body)=>{
+    if(!MATH_STRONG(body)&&!/^[A-Za-z][A-Za-z0-9_^{}\s]{0,11}$/.test(body))return body;
     store.push({type:'inline',body});
     return token(store.length-1);
   });
-  // 还原代码块内容
-  result=result.replace(/P1XELCODEBLOCK(\d+)END/g,(m,i)=>codes[Number(i)]||'');
-  return {text:result,store};
+  /* 还原代码块内容 */
+  joined=joined.replace(/P1XELCODEBLOCK(\d+)END/g,(m,i)=>codes[Number(i)]||'');
+  return {text:joined,store};
 }
 function restoreMath(html,store){
   return html.replace(/P1XELMATHTOKEN(\d+)END/g,(m,i)=>{
@@ -1788,6 +1923,8 @@ addEventListener('hashchange',()=>{routePosts();syncTagFromHash();});
 void loadPosts();
 void loadLinks();
 routePosts();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initPlay,{once:true});
+else initPlay();
 
 async function loadLinks(){
   const grid=document.getElementById('linksGrid');
@@ -1822,6 +1959,113 @@ async function loadLinks(){
   });
   grid.append(fragment);
   observeReveals(grid);
+}
+
+/* ===== 游戏与娱乐：Steam 库排行 =====
+   数据来自 Steam 游戏时长页，按总时长降序；perfect = 成就全解锁（页面上有徽章）。 */
+const GAMES=[
+  {name:'CS2',hours:4557,perfect:true,tag:'FPS · 竞技'},
+  {name:'Apex 英雄',hours:1211,perfect:true,tag:'FPS · 大逃杀'},
+  {name:'雀魂麻将',hours:184,tag:'麻将 · 二次元'},
+  {name:'艾尔登法环',hours:156,tag:'魂系 · 开放世界'},
+  {name:'空洞骑士',hours:97,tag:'类银河恶魔城'},
+  {name:'Palworld / 幻兽帕鲁',hours:79,tag:'生存 · 抓宠'},
+  {name:'胡闹厨房 2',hours:58,perfect:true,tag:'本地合作'},
+  {name:'刺客信条：枭雄',hours:47,tag:'动作 · 开放世界'},
+  {name:'植物大战僵尸',hours:35,tag:'塔防'},
+  {name:'黑神话：悟空',hours:30,tag:'动作 · 国产'},
+  {name:'王国：两位君主',hours:27,tag:'策略 · 经营'},
+  {name:'PICO PARK',hours:23,tag:'多人协作'},
+  {name:'精灵与萤火意志',hours:22,tag:'平台跳跃'},
+  {name:'双人成行',hours:21,tag:'强制双人'},
+  {name:'杀戮尖塔',hours:21,tag:'Roguelike 卡牌'},
+  {name:'文明 6',hours:20,tag:'回合策略'},
+  {name:'绝地求生',hours:16,tag:'大逃杀'},
+  {name:'盗贼之海',hours:16,tag:'航海 · 联机'},
+  {name:'Wallpaper Engine',hours:15,perfect:true,tag:'动态壁纸'},
+  {name:'Balatro / 小丑牌',hours:14,tag:'Roguelike 卡牌'},
+  {name:'战地风云 5',hours:13,tag:'FPS · 战场'},
+  {name:'求生之路 2',hours:13,perfect:true,tag:'合作射击'},
+  {name:'战地风云 1',hours:13,tag:'FPS · 一战'},
+  {name:'死亡细胞',hours:13,tag:'Roguelike 动作'},
+  {name:'哈迪斯',hours:13,tag:'Roguelike 动作'},
+  {name:'死亡搁浅：导演剪辑版',hours:12,tag:'叙事 · 开放世界'},
+  {name:'GTA V',hours:12,tag:'开放世界'}
+];
+const PLAY_PREVIEW=12;
+let playExpanded=false;
+function renderGames(){
+  const host=document.getElementById('plGames');
+  const more=document.getElementById('plMore');
+  if(!host)return;
+  const top=GAMES[0].hours||1;
+  const list=playExpanded?GAMES:GAMES.slice(0,PLAY_PREVIEW);
+  host.textContent='';
+  const frag=document.createDocumentFragment();
+  list.forEach((g,i)=>{
+    const row=document.createElement('div');
+    row.className='pl-g'+(g.perfect?' is-perfect':'');
+    row.style.animationDelay=(Math.min(i,10)*22)+'ms';
+    const rank=document.createElement('span');
+    rank.className='pl-rank';
+    rank.textContent=String(i+1).padStart(2,'0');
+    const main=document.createElement('div');
+    main.className='pl-main';
+    const name=document.createElement('div');
+    name.className='pl-name';
+    const nm=document.createElement('span');
+    nm.textContent=g.name;
+    name.append(nm);
+    if(g.perfect){
+      const crown=document.createElement('span');
+      crown.className='pl-crown';
+      crown.textContent='全成就';
+      name.append(crown);
+    }
+    const bar=document.createElement('div');
+    bar.className='pl-bar';
+    const fill=document.createElement('i');
+    const pct=Math.max(2,Math.round(g.hours/top*100));
+    fill.style.width=pct+'%';
+    fill.style.animationDelay=(Math.min(i,10)*22+80)+'ms';
+    bar.append(fill);
+    main.append(name,bar);
+    const hrs=document.createElement('span');
+    hrs.className='pl-h';
+    hrs.textContent=g.hours+' h';
+    if(g.tag){
+      const tg=document.createElement('small');
+      tg.textContent=g.tag;
+      hrs.append(tg);
+    }
+    row.append(rank,main,hrs);
+    frag.append(row);
+  });
+  host.append(frag);
+  if(more){
+    more.hidden=GAMES.length<=PLAY_PREVIEW;
+    more.setAttribute('aria-expanded',playExpanded?'true':'false');
+    more.firstChild.textContent=playExpanded?'收起 ':'展开全部 ';
+    more.querySelector('em').textContent=playExpanded?String(PLAY_PREVIEW):String(GAMES.length);
+  }
+  statsFor();
+}
+/* 汇总用 Steam 账户口径（库内 115 款、累计 8313 小时），不用下面 27 款的加总 */
+const PLAY_ACCOUNT={hours:8313,count:115};
+function statsFor(){
+  const perfect=GAMES.filter(g=>g.perfect).length;
+  const top=GAMES[0]?GAMES[0].hours:0;
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  set('plTotalHours',String(PLAY_ACCOUNT.hours));
+  set('plGameCount',String(PLAY_ACCOUNT.count));
+  set('plPerfect',String(perfect));
+  const share=document.getElementById('plTopShare');
+  if(share)share.innerHTML=String(Math.round(top/PLAY_ACCOUNT.hours*100))+'<em>%</em>';
+}
+function initPlay(){
+  const more=document.getElementById('plMore');
+  if(more)more.addEventListener('click',()=>{playExpanded=!playExpanded;renderGames();});
+  renderGames();
 }
 
 /* 同源内容接口：失败时保留页面里的静态版本 */
@@ -1866,7 +2110,8 @@ function applyContent(c){
   (Array.isArray(c.offduty)?c.offduty:[]).forEach((row,i)=>{
     const el=document.querySelector(`[data-od="${i}"]`);
     if(!el)return;
-    const k=el.querySelector('.od-k'),v=el.querySelector('.od-v');
+    const k=el.querySelector('.pl-k')||el.querySelector('.od-k');
+    const v=el.querySelector('.pl-v')||el.querySelector('.od-v');
     if(k&&typeof row.key==='string')k.textContent=row.key;
     if(v&&typeof row.value==='string')v.textContent=row.value;
   });
