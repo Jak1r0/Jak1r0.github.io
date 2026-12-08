@@ -13,6 +13,7 @@
 <meta name="theme-color" content="#002FA7">
 <title>p1xeL's blog</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23002FA7'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23f4f6ff' font-family='serif'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -715,8 +716,6 @@ html.lb-open,html.lb-open body{overflow:hidden}
       <aside class="info-grid">
         <div class="info-card rv" data-card="0"><span class="k">HOMETOWN</span><b>宁波 · 浙江</b><small>东海边长大，习惯往外跑</small></div>
         <div class="info-card rv" data-card="1" style="--d:.06s"><span class="k">OUTDOOR</span><b>徒步 · 骑行 · 驾驶</b><small>闲不住，周末基本在路上</small></div>
-        <div class="info-card rv" data-card="2" style="--d:.12s"><span class="k">CURIOSITY</span><b>捣鼓新鲜玩意儿</b><small>新软件、新硬件都想摸一遍</small></div>
-        <div class="info-card rv" style="--d:.18s"><span class="k">NOW</span><b class="clock" id="clock">--:--:--</b><small>杭州时间 · 慢慢来</small></div>
       </aside>
     </div>
     <div class="offduty rv" aria-label="游戏与娱乐">
@@ -1301,22 +1300,58 @@ function loadMarkdownLibs(){
   if(!mdLibPromise){
     mdLibPromise=Promise.all([
       new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='assets/marked.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s);}),
-      new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='assets/purify.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s);})
+      new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='assets/purify.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s);}),
+      new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='assets/katex/katex.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s);}),
+      new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='assets/katex/auto-render.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s);})
     ]).catch(err=>{mdLibPromise=null;throw err;});
   }
   return mdLibPromise;
+}
+/* 公式占位：marked 的 breaks:true 会把 $$...$$ 里的换行拆成 <br>，
+   所以先把公式抠出来换成安全占位符，markdown 渲染后再用 KaTeX 填回。 */
+function protectMath(text){
+  const store=[];
+  const token=i=>'P1XELMATHTOKEN'+i+'END';
+  // 块公式 $$...$$（含多行，优先处理）
+  text=text.replace(/\$\$([\s\S]+?)\$\$/g,(m,body)=>{
+    store.push({type:'block',body});
+    return '\n\n'+token(store.length-1)+'\n\n';
+  });
+  // 行内公式 $...$（排除已被块公式吃掉的）
+  text=text.replace(/\$([^$\n]+?)\$/g,(m,body)=>{
+    store.push({type:'inline',body});
+    return token(store.length-1);
+  });
+  return {text,store};
+}
+function restoreMath(html,store){
+  return html.replace(/P1XELMATHTOKEN(\d+)END/g,(m,i)=>{
+    const item=store[Number(i)];
+    if(!item||typeof window.katex==='undefined')return m;
+    try{
+      const rendered=window.katex.renderToString(item.body,{
+        displayMode:item.type==='block',
+        throwOnError:false,
+        output:'html'
+      });
+      // DOMPurify 默认会清掉 KaTeX 需要的 class/style，这里直接放行渲染好的安全 HTML
+      return rendered;
+    }catch(error){return m;}
+  });
 }
 async function markdownHtml(text){
   await loadMarkdownLibs();
   if(!window.marked||typeof window.marked.parse!=='function'||!window.DOMPurify||typeof window.DOMPurify.sanitize!=='function'){
     throw new Error('markdown_unavailable');
   }
-  const raw=window.marked.parse(text,{gfm:true,breaks:true});
-  return window.DOMPurify.sanitize(raw,{
+  const protectedMath=protectMath(text);
+  let raw=window.marked.parse(protectedMath.text,{gfm:true,breaks:true});
+  raw=window.DOMPurify.sanitize(raw,{
     USE_PROFILES:{html:true},
     FORBID_TAGS:['style','iframe','form','input','button','textarea','select','option','object','embed','video','audio','source','link','meta','base'],
     FORBID_ATTR:['style','srcset','id']
   });
+  return restoreMath(raw,protectedMath.store);
 }
 function hardenMarkdown(container){
   container.querySelectorAll('a[href]').forEach(link=>{
@@ -1388,7 +1423,7 @@ function renderPager(){
   box.append(mk('下一页',currentPage+1,{disabled:currentPage>=total,aria:'下一页'}));
 }
 function readTagHash(){
-  const m=location.hash.match(/^#tag=(.+)$/);
+  const m=location.hash.match(/^#tag=([^?]+)/);
   return m?decodeURIComponent(m[1]):'all';
 }
 function syncTagHash(){
@@ -1529,15 +1564,38 @@ async function loadPosts(){
     }
   }
 }
+let listState=null;  // 进入文章前保存的列表状态：{tag,page,scrollY}
+let backHash='#posts';
+function saveListState(){
+  listState={tag:activeTag,page:currentPage,scrollY:window.scrollY};
+  /* 用查询串把状态写进返回 hash，刷新后也能还原 */
+  backHash=(activeTag==='all'?'#posts':'#tag='+encodeURIComponent(activeTag))+'?page='+currentPage;
+}
 function readerBackLink(){
   const link=document.createElement('a');
   link.className='reader-back';
-  link.href='#posts';
+  link.href=backHash;
   link.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>';
   const text=document.createElement('span');
-  text.textContent='全部文章';
+  text.textContent=listState&&listState.tag&&listState.tag!=='all'?'返回「'+listState.tag+'」':'返回文章列表';
   link.append(text);
+  link.addEventListener('click',e=>{
+    e.preventDefault();
+    restoreListState();
+  });
   return link;
+}
+function restoreListState(){
+  const s=listState;
+  activeTag=(s&&s.tag)||readTagHash();
+  const m=(location.hash.match(/[?&]page=(\d+)/)||[])[1];
+  currentPage=Math.max(1,Number(m||(s&&s.page)||1));
+  history.replaceState(null,'',activeTag==='all'?'#posts':'#tag='+encodeURIComponent(activeTag));
+  renderTagFilter();renderPostCards();
+  closeReader();
+  const y=(s&&s.scrollY)||0;
+  /* 列表重排后恢复滚动位置，让「返回」回到进入前看到的地方 */
+  requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'}));
 }
 function readerError(message){
   const article=document.createElement('article');
@@ -1606,6 +1664,7 @@ async function showReaderArticle(post){
   const body=document.createElement('div');
   body.className='md-body';
   body.innerHTML=rendered;
+  /* KaTeX 渲染后的 .katex 节点需要保留 class/style，DOMPurify 已在占位阶段完成净化 */
   hardenMarkdown(body);
 
   const end=document.createElement('footer');
@@ -1628,6 +1687,7 @@ async function showReaderArticle(post){
   article.querySelector('h1')?.focus({preventScroll:true});
 }
 async function openReader(id){
+  saveListState();
   const listView=document.getElementById('postListView');
   const reader=document.getElementById('postReaderView');
   if(!listView||!reader)return;
@@ -1689,7 +1749,7 @@ function syncTagFromHash(){
   const h=location.hash;
   let next;
   if(/^#tag=/.test(h))next=readTagHash();
-  else if(h===''||h==='#posts'||h==='#top')next='all';
+  else if(h===''||h.startsWith('#posts')||h==='#top')next='all';
   else return;
   if(next===activeTag)return;
   activeTag=next;
