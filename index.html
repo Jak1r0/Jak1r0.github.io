@@ -117,7 +117,7 @@ section[id]{scroll-margin-top:96px}
   padding:clamp(52px,7.5vw,92px) clamp(22px,5vw,64px) clamp(40px,5vw,64px)}
 .eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .hero-title{font-family:var(--f-display);font-weight:900;font-size:calc(clamp(64px,11.5vw,122px) * var(--site-type,1));line-height:1.02;letter-spacing:.05em;margin-top:4px;perspective:700px}
-.hero-title span{display:inline-block}
+.hero-title span{display:inline-block;white-space:pre}
 .hero.play .hero-title span{animation:blurin 1.1s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.18s + var(--i) * 78ms)}
 @keyframes blurin{from{opacity:0;filter:blur(22px);transform:translateY(46px) rotateX(-85deg) scale(1.5)}}
 .hero-en{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase;margin-top:16px}
@@ -190,7 +190,7 @@ section[id]{scroll-margin-top:96px}
   color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 13%,transparent)}
 /* ============ 关于 ============ */
 .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,5vw,64px);align-items:start}
-.lit{font-family:var(--f-display);font-weight:700;font-size:calc(clamp(23px,3vw,33px) * var(--site-type,1));line-height:1.75;letter-spacing:.01em;text-wrap:pretty}
+.lit{font-family:var(--f-display);font-weight:700;font-size:calc(clamp(17px,1.6vw,21px) * var(--site-type,1));line-height:1.95;letter-spacing:.01em;text-wrap:pretty}
 .lit span{color:color-mix(in srgb,var(--fg) 20%,transparent);transition:color .35s}
 .lit span.on{color:var(--fg)}
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -279,12 +279,7 @@ section[id]{scroll-margin-top:96px}
 .eq i{width:3px;height:100%;border-radius:2px;background:var(--accent);opacity:.85;transform-origin:bottom;animation:eq 1s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
 @keyframes eq{from{transform:scaleY(.22)}}
-.lately{margin-top:clamp(34px,5vw,54px);scroll-margin-top:96px}
-.lately-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
-.lately-head .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--accent)}
-.lately-head b{font-family:var(--f-display);font-size:16.5px;font-weight:900;letter-spacing:.02em}
-.lately-head .sec-line{transform:translateY(-4px)}
-.lately-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lately-list{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
 .lately-list li{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 2px;border-bottom:1px dashed var(--line)}
 .lately-list li:last-child{border-bottom:0}
 .lately-list .idx{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--muted);padding-top:5px}
@@ -404,11 +399,11 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .post-card:hover{border-color:color-mix(in srgb,var(--accent) 48%,var(--line));transform:translateY(-4px);
   box-shadow:0 28px 54px -38px color-mix(in srgb,var(--accent) 55%,transparent)}
 .post-card:hover::before{opacity:1}
-.post-card:first-child{grid-column:1/-1;min-height:0}
+.post-card.is-feature{grid-column:1/-1;min-height:0}
 .post-top{display:flex;align-items:center;justify-content:space-between;gap:14px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
 .post-num{color:var(--accent)}
 .post-card h3{font-family:var(--f-display);font-weight:900;font-size:calc(clamp(22px,2.6vw,30px) * var(--site-type,1));line-height:1.4;letter-spacing:.01em;text-wrap:balance}
-.post-card:first-child h3{font-size:calc(clamp(26px,3.2vw,38px) * var(--site-type,1))}
+.post-card.is-feature h3{font-size:calc(clamp(26px,3.2vw,38px) * var(--site-type,1))}
 .post-card p{color:var(--muted);font-size:14px;line-height:1.85;max-width:72ch;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .post-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;
@@ -484,13 +479,13 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .f-stage{border-left:none;border-top:1px solid var(--line)}
   .c-grid{grid-template-columns:1fr}
   .post-list{grid-template-columns:1fr}
-  .post-card:first-child{grid-column:auto}
+  .post-card.is-feature{grid-column:auto}
 }
 @media (max-width:720px){
   .hero::after{background:linear-gradient(180deg,transparent 35%,rgba(0,10,45,.38) 100%)}
   .hero-badge{display:none}
   .post-card{min-height:0;padding:20px}
-  .post-card:first-child h3{font-size:calc(clamp(24px,5.8vw,30px) * var(--site-type,1))}
+  .post-card.is-feature h3{font-size:calc(clamp(24px,5.8vw,30px) * var(--site-type,1))}
   .post-reader{padding:18px 16px 24px;border-radius:calc(var(--site-radius) * .9)}
   .reader-bar{padding-bottom:14px}
   .reader-meta{font-size:9.5px;gap:10px}
@@ -521,6 +516,16 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .c-row .v{font-size:15px}
 }
 /* ============ 标签筛选 ============ */
+.post-pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:28px 0 4px}
+.post-pager[hidden]{display:none}
+.pager-btn{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;min-width:38px;height:36px;padding:0 12px;
+  border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;
+  transition:color .2s,border-color .2s,background .2s}
+.pager-btn:hover:not(:disabled){color:var(--fg);border-color:color-mix(in srgb,var(--fg) 30%,var(--line))}
+.pager-btn.active{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pager-btn:disabled{opacity:.4;cursor:not-allowed}
+.post-right{display:inline-flex;align-items:center;gap:8px}
+.post-views{color:var(--muted);font-size:10px}
 .tag-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .tag-chip{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .tag-chip:hover{color:var(--fg);border-color:color-mix(in srgb,var(--fg) 30%,var(--line))}
@@ -575,9 +580,11 @@ html.lb-open,html.lb-open body{overflow:hidden}
     <a class="brand" href="#top">p1xeL's blog<span>BLOG</span></a>
     <div class="nav-links">
       <a href="#posts">文章</a>
+      <a href="#lately">近况</a>
+      <a href="#work">在做</a>
       <a href="#about">关于</a>
-      <a href="#links">友链</a>
       <a href="#contact">联系</a>
+      <a href="#links">友链</a>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深浅色主题">
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
@@ -613,33 +620,21 @@ html.lb-open,html.lb-open body{overflow:hidden}
       <div class="post-list" id="postList" aria-live="polite">
         <div class="post-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
+      <nav class="post-pager" id="postPager" aria-label="文章分页" hidden></nav>
     </div>
     <div id="postReaderView" hidden></div>
   </section>
-
-  <section id="about" aria-labelledby="aboutTitle">
+  <section id="lately" aria-labelledby="latelyTitle">
     <div class="sec-head rv">
       <span class="sec-num">02</span>
-      <h2 id="aboutTitle">关于我<em>ABOUT</em></h2>
+      <h2 id="latelyTitle">近况<em>LATELY</em></h2>
       <span class="sec-line"></span>
     </div>
-    <div class="about-grid">
-      <div>
-        <p class="lit" id="litText">我是 p1xeL，宁波人，在中国计量大学念书。新软件、新硬件、没试过的东西，都想上手玩一遍；闲下来就往外跑：徒步、骑行、开车，哪儿都能去。</p>
-      </div>
-      <aside class="info-grid">
-        <div class="info-card rv" data-card="0"><span class="k">HOMETOWN</span><b>宁波 · 浙江</b><small>东海边长大，习惯往外跑</small></div>
-        <div class="info-card rv" data-card="1" style="--d:.06s"><span class="k">OUTDOOR</span><b>徒步 · 骑行 · 驾驶</b><small>闲不住，周末基本在路上</small></div>
-        <div class="info-card rv" data-card="2" style="--d:.12s"><span class="k">CURIOSITY</span><b>捣鼓新鲜玩意儿</b><small>新软件、新硬件都想摸一遍</small></div>
-        <div class="info-card rv" style="--d:.18s"><span class="k">NOW</span><b class="clock" id="clock">--:--:--</b><small>杭州时间 · 慢慢来</small></div>
-      </aside>
-    </div>
-    <div class="offduty rv" aria-label="离线时间">
-      <div class="od-head"><span class="k">OFF DUTY</span><b>离线时间</b><span class="hint">SCREEN / TABLETOP / CARDS</span></div>
-      <div class="od-row" data-od="0"><span class="od-k">SCREEN</span><span class="od-v">明日方舟 IP 系列，Steam 上随便逛逛。</span></div>
-      <div class="od-row" data-od="1"><span class="od-k">TABLETOP</span><span class="od-v">偶尔玩玩永恒牌、地外文明、时序迷局。</span></div>
-      <div class="od-row" data-od="2"><span class="od-k">CARDS</span><span class="od-v">人齐了才好玩：掼蛋、麻将。</span></div>
-    </div>
+      <ul class="lately-list" id="latelyList">
+        <li><span class="idx">01</span><p><b>钱塘江边骑了一趟。</b>潮水凶险，警示牌比风景还抢眼，只在堤上歇了会儿。</p></li>
+        <li><span class="idx">02</span><p><b>福泉山走了一圈。</b>茶垄一层压一层，墨镜里全是绿色和蓝天。</p></li>
+        <li><span class="idx">03</span><p><b>FocusNotes 还在慢慢打磨。</b>离顺手又近了一点。</p></li>
+      </ul>
     <div class="gallery-head rv"><span class="k">LIFE INDEX</span><b>生活切片</b><span class="sec-line"></span></div>
     <div class="plates" aria-label="生活照片">
       <figure class="plate rv" data-item="0">
@@ -668,7 +663,6 @@ html.lb-open,html.lb-open body{overflow:hidden}
       </figure>
     </div>
   </section>
-
   <section id="work" aria-labelledby="workTitle">
     <div class="sec-head rv">
       <span class="sec-num">03</span>
@@ -707,16 +701,31 @@ html.lb-open,html.lb-open body{overflow:hidden}
       </div>
     </article>
 
-    <div class="lately rv" id="lately">
-      <div class="lately-head"><span class="k">LATELY</span><b>近况</b><span class="sec-line"></span></div>
-      <ul class="lately-list" id="latelyList">
-        <li><span class="idx">01</span><p><b>钱塘江边骑了一趟。</b>潮水凶险，警示牌比风景还抢眼，只在堤上歇了会儿。</p></li>
-        <li><span class="idx">02</span><p><b>福泉山走了一圈。</b>茶垄一层压一层，墨镜里全是绿色和蓝天。</p></li>
-        <li><span class="idx">03</span><p><b>FocusNotes 还在慢慢打磨。</b>离顺手又近了一点。</p></li>
-      </ul>
+  </section>
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="sec-head rv">
+      <span class="sec-num">04</span>
+      <h2 id="aboutTitle">关于我<em>ABOUT</em></h2>
+      <span class="sec-line"></span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="lit" id="litText">我是 p1xeL，宁波人，在中国计量大学念书。新软件、新硬件、没试过的东西，都想上手玩一遍；闲下来就往外跑：徒步、骑行、开车，哪儿都能去。</p>
+      </div>
+      <aside class="info-grid">
+        <div class="info-card rv" data-card="0"><span class="k">HOMETOWN</span><b>宁波 · 浙江</b><small>东海边长大，习惯往外跑</small></div>
+        <div class="info-card rv" data-card="1" style="--d:.06s"><span class="k">OUTDOOR</span><b>徒步 · 骑行 · 驾驶</b><small>闲不住，周末基本在路上</small></div>
+        <div class="info-card rv" data-card="2" style="--d:.12s"><span class="k">CURIOSITY</span><b>捣鼓新鲜玩意儿</b><small>新软件、新硬件都想摸一遍</small></div>
+        <div class="info-card rv" style="--d:.18s"><span class="k">NOW</span><b class="clock" id="clock">--:--:--</b><small>杭州时间 · 慢慢来</small></div>
+      </aside>
+    </div>
+    <div class="offduty rv" aria-label="游戏与娱乐">
+      <div class="od-head"><span class="k">PLAY</span><b>游戏与娱乐</b><span class="hint">GAMES / TABLETOP / CARDS</span></div>
+      <div class="od-row" data-od="0"><span class="od-k">GAMES</span><span class="od-v">CS2 4557 小时 · Apex 1211 小时 · 雀魂 184 小时<small>Steam 115 款游戏 · 累计 6914 小时 · 成就 2251</small></span></div>
+      <div class="od-row" data-od="1"><span class="od-k">TABLETOP</span><span class="od-v">偶尔玩玩永恒牌、地外文明、时序迷局。</span></div>
+      <div class="od-row" data-od="2"><span class="od-k">CARDS</span><span class="od-v">掼蛋、麻将。</span></div>
     </div>
   </section>
-
   <section class="contact" id="contact" aria-labelledby="contactTitle" data-cursor="light">
     <div class="c-sky" aria-hidden="true">
       <div class="stars" id="stars"></div>
@@ -726,7 +735,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
     </div>
     <div class="c-content">
       <div class="sec-head">
-        <span class="sec-num">04</span>
+        <span class="sec-num">05</span>
         <h2 id="contactTitle">联系<em>CONTACT</em></h2>
         <span class="sec-line"></span>
       </div>
@@ -758,16 +767,14 @@ html.lb-open,html.lb-open body{overflow:hidden}
       <p class="c-note" id="contactNote">电话、邮件都行，看到就回。</p>
     </div>
   </section>
-
   <section id="links" aria-labelledby="linksTitle">
     <div class="sec-head rv">
-      <span class="sec-num">05</span>
+      <span class="sec-num">06</span>
       <h2 id="linksTitle">友链<em>LINKS</em></h2>
       <span class="sec-line"></span>
     </div>
     <div class="links-grid" id="linksGrid"></div>
   </section>
-
   <footer class="foot">
     <p>© 2026 p1xeL's blog · 宁波</p>
     <p class="foot-mid" id="footTag">记录生活，偶尔折腾。</p>
@@ -936,7 +943,7 @@ observeReveals();
 /* 阅读进度 + 导航高亮 */
 const progressBar=$('#progressBar');
 const navLinks=$$('.nav-links a');
-const sections=['posts','about','work','links','contact'].map(id=>document.getElementById(id));
+const sections=['posts','lately','work','about','contact','links'].map(id=>document.getElementById(id));
 let scrollTick=false;
 function onScroll(){
   if(scrollTick)return;
@@ -1218,6 +1225,59 @@ let readerRequest=0;
 let allPosts=[];
 let activeTag='all';
 let postsCache=null;
+const PAGE_SIZE=7;
+let currentPage=1;
+let viewCounts={};
+const VIEWS_API='https://abacus.jasoncameron.dev';
+const VIEWS_NS='p1xel-blog';
+const VIEWS_TTL=5*60*1000;
+
+function viewKey(id){
+  return 'post-'+String(id||'').replace(/[^a-zA-Z0-9]/g,'').slice(0,48);
+}
+function withCap(promise,ms){
+  return Promise.race([promise,new Promise(resolve=>setTimeout(()=>resolve({}),ms))]);
+}
+function readViewsCache(){
+  try{
+    const raw=localStorage.getItem('p1xel-views');
+    if(!raw)return null;
+    const c=JSON.parse(raw);
+    if(!c||typeof c.t!=='number'||Date.now()-c.t>VIEWS_TTL)return null;
+    return c.v&&typeof c.v==='object'?c.v:null;
+  }catch(error){return null;}
+}
+function writeViewsCache(v){
+  try{localStorage.setItem('p1xel-views',JSON.stringify({t:Date.now(),v}));}catch(error){}
+}
+function clearViewsCache(){
+  try{localStorage.removeItem('p1xel-views');}catch(error){}
+}
+/* 并行读取每篇浏览量；单篇失败不影响其它，全部失败时保留空对象（回退到时间排序） */
+async function fetchViews(posts){
+  const out={};
+  await Promise.allSettled(posts.map(async post=>{
+    try{
+      const response=await fetch(VIEWS_API+'/get/'+VIEWS_NS+'/'+viewKey(post.id),{signal:AbortSignal.timeout(3500)});
+      if(!response.ok)return;
+      const data=await response.json();
+      if(typeof data.value==='number'&&isFinite(data.value))out[post.id]=data.value;
+    }catch(error){/* 单篇失败忽略 */}
+  }));
+  if(Object.keys(out).length)writeViewsCache(out);
+  return out;
+}
+/* 打开文章计一次；同一会话同一篇只计一次，避免刷新刷量 */
+async function hitView(id){
+  try{
+    const key='p1xel-viewed-'+id;
+    if(sessionStorage.getItem(key))return;
+    sessionStorage.setItem(key,'1');
+    await fetch(VIEWS_API+'/hit/'+VIEWS_NS+'/'+viewKey(id),{signal:AbortSignal.timeout(3500)});
+    clearViewsCache();
+    viewCounts[id]=(viewCounts[id]||0)+1;
+  }catch(error){/* 计数失败不影响阅读 */}
+}
 const readerDateFmt=new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'long',day:'numeric'});
 
 function formatReaderDate(value){
@@ -1277,8 +1337,48 @@ function postState(title,text){
   box.append(strong,span);
   return box;
 }
+/* 浏览量高的在前，相同时按发布时间倒序 */
+function sortedPosts(){
+  return allPosts.slice().sort((a,b)=>{
+    const va=viewCounts[a.id]||0,vb=viewCounts[b.id]||0;
+    if(vb!==va)return vb-va;
+    return String(b.createdAt||'').localeCompare(String(a.createdAt||''));
+  });
+}
 function visiblePosts(){
-  return activeTag==='all'?allPosts:allPosts.filter(p=>(p.tags||[]).includes(activeTag));
+  const posts=sortedPosts();
+  return activeTag==='all'?posts:posts.filter(p=>(p.tags||[]).includes(activeTag));
+}
+function totalPages(){
+  return Math.max(1,Math.ceil(visiblePosts().length/PAGE_SIZE));
+}
+function renderPager(){
+  const box=document.getElementById('postPager');
+  if(!box)return;
+  const total=totalPages();
+  box.replaceChildren();
+  if(visiblePosts().length<=PAGE_SIZE){box.hidden=true;return;}
+  box.hidden=false;
+  const mk=(label,page,opts)=>{
+    const o=opts||{};
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='pager-btn'+(o.active?' active':'');
+    b.textContent=label;
+    b.disabled=!!o.disabled;
+    if(o.aria)b.setAttribute('aria-label',o.aria);
+    if(o.active)b.setAttribute('aria-current','page');
+    b.addEventListener('click',()=>{
+      if(o.disabled||o.active)return;
+      currentPage=page;
+      renderPostCards();
+      document.getElementById('posts')?.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});
+    });
+    return b;
+  };
+  box.append(mk('上一页',currentPage-1,{disabled:currentPage<=1,aria:'上一页'}));
+  for(let i=1;i<=total;i++)box.append(mk(String(i),i,{active:i===currentPage,aria:'第 '+i+' 页'}));
+  box.append(mk('下一页',currentPage+1,{disabled:currentPage>=total,aria:'下一页'}));
 }
 function readTagHash(){
   const m=location.hash.match(/^#tag=(.+)$/);
@@ -1303,7 +1403,7 @@ function renderTagFilter(){
     b.dataset.tag=value;
     b.textContent=label;
     if(value!=='all'){const c=counts.get(value)||0;if(c>0){const cn=document.createElement('span');cn.className='cnt';cn.textContent=c;b.append(cn);}}
-    b.addEventListener('click',()=>{activeTag=value;syncTagHash();renderTagFilter();renderPostCards();});
+    b.addEventListener('click',()=>{activeTag=value;currentPage=1;syncTagHash();renderTagFilter();renderPostCards();});
     return b;
   };
   box.append(mk('全部','all'));
@@ -1313,20 +1413,26 @@ function renderTagFilter(){
 function renderPostCards(){
   const list=document.getElementById('postList');
   if(!list)return;
-  const posts=visiblePosts();
+  const total=totalPages();
+  if(currentPage>total)currentPage=total;
+  const all=visiblePosts();
+  const start=(currentPage-1)*PAGE_SIZE;
+  const posts=all.slice(start,start+PAGE_SIZE);
   list.replaceChildren();
   if(!allPosts.length){
     list.append(postState('还没有文章','新的文章会陆续放上来，先往下看看关于我。'));
+    renderPager();
     return;
   }
   if(!posts.length){
     list.append(postState('这个标签下还没有文章','换个标签看看，或者写一篇新的。'));
+    renderPager();
     return;
   }
   const fragment=document.createDocumentFragment();
   posts.forEach((post,index)=>{
     const card=document.createElement('a');
-    card.className='post-card rv';
+    card.className='post-card rv'+(currentPage===1&&index===0?' is-feature':'');
     card.href='#/post/'+post.id;
     card.style.setProperty('--d',(Math.min(index,5)*.055)+'s');
 
@@ -1335,10 +1441,20 @@ function renderPostCards(){
     const time=document.createElement('time');
     time.dateTime=post.createdAt||'';
     time.textContent=formatReaderDate(post.createdAt);
+    const right=document.createElement('span');
+    right.className='post-right';
     const num=document.createElement('span');
     num.className='post-num';
-    num.textContent='POST '+String(index+1).padStart(2,'0');
-    top.append(time,num);
+    num.textContent='POST '+String(start+index+1).padStart(2,'0');
+    right.append(num);
+    const views=viewCounts[post.id]||0;
+    if(views>0){
+      const v=document.createElement('span');
+      v.className='post-views';
+      v.textContent=views+' 次浏览';
+      right.append(v);
+    }
+    top.append(time,right);
 
     const title=document.createElement('h3');
     title.textContent=post.title||'无标题';
@@ -1364,6 +1480,7 @@ function renderPostCards(){
   });
   list.append(fragment);
   observeReveals(list);
+  renderPager();
 }
 async function loadPosts(){
   const list=document.getElementById('postList');
@@ -1382,17 +1499,28 @@ async function loadPosts(){
     await new Promise(r=>setTimeout(r,2000));
     try{data=await fetchOnce();}catch(error2){data=null;}
   }
-  if(data){
-    allPosts=Array.isArray(data.posts)?data.posts.slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))):[];
-    postsCache=allPosts;
-    await loadConfig();
-    activeTag=readTagHash();
-    renderTagFilter();
-    renderPostCards();
+  if(!data){
+    if(!list)return;
+    list.replaceChildren();
+    list.append(postState('文章数据暂时没有加载出来','刷新页面再试一次。'));
     return;
   }
-  list.replaceChildren();
-  list.append(postState('文章数据暂时没有加载出来','刷新页面再试一次。'));
+  allPosts=Array.isArray(data.posts)?data.posts.slice():[];
+  postsCache=allPosts;
+  viewCounts=readViewsCache()||{};
+  await loadConfig();
+  activeTag=readTagHash();
+  currentPage=1;
+  renderTagFilter();
+  renderPostCards();
+  /* 浏览量在后台补齐：先按时间给出列表，数据到了再静默重排（只影响第一页/全部标签） */
+  if(!Object.keys(viewCounts).length){
+    const views=(await withCap(fetchViews(allPosts),12000))||{};
+    if(Object.keys(views).length){
+      viewCounts=views;
+      if(currentPage===1&&activeTag==='all')renderPostCards();
+    }
+  }
 }
 function readerBackLink(){
   const link=document.createElement('a');
@@ -1482,6 +1610,12 @@ async function showReaderArticle(post){
   article.append(bar,head,body,end);
   reader.replaceChildren(article);
 
+  const views=viewCounts[post.id]||0;
+  if(views>0){
+    const viewEl=document.createElement('span');
+    viewEl.textContent=views+' 次浏览';
+    bar.querySelector('.reader-meta')?.append(viewEl);
+  }
   document.title=(post.title||'文章')+' · '+siteTitle;
   if(metaDescription&&post.summary)metaDescription.setAttribute('content',post.summary);
   article.querySelector('h1')?.focus({preventScroll:true});
@@ -1518,6 +1652,7 @@ async function openReader(id){
       reader.replaceChildren(readerError('这篇文章可能已经被删除。'));
       return;
     }
+    void hitView(post.id);
     await showReaderArticle(post);
   }catch(error){
     if(request!==readerRequest)return;
@@ -1551,6 +1686,7 @@ function syncTagFromHash(){
   else return;
   if(next===activeTag)return;
   activeTag=next;
+  currentPage=1;
   renderTagFilter();
   renderPostCards();
 }
