@@ -891,10 +891,17 @@ function syInline(nodes){
     const t=n.Type||'';
     if(t==='NodeText'||t==='NodeLinkDest'||t==='NodeCodeBlockCode'||t==='NodeMathBlockContent'||t==='NodeHTMLBlock'){out+=n.Data||'';continue;}
     if(t==='NodeTextMark'){
-      const txt=n.TextMarkTextContent||syInline(n.Children);
       const parts=(n.TextMarkType||'').toLowerCase().split(/\s+/).filter(Boolean);
       const strong=parts.includes('strong'),em=parts.includes('em')||parts.includes('emphasis');
-      if(parts.includes('inline-math')){out+=(strong?'**':'')+'$'+txt+'$'+(strong?'**':'');continue;}
+      /* 行内公式的内容在 TextMarkInlineMathContent，不在 TextMarkTextContent：
+         取错字段会得到空串，导出成 **$$**，进而让整篇的 $$ 配对错位 */
+      if(parts.includes('inline-math')){
+        const tex=String(n.TextMarkInlineMathContent||n.TextMarkTextContent||'').trim();
+        if(!tex)continue;
+        out+='$'+tex+'$';
+        continue;
+      }
+      const txt=n.TextMarkTextContent||syInline(n.Children);
       if(parts.includes('code')||parts.includes('text')){
         let s='`'+txt+'`';if(strong)s='**'+s+'**';if(em)s='*'+s+'*';
         out+=s;continue;
