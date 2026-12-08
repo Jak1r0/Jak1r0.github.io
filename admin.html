@@ -87,7 +87,10 @@ button.small{padding:5px 10px;font-size:12px;border-radius:8px}
         <div style="flex:0 0 auto;align-self:flex-end"><button id="saveTokenBtn">保存令牌</button></div>
       </div>
       <div id="tokenMsg" class="msg"></div>
-      <p class="hint" style="margin:8px 0 0">令牌失效或过期时，去 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">新建 Fine-grained token</a>：Repository access 选 <b>Only select repositories</b> → <b>Jak1r0/Jak1r0.github.io</b>；Permissions 里 <b>Contents</b> 设为 <b>Read and write</b>。生成后粘贴到上面保存即可，令牌不会离开这台电脑。</p>
+      <p class="hint" style="margin:8px 0 0">令牌失效或过期时重新生成一个即可：<br>
+        · 最省事：<a href="https://github.com/settings/tokens/new?scopes=repo&description=p1xeL-blog-admin" target="_blank" rel="noopener">经典令牌（已预填 repo 权限）</a> → 点 Generate token → 复制 <code>ghp_…</code> 粘贴到上面；<br>
+        · 更收敛：<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Fine-grained 令牌</a> → Repository access 选 <b>Jak1r0/Jak1r0.github.io</b>，Permissions 里 <b>Contents: Read and write</b>。<br>
+        令牌只存在这台电脑的浏览器里，不会上传到仓库。</p>
     </div>
 
     <div class="tabs">
@@ -338,9 +341,17 @@ async function loadAll(){
     renderPosts();renderLinks();
     clearMsg($('#globalMsg'));
   }catch(e){
-    const isAuth=/令牌/.test(e.message);
+    const isAuth=/令牌已失效|401/.test(e.message);
+    if(isAuth){
+      // 本机存的是失效令牌：清掉，避免每次进来都撞同一个错误
+      ghToken='';localStorage.removeItem('p1xel-gh-token');
+      $('#ghTokenInput').value='';
+      $('#who').textContent='已验证密码 · 发布令牌已失效，请在下方重新填入';
+      msg($('#globalMsg'),'加载数据失败：'+e.message,false);
+      $('#ghTokenInput').focus();
+      return;
+    }
     msg($('#globalMsg'),'加载数据失败：'+e.message,false);
-    if(isAuth)$('#ghTokenInput').focus();
   }
 }
 function base64ToUtf8(b64){
