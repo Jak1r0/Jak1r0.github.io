@@ -1530,7 +1530,20 @@ function routePosts(){
   if(match)void openReader(match[1]);
   else closeReader();
 }
-addEventListener('hashchange',routePosts);
+/* 地址栏 hash 变化时同步标签筛选（后退/前进、直接打开 #tag=xxx 链接都生效）。
+   只有 #tag=… 与 #posts 会改筛选；#/post/<id>（读文章）保留当前筛选不被清空。 */
+function syncTagFromHash(){
+  const h=location.hash;
+  let next;
+  if(/^#tag=/.test(h))next=readTagHash();
+  else if(h===''||h==='#posts'||h==='#top')next='all';
+  else return;
+  if(next===activeTag)return;
+  activeTag=next;
+  renderTagFilter();
+  renderPostCards();
+}
+addEventListener('hashchange',()=>{routePosts();syncTagFromHash();});
 void loadPosts();
 void loadLinks();
 routePosts();
