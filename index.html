@@ -1278,6 +1278,13 @@ async function hitView(id){
     viewCounts[id]=(viewCounts[id]||0)+1;
   }catch(error){/* 计数失败不影响阅读 */}
 }
+/* 历史数据里可能残留 HTML 实体（导入时被转义过），渲染前统一还原成纯文本 */
+function plainText(value){
+  return String(value==null?'':value)
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>')
+    .replace(/&quot;/g,'"').replace(/&#39;/g,"'")
+    .replace(/&nbsp;/g,' ').replace(/&amp;/g,'&');
+}
 const readerDateFmt=new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'long',day:'numeric'});
 
 function formatReaderDate(value){
@@ -1457,9 +1464,9 @@ function renderPostCards(){
     top.append(time,right);
 
     const title=document.createElement('h3');
-    title.textContent=post.title||'无标题';
+    title.textContent=plainText(post.title)||'无标题';
     const summary=document.createElement('p');
-    summary.textContent=post.summary||'';
+    summary.textContent=plainText(post.summary);
 
     const tags=document.createElement('div');
     tags.className='post-tags';
@@ -1583,11 +1590,11 @@ async function showReaderArticle(post){
   kicker.className='reader-kicker';
   kicker.textContent='ARTICLE / 文章';
   const title=document.createElement('h1');
-  title.textContent=post.title||'无标题';
+  title.textContent=plainText(post.title)||'无标题';
   title.tabIndex=-1;
   const summary=document.createElement('p');
   summary.className='reader-summary';
-  summary.textContent=post.summary||'';
+  summary.textContent=plainText(post.summary);
   head.append(kicker,title,summary);
   if(post.tags&&post.tags.length){
     const tags=document.createElement('div');
@@ -1616,7 +1623,7 @@ async function showReaderArticle(post){
     viewEl.textContent=views+' 次浏览';
     bar.querySelector('.reader-meta')?.append(viewEl);
   }
-  document.title=(post.title||'文章')+' · '+siteTitle;
+  document.title=(plainText(post.title)||'文章')+' · '+siteTitle;
   if(metaDescription&&post.summary)metaDescription.setAttribute('content',post.summary);
   article.querySelector('h1')?.focus({preventScroll:true});
 }
