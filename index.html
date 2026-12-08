@@ -1312,17 +1312,43 @@ function loadMarkdownLibs(){
 function protectMath(text){
   const store=[];
   const token=i=>'P1XELMATHTOKEN'+i+'END';
-  // 块公式 $$...$$（含多行，优先处理）
-  text=text.replace(/\$\$([\s\S]+?)\$\$/g,(m,body)=>{
+  // 按行扫描：代码块（``` 或 ~~~ 开头）内容换成占位符，避免代码里的 $ 被当公式
+  const lines=String(text).split('\n');
+  const out=[];
+  const codes=[];
+  let inCode=false;
+  for(const line of lines){
+    if(!inCode&&/^[`~]{3,}\s*/.test(line)){
+      inCode=true;
+      out.push(line);
+      continue;
+    }
+    if(inCode&&/^[`~]{3,}\s*$/.test(line)){
+      inCode=false;
+      out.push(line);
+      continue;
+    }
+    if(inCode){
+      out.push('P1XELCODEBLOCK'+codes.length+'END');
+      codes.push(line);
+      continue;
+    }
+    out.push(line);
+  }
+  let result=out.join('\n');
+  // 块公式 $$...$$（含跨行，优先处理）
+  result=result.replace(/\$\$([\s\S]+?)\$\$/g,(m,body)=>{
     store.push({type:'block',body});
     return '\n\n'+token(store.length-1)+'\n\n';
   });
-  // 行内公式 $...$（排除已被块公式吃掉的）
-  text=text.replace(/\$([^$\n]+?)\$/g,(m,body)=>{
+  // 行内公式 $...$（单行内）
+  result=result.replace(/\$([^$\n]+?)\$/g,(m,body)=>{
     store.push({type:'inline',body});
     return token(store.length-1);
   });
-  return {text,store};
+  // 还原代码块内容
+  result=result.replace(/P1XELCODEBLOCK(\d+)END/g,(m,i)=>codes[Number(i)]||'');
+  return {text:result,store};
 }
 function restoreMath(html,store){
   return html.replace(/P1XELMATHTOKEN(\d+)END/g,(m,i)=>{
