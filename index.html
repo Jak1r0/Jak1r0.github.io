@@ -260,31 +260,6 @@ section[id]{scroll-margin-top:96px}
 .pl-k{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--muted);padding-top:3px}
 .pl-v{font-family:var(--f-display);font-weight:700;font-size:15px;line-height:1.6}
 .pl-v small{display:block;font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
-/* ============ 生活照片 ============ */
-.gallery-head{display:flex;align-items:baseline;gap:12px;margin:clamp(30px,4vw,46px) 0 14px}
-.gallery-head .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--accent)}
-.gallery-head b{font-family:var(--f-display);font-size:16.5px;font-weight:900;letter-spacing:.02em}
-.gallery-head .sec-line{transform:translateY(-4px)}
-.plates{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
-.plate{margin:0;position:relative;border:1px solid var(--line);border-radius:calc(var(--site-radius) * .82);overflow:hidden;background:var(--surface)}
-.plate-open{display:block;width:100%;aspect-ratio:4/3;padding:0;border:0;overflow:hidden;position:relative;cursor:pointer;
-  background:linear-gradient(135deg,var(--stage),var(--surface))}
-.plate-open img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.94) contrast(1.02);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.plate:hover img{transform:scale(1.035)}
-.plate:nth-child(1) .plate-open img{object-position:50% 58%}
-.plate:nth-child(2) .plate-open img{object-position:50% 52%}
-.plate:nth-child(3) .plate-open img{object-position:50% 55%}
-.plate:nth-child(4) .plate-open img{object-position:50% 32%}
-.plate-open::after{content:"+";position:absolute;right:10px;bottom:10px;width:26px;height:26px;border-radius:50%;
-  display:grid;place-items:center;background:rgba(0,26,92,.55);color:#fff;font-family:var(--f-mono);font-size:15px;
-  opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;backdrop-filter:blur(4px)}
-.plate:hover .plate-open::after{opacity:1;transform:none}
-.plate-open:focus-visible{outline-offset:-3px}
-.plate figcaption{display:block;padding:10px 14px;border-top:1px solid var(--line);
-  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);background:var(--surface);line-height:1.5}
-.plate figcaption span{color:var(--accent);letter-spacing:.12em;margin-right:8px;white-space:nowrap}
-.plate figcaption .cap{color:var(--muted);letter-spacing:.06em;margin-right:0;white-space:normal}
-.f-note{display:block;margin-top:10px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.05em;color:var(--muted)}
 /* ============ 作品 ============ */
 .featured{display:grid;grid-template-columns:1.06fr .94fr;overflow:hidden}
 .f-copy{display:grid;gap:14px;align-content:center;padding:clamp(26px,4vw,46px)}
@@ -325,12 +300,6 @@ section[id]{scroll-margin-top:96px}
 .eq i{width:3px;height:100%;border-radius:2px;background:var(--accent);opacity:.85;transform-origin:bottom;animation:eq 1s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}.eq i:nth-child(4){animation-delay:-.15s}
 @keyframes eq{from{transform:scaleY(.22)}}
-.lately-list{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
-.lately-list li{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 2px;border-bottom:1px dashed var(--line)}
-.lately-list li:last-child{border-bottom:0}
-.lately-list .idx{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--muted);padding-top:5px}
-.lately-list p{margin:0;max-width:68ch;font-size:14.5px;line-height:1.9;color:var(--muted)}
-.lately-list b{font-weight:700;color:var(--fg)}
 /* ============ 联系（极光） ============ */
 .contact{position:relative;overflow:hidden;border-radius:calc(var(--site-radius) * 1.27);color:var(--panel-ink);
   background:linear-gradient(180deg,#00102e 0%,#001b58 48%,#002fa7 100%)}
@@ -408,33 +377,6 @@ a.v:hover{color:#bfd0ff}
   box-shadow:0 0 0 1px rgba(0,10,45,.38),0 0 18px rgba(255,255,255,.16)}
 .cursor-light.cursor-hover .cursor-ring{background:rgba(255,255,255,.15)}
 html.has-cursor,html.has-cursor *{cursor:none!important}
-/* ============ 灯箱 ============ */
-.lightbox{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:clamp(16px,4vw,48px);
-  background:rgba(0,8,28,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  opacity:0;transition:opacity .25s ease}
-.lightbox.open{opacity:1}
-.lightbox[hidden]{display:none}
-.lightbox :focus-visible{outline-color:#fff}
-.lb-fig{margin:0;display:grid;justify-items:center;gap:10px;max-width:min(1100px,94vw);
-  transform:translateY(10px) scale(.985);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.lightbox.open .lb-fig{transform:none}
-.lb-fig img{display:block;max-width:min(1100px,90vw);max-height:70vh;width:auto;height:auto;border-radius:12px;
-  box-shadow:0 40px 80px -30px rgba(0,0,0,.7);background:#04102b}
-.lb-count{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:rgba(244,246,255,.5)}
-.lb-cap{margin:0;max-width:66ch;text-align:center;color:#f4f6ff;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.6}
-.lb-desc{margin:0;max-width:66ch;text-align:center;color:rgba(244,246,255,.62);font-size:13px;line-height:1.8}
-.lb-close{position:absolute;top:clamp(14px,3vw,28px);right:clamp(14px,3vw,28px);width:42px;height:42px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#fff;display:grid;place-items:center;cursor:pointer;
-  transition:background .2s,border-color .2s}
-.lb-close:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5)}
-.lb-nav{position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#fff;display:grid;place-items:center;cursor:pointer;
-  transition:background .2s,border-color .2s}
-.lb-nav:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5)}
-.lb-nav.prev{left:clamp(10px,2vw,26px)}
-.lb-nav.next{right:clamp(10px,2vw,26px)}
-.lb-nav svg,.lb-close svg{width:18px;height:18px}
-html.lb-open,html.lb-open body{overflow:hidden}
 /* ============ 文章 ============ */
 .post-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .post-card{position:relative;display:flex;flex-direction:column;gap:15px;min-height:236px;padding:clamp(22px,3vw,32px);
@@ -548,11 +490,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .reader-head h1{font-size:calc(clamp(27px,7.4vw,38px) * var(--site-type,1))}
   .md-body{font-size:15px;line-height:1.9}
   .md-body pre{margin-left:-4px;margin-right:-4px}
-  .info-grid{grid-template-columns:1fr 1fr}
-  .lately-list li{grid-template-columns:40px 1fr;gap:12px}
-  .plates{grid-template-columns:1fr 1fr;gap:10px}
-  .plate-open{aspect-ratio:4/5}
-  .plate figcaption{font-size:9.5px;padding:8px 10px}
+  .info-grid{grid-template-columns:1fr 1fr}  .plates{grid-template-columns:1fr 1fr;gap:10px}  .plate figcaption{font-size:9.5px;padding:8px 10px}
   .play-panel{padding:16px 15px 16px}
   .pl-head .hint{display:none}
   .pl-stats{grid-template-columns:repeat(2,1fr)}
@@ -618,7 +556,6 @@ html.lb-open,html.lb-open body{overflow:hidden}
   .plate:hover img{transform:none}
   html.has-cursor,html.has-cursor *{cursor:auto!important}
   .cursor-ring,.cursor-dot{display:none}
-  .lightbox,.lb-fig{transition:none}
   .pl-g,.pl-bar i{animation:none !important;opacity:1;transform:none}
   .pl-g:hover{background:transparent}
 }
@@ -642,7 +579,6 @@ html.lb-open,html.lb-open body{overflow:hidden}
     <a class="brand" href="#top">p1xeL's blog<span>BLOG</span></a>
     <div class="nav-links">
       <a href="#posts">文章</a>
-      <a href="#lately">近况</a>
       <a href="#work">在做</a>
       <a href="#about">关于</a>
       <a href="#contact">联系</a>
@@ -686,48 +622,9 @@ html.lb-open,html.lb-open body{overflow:hidden}
     </div>
     <div id="postReaderView" hidden></div>
   </section>
-  <section id="lately" aria-labelledby="latelyTitle">
-    <div class="sec-head rv">
-      <span class="sec-num">02</span>
-      <h2 id="latelyTitle">近况<em>LATELY</em></h2>
-      <span class="sec-line"></span>
-    </div>
-      <ul class="lately-list" id="latelyList">
-        <li><span class="idx">01</span><p><b>钱塘江边骑了一趟。</b>潮水凶险，警示牌比风景还抢眼，只在堤上歇了会儿。</p></li>
-        <li><span class="idx">02</span><p><b>福泉山走了一圈。</b>茶垄一层压一层，墨镜里全是绿色和蓝天。</p></li>
-        <li><span class="idx">03</span><p><b>FocusNotes 还在慢慢打磨。</b>离顺手又近了一点。</p></li>
-      </ul>
-    <div class="gallery-head rv"><span class="k">LIFE INDEX</span><b>生活切片</b><span class="sec-line"></span></div>
-    <div class="plates" aria-label="生活照片">
-      <figure class="plate rv" data-item="0">
-        <button class="plate-open" type="button" data-full="https://cdn.jsdelivr.net/gh/Jak1r0/Picture-Bed/20261207151743568.jpg" data-cap="钱塘江边 · 潮水凶险，只在堤上歇脚" data-desc="公路车靠在钱塘江堤的护栏边，远处是江东大桥，旁边立着「潮水凶险，严禁下堤」的警示牌。" aria-label="放大查看：钱塘江边骑行">
-          <img src="https://cdn.jsdelivr.net/gh/Jak1r0/Picture-Bed/20261207151743568.jpg" data-src="https://cdn.jsdelivr.net/gh/Jak1r0/Picture-Bed/20261207151743568.jpg" alt="公路自行车停在钱塘江堤的护栏边，远处是江东大桥，旁边立着「潮水凶险，严禁下堤」的警示牌" data-fb="assets/gallery/gallery-1.jpg" loading="lazy" decoding="async">
-        </button>
-        <figcaption><span>FIG. 01</span><span class="cap">钱塘江边 · 潮水凶险，只在堤上歇脚</span></figcaption>
-      </figure>
-      <figure class="plate rv" data-item="1" style="--d:.06s">
-        <button class="plate-open" type="button" data-full="https://cdn.jsdelivr.net/gh/Jak1r0/Picture-Bed/20261207151743650.jpg" data-cap="手里的汉堡 · 海苔芝士堆到盖不拢" data-desc="一只手拿着外卖盒，盒里是夹着海苔、芝士、炸洋葱、肉饼和生菜的汉堡。" aria-label="放大查看：手里的汉堡">
-          <img src="https://cdn.jsdelivr.net/gh/Jak1r0/Picture-Bed/20261207151743650.jpg" data-src="https://cdn.jsdelivr.net/gh/Jak1r0/Picture-Bed/20261207151743650.jpg" alt="一只手拿着外卖盒，盒里是夹着海苔、芝士、炸洋葱、肉饼和生菜的汉堡" data-fb="assets/gallery/gallery-2.jpg" loading="lazy" decoding="async">
-        </button>
-        <figcaption><span>FIG. 02</span><span class="cap">手里的汉堡 · 海苔芝士堆到盖不拢</span></figcaption>
-      </figure>
-      <figure class="plate rv" data-item="2" style="--d:.12s">
-        <button class="plate-open" type="button" data-full="https://cdn.jsdelivr.net/gh/Jak1r0/Picture-Bed/20261207151743723.jpg" data-cap="铁锅北非蛋 · 三颗蛋，面包负责扫底" data-desc="黑色铁锅里是三颗煎蛋和番茄、蘑菇、彩椒炖菜，周围摆着一圈酸面包切片。" aria-label="放大查看：铁锅北非蛋">
-          <img src="https://cdn.jsdelivr.net/gh/Jak1r0/Picture-Bed/20261207151743723.jpg" data-src="https://cdn.jsdelivr.net/gh/Jak1r0/Picture-Bed/20261207151743723.jpg" alt="黑色铁锅里是三颗煎蛋和番茄、蘑菇、彩椒炖菜，周围摆着一圈酸面包切片" data-fb="assets/gallery/gallery-3.jpg" loading="lazy" decoding="async">
-        </button>
-        <figcaption><span>FIG. 03</span><span class="cap">铁锅北非蛋 · 三颗蛋，面包负责扫底</span></figcaption>
-      </figure>
-      <figure class="plate rv" data-item="3" style="--d:.18s">
-        <button class="plate-open" type="button" data-full="https://cdn.jsdelivr.net/gh/Jak1r0/Picture-Bed/%E7%A6%8F%E6%B3%89%E5%B1%B1%E5%BE%92%E6%AD%A51" data-cap="福泉山徒步 · 墨镜里全是茶垄和蓝天" data-desc="福泉山茶园梯田前的自拍，黑色冲锋衣、反光墨镜，背后是层层茶垄和蓝天。" aria-label="放大查看：福泉山徒步自拍">
-          <img src="https://cdn.jsdelivr.net/gh/Jak1r0/Picture-Bed/%E7%A6%8F%E6%B3%89%E5%B1%B1%E5%BE%92%E6%AD%A51" data-src="https://cdn.jsdelivr.net/gh/Jak1r0/Picture-Bed/%E7%A6%8F%E6%B3%89%E5%B1%B1%E5%BE%92%E6%AD%A51" alt="福泉山茶园梯田前的自拍，黑色冲锋衣、反光墨镜，背后是层层茶垄和蓝天" data-fb="assets/gallery/gallery-4.jpg" loading="lazy" decoding="async">
-        </button>
-        <figcaption><span>FIG. 04</span><span class="cap">福泉山徒步 · 墨镜里全是茶垄和蓝天</span></figcaption>
-      </figure>
-    </div>
-  </section>
   <section id="work" aria-labelledby="workTitle">
     <div class="sec-head rv">
-      <span class="sec-num">03</span>
+      <span class="sec-num">02</span>
       <h2 id="workTitle">在做<em>MAKING</em></h2>
       <span class="sec-line"></span>
     </div>
@@ -766,7 +663,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
   </section>
   <section id="about" aria-labelledby="aboutTitle">
     <div class="sec-head rv">
-      <span class="sec-num">04</span>
+      <span class="sec-num">03</span>
       <h2 id="aboutTitle">关于我<em>ABOUT</em></h2>
       <span class="sec-line"></span>
     </div>
@@ -807,7 +704,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
     </div>
     <div class="c-content">
       <div class="sec-head">
-        <span class="sec-num">05</span>
+        <span class="sec-num">04</span>
         <h2 id="contactTitle">联系<em>CONTACT</em></h2>
         <span class="sec-line"></span>
       </div>
@@ -841,7 +738,7 @@ html.lb-open,html.lb-open body{overflow:hidden}
   </section>
   <section id="links" aria-labelledby="linksTitle">
     <div class="sec-head rv">
-      <span class="sec-num">06</span>
+      <span class="sec-num">05</span>
       <h2 id="linksTitle">友链<em>LINKS</em></h2>
       <span class="sec-line"></span>
     </div>
@@ -858,23 +755,6 @@ html.lb-open,html.lb-open body{overflow:hidden}
   </footer>
 </main>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片查看器" data-cursor="light" hidden>
-  <button class="lb-close" type="button" aria-label="关闭">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-  </button>
-  <button class="lb-nav prev" type="button" aria-label="上一张">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-  </button>
-  <div class="lb-fig">
-    <img id="lbImg" alt="" loading="lazy" decoding="async">
-    <span class="lb-count" id="lbCount">1 / 4</span>
-    <p class="lb-cap" id="lbCap"></p>
-    <p class="lb-desc" id="lbDesc"></p>
-  </div>
-  <button class="lb-nav next" type="button" aria-label="下一张">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-  </button>
-</div>
 
 <script>
 const $=(s,el=document)=>el.querySelector(s);
@@ -1176,62 +1056,6 @@ document.addEventListener('error',e=>recoverImg(e.target),true);
 $$('img[data-src]').forEach(img=>{
   if(img.complete&&img.naturalWidth===0&&img.getAttribute('src'))recoverImg(img);
 });
-
-/* 灯箱 */
-const lb=$('#lightbox');
-if(lb){
-  const lbImg=$('#lbImg'),lbCap=$('#lbCap'),lbDesc=$('#lbDesc'),lbCount=$('#lbCount');
-  const lbClose=$('.lb-close',lb),lbPrev=$('.lb-nav.prev',lb),lbNext=$('.lb-nav.next',lb);
-  const plates=$$('.plate-open');
-  let idx=0,lastFocus=null,timer=0;
-  const show=i=>{
-    idx=(i+plates.length)%plates.length;
-    const btn=plates[idx],thumb=btn.querySelector('img');
-    lbImg.src=btn.dataset.full;
-    lbImg.alt=thumb?thumb.alt:'';
-    lbImg.onerror=()=>{
-      const fb=thumb&&(thumb.dataset.fb||thumb.currentSrc||thumb.src);
-      lbImg.onerror=null;
-      if(fb)lbImg.src=fb;
-    };
-    lbCap.textContent=btn.dataset.cap||'';
-    lbDesc.textContent=btn.dataset.desc||'';
-    lbCount.textContent=(idx+1)+' / '+plates.length;
-  };
-  const openAt=i=>{
-    clearTimeout(timer);
-    lastFocus=document.activeElement;
-    lb.hidden=false;
-    root.classList.add('lb-open');
-    requestAnimationFrame(()=>lb.classList.add('open'));
-    show(i);
-    lbClose.focus();
-  };
-  const close=()=>{
-    lb.classList.remove('open');
-    root.classList.remove('lb-open');
-    clearTimeout(timer);
-    timer=setTimeout(()=>{lb.hidden=true;},260);
-    if(lastFocus&&lastFocus.focus)lastFocus.focus();
-  };
-  plates.forEach((btn,i)=>btn.addEventListener('click',()=>openAt(i)));
-  lbClose.addEventListener('click',close);
-  lbPrev.addEventListener('click',()=>show(idx-1));
-  lbNext.addEventListener('click',()=>show(idx+1));
-  lb.addEventListener('click',e=>{if(e.target===lb)close();});
-  document.addEventListener('keydown',e=>{
-    if(lb.hidden)return;
-    if(e.key==='Escape'){e.preventDefault();close();}
-    else if(e.key==='ArrowLeft'){e.preventDefault();show(idx-1);}
-    else if(e.key==='ArrowRight'){e.preventDefault();show(idx+1);}
-    else if(e.key==='Tab'){
-      const f=[lbClose,lbPrev,lbNext];
-      e.preventDefault();
-      const n=(f.indexOf(document.activeElement)+(e.shiftKey?-1:1)+f.length)%f.length;
-      f[n].focus();
-    }
-  });
-}
 
 /* 自定义光标 */
 if(matchMedia('(pointer:fine)').matches&&!reduce.matches){
@@ -1948,8 +1772,8 @@ addEventListener('hashchange',()=>{routePosts();syncTagFromHash();});
 void loadPosts();
 void loadLinks();
 routePosts();
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{initGalleryFallback();initPlay();},{once:true});
-else{initGalleryFallback();initPlay();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initPlay,{once:true});
+else initPlay();
 
 async function loadLinks(){
   const grid=document.getElementById('linksGrid');
@@ -2087,21 +1911,6 @@ function statsFor(){
   const share=document.getElementById('plTopShare');
   if(share)share.innerHTML=String(Math.round(top/PLAY_ACCOUNT.hours*100))+'<em>%</em>';
 }
-/* 生活切片图片：CDN（jsDelivr，大陆访问快）为主源；加载失败自动回退到仓库内本地副本，
-   保证任何网络环境下四张图都能显示。 */
-function initGalleryFallback(){
-  document.querySelectorAll('.plate-open img').forEach(img=>{
-    if(img.dataset.fbBound)return;
-    img.dataset.fbBound='1';
-    img.addEventListener('error',()=>{
-      const fb=img.dataset.fb;
-      if(!fb||img.getAttribute('src')===fb)return;
-      img.src=fb;
-      img.removeAttribute('data-fb');
-    },{once:true});
-  });
-}
-
 function initPlay(){
   const more=document.getElementById('plMore');
   if(more)more.addEventListener('click',()=>{playExpanded=!playExpanded;renderGames();});
@@ -2182,25 +1991,6 @@ function applyContent(c){
   const work=c.work||{};
   setText('workDescText',work.description);
   setText('workNote',work.note);
-
-  if(Array.isArray(c.lately)&&c.lately.length){
-    const list=document.getElementById('latelyList');
-    if(list){
-      list.textContent='';
-      c.lately.forEach((entry,i)=>{
-        const li=document.createElement('li');
-        const idx=document.createElement('span');
-        idx.className='idx';
-        idx.textContent=String(i+1).padStart(2,'0');
-        const p=document.createElement('p');
-        const b=document.createElement('b');
-        b.textContent=entry.title||'';
-        p.append(b,document.createTextNode(entry.body||''));
-        li.append(idx,p);
-        list.append(li);
-      });
-    }
-  }
 
   const contact=c.contact||{};
   setText('contactPill',contact.pill);
