@@ -1483,12 +1483,16 @@ async function markdownHtml(text){
 }
 function hardenMarkdown(container){
   container.querySelectorAll('a[href]').forEach(link=>{
-    const href=link.getAttribute('href')||'';
+    let href=link.getAttribute('href')||'';
     if(/^(https?:)?\/\//i.test(href)){
       link.target='_blank';
       link.rel='noopener noreferrer';
     }else if(!href.startsWith('#')){
       link.rel='noopener noreferrer';
+    }else if(/^#sec-\d+$/.test(href)&&activePostId){
+      /* 正文里的段内锚点：挂到文章路由下，避免 hash 被替换后退出阅读器 */
+      href='#/post/'+activePostId+href.slice(1);
+      link.setAttribute('href',href);
     }
   });
   container.querySelectorAll('img').forEach(img=>{
@@ -1864,16 +1868,11 @@ async function showReaderArticle(post){
     const id='sec-'+i;
     h.id=id;
     const a=document.createElement('a');
-    a.href='#'+id;
+    /* 目录锚点同样挂到文章路由，保证地址栏形如 #/post/<id>/sec-N */
+    a.href='#/post/'+post.id+'/'+id;
+    a.dataset.sec=id;
     a.className='lv'+level;
     a.textContent=(h.textContent||'').trim()||'（无标题）';
-    a.addEventListener('click',e=>{
-      e.preventDefault();
-      h.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});
-      history.replaceState(null,'','#'+id);
-      toc.querySelectorAll('a').forEach(x=>x.classList.remove('active'));
-      a.classList.add('active');
-    });
     toc.append(a);
   });
   if(headings.length){
@@ -1912,9 +1911,16 @@ async function showReaderArticle(post){
   }
   document.title=(plainText(post.title)||'文章')+' · '+siteTitle;
   if(metaDescription&&post.summary)metaDescription.setAttribute('content',post.summary);
-  article.querySelector('h1')?.focus({preventScroll:true});
+  /* 若地址栏带 #/post/<id>/sec-N，渲染完成后滚动到对应标题 */
+  const secMatch=location.hash.match(/^#\/post\/[0-9a-f-]{36}\/(sec-\d+)$/i);
+  if(secMatch){
+    const target=document.getElementById(secMatch[1]);
+    if(target)requestAnimationFrame(()=>target.scrollIntoView({behavior:'auto',block:'start'}));
+  }else{
+    article.querySelector('h1')?.focus({preventScroll:true});
+  }
 }
-async function openReader(id){
+async function openReader(id,anchor){
   saveListState();
   const listView=document.getElementById('postListView');
   const reader=document.getElementById('postReaderView');
@@ -1948,7 +1954,7 @@ async function openReader(id){
       return;
     }
     void hitView(post.id);
-    await showReaderArticle(post);
+    await showReaderArticle(post,anchor);
   }catch(error){
     if(request!==readerRequest)return;
     document.title='文章暂时无法打开 · '+siteTitle;
@@ -1966,10 +1972,25 @@ function closeReader(){
   document.title=siteTitle;
   if(metaDescription)metaDescription.setAttribute('content',siteDescription);
 }
+function scrollToSection(id){
+  const el=document.getElementById(id);
+  if(!el)return false;
+  el.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});
+  /* 目录高亮跟随 */
+  document.querySelectorAll('.reader-toc a').forEach(a=>a.classList.toggle('active',a.dataset.sec===id));
+  return true;
+}
 function routePosts(){
-  const match=location.hash.match(/^#\/post\/([0-9a-f-]{36})$/i);
-  if(match)void openReader(match[1]);
-  else closeReader();
+  const match=location.hash.match(/^#\/post\/([0-9a-f-]{36})(?:\/(sec-\d+))?$/i);
+  if(match){
+    const id=match[1],sec=match[2]||null;
+    /* 同一篇文章、只是切换段锚点：不重载整篇，直接滚动 */
+    if(activePostId===id&&sec&&!document.getElementById('postReaderView')?.hidden){
+      scrollToSection(sec);
+      return;
+    }
+    void openReader(id,sec);
+  }else closeReader();
 }
 /* 地址栏 hash 变化时同步标签筛选（后退/前进、直接打开 #tag=xxx 链接都生效）。
    只有 #tag=… 与 #posts 会改筛选；#/post/<id>（读文章）保留当前筛选不被清空。 */
