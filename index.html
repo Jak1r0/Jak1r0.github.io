@@ -1491,7 +1491,7 @@ function hardenMarkdown(container){
       link.rel='noopener noreferrer';
     }else if(/^#sec-\d+$/.test(href)&&activePostId){
       /* 正文里的段内锚点：挂到文章路由下，避免 hash 被替换后退出阅读器 */
-      href='#/post/'+activePostId+href.slice(1);
+      href='#/post/'+activePostId+'/'+href.slice(1);
       link.setAttribute('href',href);
     }
   });
