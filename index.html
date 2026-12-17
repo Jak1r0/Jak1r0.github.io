@@ -1914,8 +1914,7 @@ async function showReaderArticle(post){
   /* 若地址栏带 #/post/<id>/sec-N，渲染完成后滚动到对应标题 */
   const secMatch=location.hash.match(/^#\/post\/[0-9a-f-]{36}\/(sec-\d+)$/i);
   if(secMatch){
-    const target=document.getElementById(secMatch[1]);
-    if(target)requestAnimationFrame(()=>target.scrollIntoView({behavior:'auto',block:'start'}));
+    requestAnimationFrame(()=>jumpToSection(secMatch[1]));
   }else{
     article.querySelector('h1')?.focus({preventScroll:true});
   }
@@ -1972,14 +1971,35 @@ function closeReader(){
   document.title=siteTitle;
   if(metaDescription)metaDescription.setAttribute('content',siteDescription);
 }
-function scrollToSection(id){
+/* 锚点定位：图片懒加载会在滚动过程中撑高文档、让目标漂移。
+   先把正文图片全部改为立即加载，用绝对坐标直接定位，再在图片就位后校正。 */
+function jumpToSection(id){
   const el=document.getElementById(id);
   if(!el)return false;
-  el.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});
-  /* 目录高亮跟随 */
+  const body=document.querySelector('.md-body');
+  if(body)body.querySelectorAll('img[loading="lazy"]').forEach(img=>{img.loading='eager';});
+  const place=()=>{
+    if(!el.isConnected)return;
+    const top=el.getBoundingClientRect().top+window.scrollY-92;
+    window.scrollTo({top:Math.max(0,top),behavior:'auto'});
+  };
+  place();
+  /* 目标图片与上方图片加载完成后再校正一次 */
+  const imgs=body?[...body.querySelectorAll('img')].filter(img=>{
+    return img.getBoundingClientRect().top+window.scrollY <= el.getBoundingClientRect().top+window.scrollY;
+  }):[];
+  let pending=imgs.filter(img=>!img.complete).length;
+  if(pending){
+    let done=0;
+    const recheck=()=>{if(++done>=pending)place();};
+    imgs.forEach(img=>{if(img.complete)recheck();else{img.addEventListener('load',recheck,{once:true});img.addEventListener('error',recheck,{once:true});}});
+  }
+  setTimeout(place,120);
+  setTimeout(place,600);
   document.querySelectorAll('.reader-toc a').forEach(a=>a.classList.toggle('active',a.dataset.sec===id));
   return true;
 }
+function scrollToSection(id){return jumpToSection(id);}
 function routePosts(){
   const match=location.hash.match(/^#\/post\/([0-9a-f-]{36})(?:\/(sec-\d+))?$/i);
   if(match){
