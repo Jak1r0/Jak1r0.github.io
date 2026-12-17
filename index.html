@@ -459,7 +459,7 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
 .reader-error{padding:clamp(30px,6vw,70px) 0;display:grid;gap:14px;justify-items:start}
 .reader-error b{font-family:var(--f-display);font-size:24px}
 .reader-error span{color:var(--muted);font-size:13px}
-.md-body{--reader-scale:1;max-width:76ch;margin:0 auto;padding:clamp(30px,4vw,46px) 0 14px;font-size:calc(16px * var(--reader-scale));line-height:1.95;
+.md-body{--reader-scale:1;--reader-font:var(--f-body);max-width:76ch;margin:0 auto;padding:clamp(30px,4vw,46px) 0 14px;font-family:var(--reader-font);font-size:calc(16px * var(--reader-scale));line-height:1.95;
   color:color-mix(in srgb,var(--fg) 92%,var(--muted));overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
 .md-body>*:first-child{margin-top:0}
 .md-body h1,.md-body h2,.md-body h3,.md-body h4,.md-body h5,.md-body h6{font-family:var(--f-display);font-weight:900;line-height:1.42;letter-spacing:.01em;color:var(--fg)}
@@ -576,6 +576,12 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
 .reader-tools{display:flex;align-items:center;gap:12px;margin-top:20px;padding:10px 0;flex-wrap:wrap;
   font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
 .reader-tools .rt-label{color:var(--fg)}
+.font-select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:999px;
+  background:var(--bg) url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a92b4' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center;
+  color:var(--fg);font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;
+  padding:6px 30px 6px 13px;cursor:pointer;transition:border-color .2s}
+.font-select:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.reader-tools .rt-sep{width:1px;height:18px;background:var(--line);margin:0 2px}
 .font-ctrl{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .font-ctrl button{border:0;background:transparent;color:var(--fg);font-family:var(--f-mono);font-size:13px;
   line-height:1;padding:6px 11px;cursor:pointer;transition:background .2s}
@@ -1276,6 +1282,33 @@ function readingMinutes(text){
   const words=(text.replace(/[\u3400-\u9fff\uf900-\ufaff]/g,' ').match(/[A-Za-z0-9]+/g)||[]).length;
   return Math.max(1,Math.round(cjk/350+words/220));
 }
+/* 阅读器可选字体：均为开源可分发字体，按需加载，选择写入 localStorage。
+   OPPO Sans / OPPO Serif / MiSans 属厂商商业字体，无自由分发授权，故不接入；
+   这里提供授权明确、风格相近的开源替代。 */
+const READER_FONTS=[
+  {id:'system', label:'系统默认', css:'', family:''},
+  {id:'noto-sans', label:'思源黑体', css:'https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap', family:"'Noto Sans SC'"},
+  {id:'noto-serif', label:'思源宋体', css:'https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@400;500;700&display=swap', family:"'Noto Serif SC'"},
+  {id:'lxgw', label:'霞鹜文楷', css:'https://fonts.loli.net/css2?family=LXGW+WenKai+TC:wght@400&display=swap', family:"'LXGW WenKai TC'"},
+  {id:'roboto', label:'Roboto', css:'https://fonts.loli.net/css2?family=Roboto:wght@400;500;700&display=swap', family:"'Roboto'"}
+];
+const READER_FONT_KEY='p1xel-reader-font';
+const loadedFonts=new Set();
+function loadReaderFont(cfg){
+  if(!cfg.css||loadedFonts.has(cfg.id))return Promise.resolve();
+  loadedFonts.add(cfg.id);
+  return new Promise(resolve=>{
+    const link=document.createElement('link');
+    link.rel='stylesheet';link.href=cfg.css;
+    link.onload=resolve;link.onerror=()=>{loadedFonts.delete(cfg.id);resolve();};
+    document.head.append(link);
+    setTimeout(resolve,6000); // 超时兜底：字体没到也用回退字体渲染
+  });
+}
+function savedReaderFont(){
+  try{return localStorage.getItem(READER_FONT_KEY)||'system';}catch(e){return 'system';}
+}
+
 let mdLibPromise=null;
 /* 单个脚本按候选顺序加载：本地（仓库内）→ jsDelivr CDN（大陆访问更快更稳）。
    每个候选 8 秒超时，失败自动试下一个；全部失败才 reject。 */
@@ -1577,8 +1610,6 @@ function renderPostCards(){
     const card=document.createElement('a');
     card.className='post-card rv'+(currentPage===1&&index===0?' is-feature':'');
     card.href='#/post/'+post.id;
-    card.target='_blank';
-    card.rel='noopener noreferrer';
     card.style.setProperty('--d',(Math.min(index,5)*.055)+'s');
 
     const top=document.createElement('div');
@@ -1784,6 +1815,28 @@ async function showReaderArticle(post){
   val.className='font-val';
   ctrl.append(btnDown,val,btnUp);
   tools.append(ctrl);
+  const sep=document.createElement('span');sep.className='rt-sep';tools.append(sep);
+  const sel=document.createElement('select');
+  sel.className='font-select';
+  sel.setAttribute('aria-label','正文字体');
+  READER_FONTS.forEach(f=>{const o=document.createElement('option');o.value=f.id;o.textContent=f.label;sel.append(o);});
+  let currentFont=savedReaderFont();
+  sel.value=currentFont;
+  const applyFont=async id=>{
+    const cfg=READER_FONTS.find(f=>f.id===id)||READER_FONTS[0];
+    currentFont=cfg.id;
+    sel.value=cfg.id;
+    if(cfg.family){
+      await loadReaderFont(cfg);
+      body.style.setProperty('--reader-font',cfg.family+',var(--f-body)');
+    }else{
+      body.style.setProperty('--reader-font','var(--f-body)');
+    }
+    try{localStorage.setItem(READER_FONT_KEY,cfg.id);}catch(e){}
+  };
+  sel.addEventListener('change',()=>applyFont(sel.value));
+  tools.append(sel);
+  void applyFont(currentFont);
   const FONT_KEY='p1xel-reader-scale';
   let scale=1;
   try{const saved=parseFloat(localStorage.getItem(FONT_KEY));if(saved>=0.8&&saved<=1.6)scale=saved;}catch(e){}
