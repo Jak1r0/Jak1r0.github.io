@@ -1972,30 +1972,39 @@ function closeReader(){
   if(metaDescription)metaDescription.setAttribute('content',siteDescription);
 }
 /* 锚点定位：图片懒加载会在滚动过程中撑高文档、让目标漂移。
-   先把正文图片全部改为立即加载，用绝对坐标直接定位，再在图片就位后校正。 */
+   先把正文图片全部改为立即加载，等文档高度稳定后再用绝对坐标定位；
+   连续跳转时取消上一次的任务，避免互相干扰。 */
+let sectionJumpToken=0;
 function jumpToSection(id){
   const el=document.getElementById(id);
   if(!el)return false;
+  const token=++sectionJumpToken;
   const body=document.querySelector('.md-body');
-  if(body)body.querySelectorAll('img[loading="lazy"]').forEach(img=>{img.loading='eager';});
+  if(body)body.querySelectorAll('img').forEach(img=>{img.loading='eager';});
   const place=()=>{
-    if(!el.isConnected)return;
+    if(token!==sectionJumpToken||!el.isConnected)return;
     const top=el.getBoundingClientRect().top+window.scrollY-92;
     window.scrollTo({top:Math.max(0,top),behavior:'auto'});
   };
   place();
-  /* 目标图片与上方图片加载完成后再校正一次 */
-  const imgs=body?[...body.querySelectorAll('img')].filter(img=>{
-    return img.getBoundingClientRect().top+window.scrollY <= el.getBoundingClientRect().top+window.scrollY;
-  }):[];
-  let pending=imgs.filter(img=>!img.complete).length;
-  if(pending){
-    let done=0;
-    const recheck=()=>{if(++done>=pending)place();};
-    imgs.forEach(img=>{if(img.complete)recheck();else{img.addEventListener('load',recheck,{once:true});img.addEventListener('error',recheck,{once:true});}});
-  }
-  setTimeout(place,120);
-  setTimeout(place,600);
+  /* 等所有正文图片加载完成（或 1.5s 超时）后，反复定位直到高度稳定 */
+  const imgs=body?[...body.querySelectorAll('img')]:[];
+  const wait=Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(res=>{
+    img.addEventListener('load',res,{once:true});img.addEventListener('error',res,{once:true});
+  })));
+  const timeout=new Promise(res=>setTimeout(res,1500));
+  Promise.race([wait,timeout]).then(()=>{
+    if(token!==sectionJumpToken)return;
+    let last=-1,stable=0;
+    const settle=()=>{
+      if(token!==sectionJumpToken)return;
+      place();
+      const h=Math.round(document.documentElement.scrollHeight);
+      if(h===last){if(++stable>=3)return;}else{stable=0;last=h;}
+      requestAnimationFrame(settle);
+    };
+    requestAnimationFrame(settle);
+  });
   document.querySelectorAll('.reader-toc a').forEach(a=>a.classList.toggle('active',a.dataset.sec===id));
   return true;
 }
