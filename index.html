@@ -459,14 +459,17 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
 .reader-error{padding:clamp(30px,6vw,70px) 0;display:grid;gap:14px;justify-items:start}
 .reader-error b{font-family:var(--f-display);font-size:24px}
 .reader-error span{color:var(--muted);font-size:13px}
-.md-body{max-width:76ch;margin:0 auto;padding:clamp(30px,4vw,46px) 0 14px;font-size:16px;line-height:1.95;
+.md-body{--reader-scale:1;max-width:76ch;margin:0 auto;padding:clamp(30px,4vw,46px) 0 14px;font-size:calc(16px * var(--reader-scale));line-height:1.95;
   color:color-mix(in srgb,var(--fg) 92%,var(--muted));overflow-wrap:anywhere;word-break:break-word;hyphens:auto}
 .md-body>*:first-child{margin-top:0}
 .md-body h1,.md-body h2,.md-body h3,.md-body h4,.md-body h5,.md-body h6{font-family:var(--f-display);font-weight:900;line-height:1.42;letter-spacing:.01em;color:var(--fg)}
-.md-body h1{font-size:1.8em;margin:1.7em 0 .7em}
-.md-body h2{font-size:1.48em;margin:1.9em 0 .65em;padding-top:.7em;border-top:1px solid var(--line)}
-.md-body h3{font-size:1.22em;margin:1.7em 0 .55em}
-.md-body h4,.md-body h5,.md-body h6{font-size:1.05em;margin:1.5em 0 .5em}
+.md-body h1{font-size:1.95em;margin:1.7em 0 .7em}
+.md-body h2{font-size:1.62em;margin:1.9em 0 .65em;padding-top:.7em;border-top:1px solid var(--line)}
+.md-body h3{font-size:1.38em;margin:1.7em 0 .55em}
+.md-body h4{font-size:1.21em;margin:1.5em 0 .5em}
+.md-body h5{font-size:1.1em;margin:1.5em 0 .5em}
+.md-body h6{font-size:1.03em;margin:1.5em 0 .5em}
+.md-body :is(h1,h2,h3,h4,h5,h6){scroll-margin-top:92px}
 .md-body p{margin:0 0 1.25em}
 .md-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .md-body a:hover{text-decoration-thickness:2px}
@@ -569,6 +572,41 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
 /* 阅读器标签 */
 .reader-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .reader-tags span{font-size:11.5px;letter-spacing:.05em;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);padding:4px 12px;border-radius:999px}
+/* 阅读器工具条（字号） */
+.reader-tools{display:flex;align-items:center;gap:12px;margin-top:20px;padding:10px 0;flex-wrap:wrap;
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.reader-tools .rt-label{color:var(--fg)}
+.font-ctrl{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.font-ctrl button{border:0;background:transparent;color:var(--fg);font-family:var(--f-mono);font-size:13px;
+  line-height:1;padding:6px 11px;cursor:pointer;transition:background .2s}
+.font-ctrl button:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.font-ctrl .font-val{min-width:46px;text-align:center;font-size:10px;color:var(--muted)}
+/* 正文 + 左侧目录 */
+.reader-content{display:grid;grid-template-columns:206px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.reader-toc{position:sticky;top:88px;max-height:calc(100vh - 116px);overflow-y:auto;
+  padding:14px 8px 18px 0;border-right:1px solid var(--line);font-size:12px;line-height:1.65}
+.reader-toc .toc-title{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;color:var(--accent);
+  margin-bottom:10px;text-transform:uppercase}
+.reader-toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 9px;border-radius:6px;
+  border-left:2px solid transparent;transition:color .2s,background .2s,border-color .2s}
+.reader-toc a:hover{color:var(--fg);background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.reader-toc a.active{color:var(--accent);border-left-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.reader-toc a.lv1{font-weight:700;color:var(--fg)}
+.reader-toc a.lv2{padding-left:18px}
+.reader-toc a.lv3{padding-left:28px}
+.reader-toc a.lv4{padding-left:38px}
+.reader-toc a.lv5,.reader-toc a.lv6{padding-left:46px}
+/* 灯箱：滚轮缩放 */
+.lb-fig img{transition:transform .12s ease-out;transform-origin:center center}
+.lb-zoom{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:rgba(244,246,255,.5);margin-top:2px}
+@media (max-width:980px){
+  .reader-content{grid-template-columns:1fr;gap:18px}
+  .reader-toc{position:static;max-height:none;overflow:visible;border-right:0;border-bottom:1px solid var(--line);
+    padding:0 0 12px;display:flex;flex-wrap:wrap;gap:2px 6px}
+  .reader-toc .toc-title{width:100%}
+  .reader-toc a{padding:3px 9px;border-radius:999px;border-left:0}
+  .reader-toc a.lv1,.reader-toc a.lv2,.reader-toc a.lv3,.reader-toc a.lv4,.reader-toc a.lv5,.reader-toc a.lv6{padding-left:9px}
+}
 @media (max-width:980px){.links-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.links-grid{grid-template-columns:1fr}}
 /* ============ 减弱动效 ============ */
@@ -794,6 +832,7 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
   <div class="lb-fig">
     <img id="lbImg" alt="" decoding="async">
     <span class="lb-count" id="lbCount"></span>
+    <span class="lb-zoom" id="lbZoom">100% · 滚轮缩放 · 单击还原</span>
   </div>
   <button class="lb-nav next" type="button" aria-label="下一张">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
@@ -1538,6 +1577,8 @@ function renderPostCards(){
     const card=document.createElement('a');
     card.className='post-card rv'+(currentPage===1&&index===0?' is-feature':'');
     card.href='#/post/'+post.id;
+    card.target='_blank';
+    card.rel='noopener noreferrer';
     card.style.setProperty('--d',(Math.min(index,5)*.055)+'s');
 
     const top=document.createElement('div');
@@ -1639,7 +1680,7 @@ function readerBackLink(){
   link.href=backHash;
   link.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>';
   const text=document.createElement('span');
-  text.textContent=listState&&listState.tag&&listState.tag!=='all'?'返回「'+listState.tag+'」':'返回文章列表';
+  text.textContent=listState&&listState.tag&&listState.tag!=='all'?'返回「'+listState.tag+'」列表':'返回文章列表';
   link.append(text);
   link.addEventListener('click',e=>{
     e.preventDefault();
@@ -1729,13 +1770,85 @@ async function showReaderArticle(post){
   /* KaTeX 渲染后的 .katex 节点需要保留 class/style，DOMPurify 已在占位阶段完成净化 */
   hardenMarkdown(body);
 
+  /* 需求3：字号工具条，字号写入 localStorage，按标题层级用 em 等比缩放 */
+  const tools=document.createElement('div');
+  tools.className='reader-tools';
+  tools.innerHTML='<span class="rt-label">字号</span>';
+  const ctrl=document.createElement('span');
+  ctrl.className='font-ctrl';
+  const btnDown=document.createElement('button');
+  btnDown.type='button';btnDown.textContent='A−';btnDown.setAttribute('aria-label','缩小字号');
+  const btnUp=document.createElement('button');
+  btnUp.type='button';btnUp.textContent='A+';btnUp.setAttribute('aria-label','放大字号');
+  const val=document.createElement('span');
+  val.className='font-val';
+  ctrl.append(btnDown,val,btnUp);
+  tools.append(ctrl);
+  const FONT_KEY='p1xel-reader-scale';
+  let scale=1;
+  try{const saved=parseFloat(localStorage.getItem(FONT_KEY));if(saved>=0.8&&saved<=1.6)scale=saved;}catch(e){}
+  const applyScale=v=>{
+    scale=Math.max(0.8,Math.min(1.6,Math.round(v*10)/10));
+    body.style.setProperty('--reader-scale',String(scale));
+    val.textContent=Math.round(scale*100)+'%';
+    try{localStorage.setItem(FONT_KEY,String(scale));}catch(e){}
+  };
+  btnDown.addEventListener('click',()=>applyScale(scale-0.1));
+  btnUp.addEventListener('click',()=>applyScale(scale+0.1));
+  applyScale(scale);
+
+  /* 需求2：根据正文标题生成左侧大纲目录，点击平滑跳转并高亮当前项 */
+  const toc=document.createElement('nav');
+  toc.className='reader-toc';
+  toc.setAttribute('aria-label','文章目录');
+  const tocTitle=document.createElement('div');
+  tocTitle.className='toc-title';
+  tocTitle.textContent='目录 / OUTLINE';
+  toc.append(tocTitle);
+  const headings=[...body.querySelectorAll('h1,h2,h3,h4,h5,h6')];
+  headings.forEach((h,i)=>{
+    const level=Number(h.tagName[1]);
+    const id='sec-'+i;
+    h.id=id;
+    const a=document.createElement('a');
+    a.href='#'+id;
+    a.className='lv'+level;
+    a.textContent=(h.textContent||'').trim()||'（无标题）';
+    a.addEventListener('click',e=>{
+      e.preventDefault();
+      h.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});
+      history.replaceState(null,'','#'+id);
+      toc.querySelectorAll('a').forEach(x=>x.classList.remove('active'));
+      a.classList.add('active');
+    });
+    toc.append(a);
+  });
+  if(headings.length){
+    /* 滚动时高亮当前目录项 */
+    const syncActive=()=>{
+      let current=0;
+      headings.forEach((h,i)=>{if(h.getBoundingClientRect().top<=120)current=i;});
+      toc.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('active',i===current));
+    };
+    window.addEventListener('scroll',syncActive,{passive:true});
+    syncActive();
+  }
+
+  const content=document.createElement('div');
+  content.className='reader-content';
+  if(headings.length)content.append(toc);
+  const main=document.createElement('div');
+  main.className='reader-main';
+  main.append(body);
+  content.append(main);
+
   const end=document.createElement('footer');
   end.className='reader-end';
   const endNote=document.createElement('span');
   endNote.textContent='END · 写于 '+formatReaderDate(post.createdAt);
   end.append(endNote,readerBackLink());
 
-  article.append(bar,head,body,end);
+  article.append(bar,head,tools,content,end);
   reader.replaceChildren(article);
 
   const views=viewCounts[post.id]||0;
@@ -1966,10 +2079,15 @@ function statsFor(){
 (function(){
   const lb=document.getElementById('lightbox');
   if(!lb)return;
-  const lbImg=document.getElementById('lbImg'),lbCount=document.getElementById('lbCount');
+  const lbImg=document.getElementById('lbImg'),lbCount=document.getElementById('lbCount'),lbZoom=document.getElementById('lbZoom');
   const btnClose=lb.querySelector('.lb-close'),btnPrev=lb.querySelector('.lb-nav.prev'),btnNext=lb.querySelector('.lb-nav.next');
-  let list=[],idx=0,lastFocus=null,timer=0;
+  let list=[],idx=0,lastFocus=null,timer=0,zoom=1;
 
+  const applyZoom=v=>{
+    zoom=Math.max(1,Math.min(6,v));           /* 1..6 倍 */
+    lbImg.style.transform='scale('+zoom+')';
+    if(lbZoom)lbZoom.textContent=Math.round(zoom*100)+'% · 滚轮缩放 · 单击还原';
+  };
   const show=i=>{
     if(!list.length)return;
     idx=(i+list.length)%list.length;
@@ -1979,9 +2097,24 @@ function statsFor(){
     lbImg.src=img.currentSrc||img.src;
     if(lbImg.complete&&lbImg.naturalWidth>0)lb.classList.add('img-ready');
     lbCount.textContent=(idx+1)+' / '+list.length;
+    applyZoom(1);                              /* 换图重置缩放 */
   };
   lbImg.addEventListener('load',()=>lb.classList.add('img-ready'));
   lbImg.addEventListener('error',()=>lb.classList.add('img-ready'));
+
+  /* 需求5：滚轮再次放大（向上滚放大 / 向下滚缩小，1x~6x，阻止页面滚动） */
+  lb.addEventListener('wheel',e=>{
+    if(lb.hidden)return;
+    e.preventDefault();
+    applyZoom(zoom+(e.deltaY<0?0.25:-0.25));
+  },{passive:false});
+
+  /* 需求4：单击放大后的图片还原到 100%；已 100% 时关闭灯箱 */
+  lbImg.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(zoom>1){applyZoom(1);}
+    else{close();}
+  });
 
   window.openLightbox=(img,scope)=>{
     list=[...(scope||document).querySelectorAll('img')].filter(x=>x.naturalWidth>0||x.src);
@@ -2000,14 +2133,13 @@ function statsFor(){
     lb.classList.remove('open');
     document.documentElement.classList.remove('lb-open');
     clearTimeout(timer);
-    timer=setTimeout(()=>{lb.hidden=true;lbImg.removeAttribute('src');},260);
+    timer=setTimeout(()=>{lb.hidden=true;lbImg.removeAttribute('src');applyZoom(1);},260);
     document.body.style.overflow='';
     if(lastFocus&&lastFocus.focus)lastFocus.focus();
   };
   btnClose.addEventListener('click',close);
   btnPrev.addEventListener('click',e=>{e.stopPropagation();show(idx-1);});
   btnNext.addEventListener('click',e=>{e.stopPropagation();show(idx+1);});
-  lbImg.addEventListener('click',e=>{e.stopPropagation();});
   lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-fig'))close();});
   document.addEventListener('keydown',e=>{
     if(lb.hidden)return;
