@@ -521,7 +521,7 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
   .reader-meta{font-size:9.5px;gap:10px}
   .reader-head{padding-top:22px}
   .reader-head h1{font-size:calc(clamp(27px,7.4vw,38px) * var(--site-type,1))}
-  .md-body{font-size:15px;line-height:1.9}
+  .md-body{font-size:calc(15px * var(--reader-scale));line-height:1.9}
   .md-body pre{margin-left:-4px;margin-right:-4px}
   .info-grid{grid-template-columns:1fr 1fr}  .plates{grid-template-columns:1fr 1fr;gap:10px}  .plate figcaption{font-size:9.5px;padding:8px 10px}
   .play-panel{padding:16px 15px 16px}
@@ -2103,11 +2103,13 @@ function statsFor(){
   lbImg.addEventListener('error',()=>lb.classList.add('img-ready'));
 
   /* 需求5：滚轮再次放大（向上滚放大 / 向下滚缩小，1x~6x，阻止页面滚动） */
-  lb.addEventListener('wheel',e=>{
+  const onWheel=e=>{
     if(lb.hidden)return;
     e.preventDefault();
     applyZoom(zoom+(e.deltaY<0?0.25:-0.25));
-  },{passive:false});
+  };
+  lb.addEventListener('wheel',onWheel,{passive:false});
+  lbImg.addEventListener('wheel',onWheel,{passive:false});
 
   /* 需求4：单击放大后的图片还原到 100%；已 100% 时关闭灯箱 */
   lbImg.addEventListener('click',e=>{
