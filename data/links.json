@@ -24,6 +24,11 @@
       "name": "世纪云",
       "url": "https://portal.ctymc.cn/",
       "description": "Proxmox 云服务器管理面板。"
+    },
+    {
+      "name": "nades.ai",
+      "url": "nades.ai",
+      "description": "CS道具聚合网站"
     }
   ]
 }
